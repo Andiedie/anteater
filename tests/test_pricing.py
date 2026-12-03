@@ -68,13 +68,19 @@ def check():
         pricing.report([run], snapshot)
     assert snapshot == frozen
     actual = json.loads((Path(__file__).resolve().parents[1] / 'content/pricing.json').read_text())
-    assert actual['schema_version'] == 2 and actual['as_of'] == '2026-11-19'
+    assert actual['schema_version'] == 2 and actual['as_of'] == '2026-12-03'
     kimi = actual['models'].get('kimi-k3.1-pro')
     assert kimi is not None, 'Kimi K3.1 Pro needs an official price profile'
     assert kimi['source_url'] == 'https://platform.kimi.ai/docs/pricing/chat'
     assert kimi['rates_per_million'] == {'input': 2, 'output': 10, 'cacheRead': .2, 'cacheWrite': 2, 'reasoning': None}
     assert kimi['cache_write_ttl_seconds'] == 300
     content = Path(__file__).resolve().parents[1] / 'content'
+    for level, expected in [('low', .0286652), ('high', .03891404), ('max', .19607884)]:
+        recorded = json.loads((content / f'glm-5.4-{level}' / 'run.json').read_text())
+        quote = pricing.display_price(recorded, actual)
+        assert quote['basis'] == 'official' and quote['model_id'] == 'glm-5.4'
+        assert quote['amount_usd'] == expected and quote['checked_at'] == actual['as_of']
+        assert recorded['metrics']['tokens']['cacheWrite'] == 0
     for level, expected in [('low', .0836388), ('high', .0704588), ('max', .3687824)]:
         recorded = json.loads((content / f'kimi-k3.1-pro-{level}' / 'run.json').read_text())
         estimated = pricing.display_price(recorded, actual)

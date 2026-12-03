@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ec9f0"/>
+      <stop offset="1" stop-color="#e3f3ff"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc26a"/>
+      <stop offset="1" stop-color="#4f9a3f"/>
+    </linearGradient>
+    <linearGradient id="glassGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2e7d32"/>
+      <stop offset="0.5" stop-color="#66bb6a"/>
+      <stop offset="1" stop-color="#2e7d32"/>
+    </linearGradient>
+    <linearGradient id="glassAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b35a00"/>
+      <stop offset="0.5" stop-color="#f0a030"/>
+      <stop offset="1" stop-color="#b35a00"/>
+    </linearGradient>
+    <linearGradient id="glassBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a5fa8"/>
+      <stop offset="0.5" stop-color="#5aa9e6"/>
+      <stop offset="1" stop-color="#1a5fa8"/>
+    </linearGradient>
+
+    <!-- A bottle centered on (0,0) -->
+    <g id="bottle">
+      <rect x="-9" y="-16" width="18" height="34" rx="5" fill="currentColor"/>
+      <rect x="-3.5" y="-30" width="7" height="15" fill="currentColor"/>
+      <rect x="-4.5" y="-36" width="9" height="7" rx="1.5" fill="#d9d9d9" stroke="#777" stroke-width="1"/>
+      <rect x="-9" y="-6" width="18" height="12" fill="#fffbeb" stroke="#999" stroke-width="0.8"/>
+      <line x1="-6" y1="-14" x2="-6" y2="14" stroke="#fff" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <!-- Sun -->
+  <g transform="translate(690 90)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+      <g stroke="#ffd54f" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-52" x2="0" y2="-66"/><line x1="0" y1="52" x2="0" y2="66"/>
+        <line x1="-52" y1="0" x2="-66" y2="0"/><line x1="52" y1="0" x2="66" y2="0"/>
+        <line x1="-37" y1="-37" x2="-47" y2="-47"/><line x1="37" y1="37" x2="47" y2="47"/>
+        <line x1="-37" y1="37" x2="-47" y2="47"/><line x1="37" y1="-37" x2="47" y2="-47"/>
+      </g>
+    </g>
+    <circle r="42" fill="#ffd54f"/>
+    <circle r="34" fill="#ffe082"/>
+  </g>
+
+  <!-- Clouds drifting -->
+  <g fill="#fff" opacity="0.9">
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-900 0" dur="30s" repeatCount="indefinite"/>
+      <ellipse cx="150" cy="120" rx="60" ry="22"/>
+      <ellipse cx="185" cy="105" rx="40" ry="26"/>
+      <ellipse cx="120" cy="108" rx="35" ry="20"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="300 0" to="-600 0" dur="30s" repeatCount="indefinite"/>
+      <ellipse cx="150" cy="200" rx="55" ry="18"/>
+      <ellipse cx="180" cy="188" rx="35" ry="22"/>
+      <ellipse cx="120" cy="190" rx="30" ry="17"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="700 0" to="-200 0" dur="30s" repeatCount="indefinite"/>
+      <ellipse cx="150" cy="70" rx="50" ry="16"/>
+      <ellipse cx="178" cy="60" rx="30" ry="19"/>
+    </g>
+  </g>
+
+  <!-- Ground -->
+  <rect x="0" y="500" width="800" height="100" fill="url(#grass)"/>
+  <line x1="0" y1="500" x2="800" y2="500" stroke="#3e7d32" stroke-width="4"/>
+  <line x1="0" y1="530" x2="800" y2="530" stroke="#3e7d32" stroke-width="3" stroke-dasharray="30 50" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="stroke-dashoffset" from="0" to="-80" dur="0.3s" repeatCount="indefinite"/>
+  </line>
+  <line x1="0" y1="565" x2="800" y2="565" stroke="#3e7d32" stroke-width="3" stroke-dasharray="20 70" stroke-linecap="round" opacity="0.4">
+    <animate attributeName="stroke-dashoffset" from="0" to="-90" dur="0.35s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Everything that bobs together -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0; 0 -3; 0 0" dur="1s" repeatCount="indefinite"/>
+
+    <!-- Tail (behind everything) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-6 355 300; 6 355 300; -6 355 300" dur="1s" repeatCount="indefinite"/>
+      <path d="M 358 290 C 300 300, 250 350, 255 430 C 258 470, 290 490, 300 450 C 305 420, 330 400, 360 380 Z"
+            fill="#4a4a4a" stroke="#2b2b2b" stroke-width="3"/>
+      <path d="M 300 330 C 285 370, 280 410, 290 440" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Wheel -->
+    <g transform="translate(400 440)">
+      <circle r="60" fill="none" stroke="#222" stroke-width="10"/>
+      <circle r="60" fill="none" stroke="#555" stroke-width="2"/>
+      <circle r="52" fill="none" stroke="#999" stroke-width="2"/>
+      <g stroke="#bbb" stroke-width="3" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite"/>
+        <line x1="0" y1="-50" x2="0" y2="50"/>
+        <line x1="-50" y1="0" x2="50" y2="0"/>
+        <line x1="-35" y1="-35" x2="35" y2="35"/>
+        <line x1="-35" y1="35" x2="35" y2="-35"/>
+        <line x1="0" y1="-35" x2="0" y2="-5" stroke="#444" stroke-width="5"/>
+        <line x1="0" y1="35" x2="0" y2="5" stroke="#444" stroke-width="5"/>
+        <rect x="-9" y="-42" width="18" height="7" rx="2" fill="#333"/>
+        <rect x="-9" y="35" width="18" height="7" rx="2" fill="#333"/>
+      </g>
+      <circle r="8" fill="#ddd" stroke="#555" stroke-width="2"/>
+    </g>
+
+    <!-- Frame & seat post -->
+    <line x1="400" y1="440" x2="400" y2="325" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
+    <line x1="400" y1="440" x2="400" y2="325" stroke="#e53935" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Far leg (behind body) -->
+    <polyline fill="none" stroke="#5c5c5c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
+              points="388,298 407,387 400,475">
+      <animate attributeName="points" dur="1s" repeatCount="indefinite"
+               values="388,298 407,387 400,475;
+                       388,298 385,370 365,440;
+                       388,298 407,352 400,405;
+                       388,298 415,370 435,440;
+                       388,298 407,387 400,475"/>
+    </polyline>
+    <ellipse rx="11" ry="6" fill="#3a3a3a">
+      <animate attributeName="cx" dur="1s" repeatCount="indefinite" values="400;365;400;435;400"/>
+      <animate attributeName="cy" dur="1s" repeatCount="indefinite" values="475;440;405;440;475"/>
+    </ellipse>
+
+    <!-- Body -->
+    <ellipse cx="385" cy="255" rx="48" ry="58" fill="#7a7a7a" stroke="#444" stroke-width="3" transform="rotate(-8 385 255)"/>
+    <ellipse cx="395" cy="275" rx="26" ry="36" fill="#d7ccc8" transform="rotate(-8 395 275)"/>
+    <path d="M 345 215 q 10 -8 20 0" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Near leg (in front) -->
+    <polyline fill="none" stroke="#6e6e6e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"
+              points="392,300 407,352 400,405">
+      <animate attributeName="points" dur="1s" repeatCount="indefinite"
+               values="392,300 407,352 400,405;
+                       392,300 415,370 435,440;
+                       392,300 407,387 400,475;
+                       392,300 385,370 365,440;
+                       392,300 407,352 400,405"/>
+    </polyline>
+    <ellipse rx="12" ry="7" fill="#2e2e2e">
+      <animate attributeName="cx" dur="1s" repeatCount="indefinite" values="400;435;400;365;400"/>
+      <animate attributeName="cy" dur="1s" repeatCount="indefinite" values="405;440;475;440;405"/>
+    </ellipse>
+
+    <!-- Arms -->
+    <g fill="none" stroke="#7a7a7a" stroke-width="13" stroke-linecap="round">
+      <polyline points="395,225 380,185 360,150">
+        <animate attributeName="points" dur="1s" repeatCount="indefinite"
+                 values="395,225 380,185 360,150; 395,225 378,182 357,142; 395,225 380,185 360,150"/>
+      </polyline>
+      <polyline points="410,225 430,185 442,150" stroke="#6e6e6e">
+        <animate attributeName="points" dur="1s" repeatCount="indefinite"
+                 values="410,225 430,185 442,150; 410,225 432,182 445,142; 410,225 430,185 442,150"/>
+      </polyline>
+    </g>
+    <circle cx="360" cy="150" r="9" fill="#5a5a5a"/>
+    <circle cx="442" cy="150" r="9" fill="#5a5a5a"/>
+
+    <!-- Head -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-3 420 205; 3 420 205; -3 420 205" dur="1s" repeatCount="indefinite"/>
+      <ellipse cx="435" cy="195" rx="30" ry="25" fill="#7a7a7a" stroke="#444" stroke-width="3"/>
+      <!-- Snout -->
+      <path d="M 455 185 C 500 190, 540 205, 565 225 C 567 230, 562 234, 556 232 C 525 222, 490 215, 452 212 Z"
+            fill="#6b6b6b" stroke="#444" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 470 197 C 505 202, 535 212, 556 226" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="562" cy="228" r="3" fill="#222"/>
+      <!-- Ear -->
+      <ellipse cx="420" cy="172" rx="9" ry="12" fill="#7a7a7a" stroke="#444" stroke-width="3" transform="rotate(-20 420 172)"/>
+      <ellipse cx="420" cy="173" rx="4" ry="6" fill="#b0a6a3" transform="rotate(-20 420 173)"/>
+      <!-- Eye -->
+      <circle cx="443" cy="188" r="5" fill="#222"/>
+      <circle cx="445" cy="186" r="1.8" fill="#fff"/>
+      <path d="M 436 178 q 8 -5 15 -1" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Juggling bottles: cascade from right hand, arc to left hand, carry back -->
+    <g>
+      <use href="#bottle" color="url(#glassGreen)">
+        <animateMotion dur="1.2s" repeatCount="indefinite" begin="0s"
+                       path="M442,150 Q400,20 360,150 Q400,105 442,150"/>
+      </use>
+      <use href="#bottle" color="url(#glassAmber)">
+        <animateMotion dur="1.2s" repeatCount="indefinite" begin="-0.4s"
+                       path="M442,150 Q400,20 360,150 Q400,105 442,150"/>
+      </use>
+      <use href="#bottle" color="url(#glassBlue)">
+        <animateMotion dur="1.2s" repeatCount="indefinite" begin="-0.8s"
+                       path="M442,150 Q400,20 360,150 Q400,105 442,150"/>
+      </use>
+    </g>
+  </g>
+
+  <!-- Shadow -->
+  <ellipse cx="400" cy="505" rx="95" ry="10" fill="#000" opacity="0.18">
+    <animate attributeName="rx" values="95;88;95" dur="1s" repeatCount="indefinite"/>
+  </ellipse>
+</svg>

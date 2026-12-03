@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-11-19",
+  "as_of": "2026-12-03",
   "currency": "USD",
   "models": {
     "gpt-5.6-luna": {
@@ -70,8 +70,8 @@
             "zh": "优惠价"
           },
           "description": {
-            "en": "Promotional rates through November 30, 2026. The reviewed official sources do not publish the later rate.",
-            "zh": "优惠价截至 2026-11-30；本次已核验官方来源未公布优惠结束后的单价。"
+            "en": "This estimate uses the promotional rates through November 30, 2026. The alternative reprices the same recorded usage at the published Standard rates after the promotion.",
+            "zh": "本次估算采用截至 2026-11-30 的优惠费率。另一金额按优惠结束后的已公布标准费率重算同一用量。"
           },
           "alternatives": [
             {
@@ -79,7 +79,13 @@
                 "en": "After the promotion",
                 "zh": "优惠结束后"
               },
-              "rates_per_million": null
+              "rates_per_million": {
+                "input": 5,
+                "output": 30,
+                "cacheRead": 0.5,
+                "cacheWrite": 6.25,
+                "reasoning": null
+              }
             }
           ]
         }
@@ -1270,6 +1276,27 @@
         "zh": "Gemini API Standard 付费层 token 费率。输出含思考。缓存读取为隐式缓存，显式缓存不受支持。估价不含搜索、工具和存储费用。"
       },
       "conditions": []
+    },
+    "glm-5.4": {
+      "vendor": "Z.ai",
+      "source_kind": "official",
+      "source": "Z.ai",
+      "source_url": "https://docs.z.ai/guides/overview/pricing",
+      "aliases": [
+        "zai-org/GLM-5.4",
+        "magpie-dmit/commandcode-plan/zai-org/GLM-5.4"
+      ],
+      "rates_per_million": {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.26,
+        "cacheWrite": null,
+        "reasoning": null
+      },
+      "rate_note": {
+        "en": "Z.ai Standard API token prices. Output includes thinking. Cached input uses the published cached-input rate. No separate cache-write token tariff is listed.",
+        "zh": "智谱 Z.ai 标准 API token 费率。输出包含思考，缓存读取按公开的缓存输入价计算。官方未列独立缓存写入 token 费率。"
+      }
     }
   },
   "runs": {
