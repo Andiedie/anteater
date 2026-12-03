@@ -33,6 +33,7 @@ OFFICIAL_ORGS = {
 OFFICIAL_ANNOUNCEMENTS = {
     'Xiaomi': ('https://x.com/XiaomiMiMo/status/2046988157888209365',),
     'StepFun': ('https://x.com/StepFun_ai/status/2127593712020799889',),
+    'MiniMax': ('https://x.com/MiniMax_AI/status/2128508504067436763',),
 }
 UNKNOWN = {'source_url': None, 'date_basis': 'unknown',
            'notes': {'en': 'Official release date not verified.', 'zh': '尚未核实官方发布日期。'}}

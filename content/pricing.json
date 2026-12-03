@@ -1355,6 +1355,28 @@
         "en": "StepFun API rates. Cache-miss input includes cache creation. Output includes reasoning. The amount estimates recorded usage and actual billing is unverified.",
         "zh": "采用阶跃星辰 API 公布的单价。缓存未命中输入价含缓存创建，输出价含思考。金额为用量估算，实际账单尚未核实。"
       }
+    },
+    "minimax-m4": {
+      "vendor": "MiniMax",
+      "source_kind": "official",
+      "source": "MiniMax",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview.md",
+      "aliases": [
+        "minimax/minimax-m4",
+        "MiniMax-M4",
+        "magpie-dmit/commandcode-plan/minimax/minimax-m4"
+      ],
+      "rates_per_million": {
+        "input": 0.8,
+        "output": 3.1,
+        "cacheRead": 0.05,
+        "cacheWrite": null,
+        "reasoning": null
+      },
+      "rate_note": {
+        "en": "MiniMax public API input, output and cache-read rates, also listed by Command Code GOAT. Output includes reasoning. This estimate uses recorded usage. The channel reports no separate cache-write usage and actual billing is unverified.",
+        "zh": "采用 MiniMax 公开 API 的输入、输出及缓存读取费率，与 Command Code GOAT 公示费率一致。输出包含思考。估算按记录用量计算，渠道未单独报告缓存写入，实际账单尚未核实。"
+      }
     }
   },
   "runs": {

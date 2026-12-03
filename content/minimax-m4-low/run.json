@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "slug": "minimax-m4-low",
+  "name": "MiniMax M4",
+  "vendor": "MiniMax",
+  "date": "2026-12-03T16:20:38.134Z",
+  "model_ids": [
+    "magpie-dmit/commandcode-plan/minimax/minimax-m4"
+  ],
+  "providers": [
+    "magpie"
+  ],
+  "reasoning": [
+    "low"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 261.061,
+    "request_seconds": 260.37,
+    "average_tps": 123.48,
+    "tool_calls": 6,
+    "tool_breakdown": {
+      "edit": 1,
+      "read": 2,
+      "write": 3
+    },
+    "assistant_turns": 7,
+    "errors": 0,
+    "tool_errors": 0,
+    "tokens": {
+      "input": 2721,
+      "output": 32151,
+      "cacheRead": 191268,
+      "cacheWrite": 0,
+      "reasoning": 25855,
+      "totalTokens": 226140
+    },
+    "recorded_cost_usd": 0,
+    "cost_usd": null
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/minimax-m4-low.html",
+    "snapshot_url": "./sessions/minimax-m4-low.json",
+    "session_sha256": "3e294c7cfde872d3a6bac561c01a9a9ea7067522407055daa8a99a390ed73894",
+    "export_sha256": "76d02d96c904ebb20ac33375c157991e8aaf8d5c6d846f9a045f620ff6821bcd",
+    "session_id": "01a23cb5-344d-73bd-997c-dc0c9a1ace46",
+    "imported_at": "2026-12-03T16:28:29.055681+00:00",
+    "artwork_sha256": "ee6e059c5384758f5b682bc5fc3f0cb48e778df7175e11f033a2c3fe224bacd5"
+  },
+  "response_model_ids": [
+    "minimax/minimax-m4"
+  ]
+}

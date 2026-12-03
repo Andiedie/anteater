@@ -80,6 +80,7 @@ class ModelReleases(unittest.TestCase):
         accepted = [
             ('Meta', 'https://research.meta.ai/blog/muse-ember'),
             ('Xiaomi', 'https://x.com/XiaomiMiMo/status/2046988157888209365'),
+            ('MiniMax', 'https://x.com/MiniMax_AI/status/2128508504067436763'),
         ]
         rejected = [
             ('Xiaomi', 'https://research.meta.ai/blog/muse-ember'),
@@ -90,6 +91,8 @@ class ModelReleases(unittest.TestCase):
             ('Xiaomi', 'https://x.com/XiaomiMiMo/status/2046988157888209365/extra'),
             ('Xiaomi', 'https://x.com.evil.example/XiaomiMiMo/status/2046988157888209365'),
             ('Xiaomi', 'http://x.com/XiaomiMiMo/status/2046988157888209365'),
+            ('MiniMax', 'https://x.com/MiniMax_AI/status/2128508504067436764'),
+            ('StepFun', 'https://x.com/MiniMax_AI/status/2128508504067436763'),
         ]
         for vendor, url in accepted:
             with self.subTest(accepted=url):
