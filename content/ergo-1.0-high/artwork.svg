@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Anteater riding a unicycle while juggling bottles</title>
+  <desc id="desc">A cheerful, long-snouted anteater pedals a unicycle, swishes its bushy tail, and juggles three spinning glass bottles beneath a sunny sky.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bce8ef"/>
+      <stop offset="1" stop-color="#fff3cf"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9bd6ad"/>
+      <stop offset="1" stop-color="#69b89b"/>
+    </linearGradient>
+    <clipPath id="bodyClip">
+      <ellipse cx="455" cy="320" rx="76" ry="92" transform="rotate(-12 455 320)"/>
+    </clipPath>
+    <g id="bottle">
+      <path d="M-6-32 H6 V-20 C6-15 12-11 12-2 V22 Q12 30 4 30 H-4 Q-12 30-12 22 V-2 C-12-11-6-15-6-20 Z"
+            fill="currentColor" stroke="#30343b" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="-7" y="-38" width="14" height="8" rx="2" fill="#f4e3b2" stroke="#30343b" stroke-width="3"/>
+      <path d="M-7-15 V18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+      <rect x="-12" y="-3" width="24" height="16" rx="3" fill="#fff1b8" stroke="#30343b" stroke-width="2"/>
+      <path d="M-6 5 H6 M-5 9 H4" stroke="#d17b62" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="720" fill="url(#sky)"/>
+  <circle cx="790" cy="116" r="58" fill="#ffd166" opacity=".9"/>
+  <circle cx="790" cy="116" r="76" fill="none" stroke="#ffd166" stroke-width="4" opacity=".3"/>
+
+  <g opacity=".75" fill="#fff">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-18 0;28 0;-18 0" dur="14s" repeatCount="indefinite"/>
+      <ellipse cx="156" cy="128" rx="62" ry="22"/>
+      <circle cx="128" cy="112" r="27"/>
+      <circle cx="172" cy="105" r="35"/>
+    </g>
+    <g opacity=".65">
+      <animateTransform attributeName="transform" type="translate" values="24 0;-24 0;24 0" dur="18s" repeatCount="indefinite"/>
+      <ellipse cx="690" cy="215" rx="55" ry="17"/>
+      <circle cx="670" cy="201" r="23"/>
+      <circle cx="706" cy="198" r="28"/>
+    </g>
+  </g>
+
+  <path d="M0 510 Q130 390 275 503 Q410 365 580 505 Q755 385 960 500 V720 H0 Z" fill="url(#hill)"/>
+  <path d="M0 565 Q160 470 330 565 Q520 450 700 560 Q835 485 960 550 V720 H0 Z" fill="#4da78f" opacity=".72"/>
+  <path d="M0 644 H960 V720 H0 Z" fill="#e8c98f"/>
+  <path d="M55 644 H905" fill="none" stroke="#8c7358" stroke-width="5" stroke-linecap="round"
+        stroke-dasharray="92 30 14 36">
+    <animate attributeName="stroke-dashoffset" from="0" to="-316" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+
+  <g fill="none" stroke="#31826f" stroke-width="5" stroke-linecap="round">
+    <path d="M113 642 q-4-25-17-36 M113 642 q5-30 20-43 M113 642 q0-35-2-49"/>
+    <path d="M833 642 q-3-24-16-35 M833 642 q6-27 20-38 M833 642 q0-31 3-44"/>
+  </g>
+
+  <!-- Ground shadow -->
+  <ellipse cx="480" cy="652" rx="158" ry="16" fill="#725f50" opacity=".22">
+    <animate attributeName="rx" values="158;172;158" dur="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".22;.15;.22" dur="1.2s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Unicycle wheel -->
+  <g>
+    <circle cx="480" cy="540" r="102" fill="#fff" fill-opacity=".3" stroke="#30343b" stroke-width="12"/>
+    <circle cx="480" cy="540" r="89" fill="none" stroke="#d9e5e5" stroke-width="5"/>
+    <g stroke="#71858a" stroke-width="3" opacity=".85">
+      <animateTransform attributeName="transform" type="rotate" from="0 480 540" to="360 480 540" dur="1.2s" repeatCount="indefinite"/>
+      <path d="M480 451 V629 M391 540 H569 M417 477 L543 603 M417 603 L543 477"
+            fill="none"/>
+      <path d="M446 455 L514 625 M396 506 L564 574 M396 574 L564 506 M446 625 L514 455"
+            fill="none"/>
+      <circle cx="480" cy="456" r="6" fill="#ef476f" stroke="none"/>
+    </g>
+    <circle cx="480" cy="540" r="15" fill="#ffd166" stroke="#30343b" stroke-width="5"/>
+  </g>
+
+  <!-- Unicycle fork and seat -->
+  <path d="M466 532 L456 407 Q455 389 472 381 M494 532 L500 405 Q502 389 487 381"
+        fill="none" stroke="#30343b" stroke-width="13" stroke-linecap="round"/>
+  <path d="M466 532 L456 407 Q455 389 472 381 M494 532 L500 405 Q502 389 487 381"
+        fill="none" stroke="#118ab2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M426 378 Q469 363 514 378 Q510 394 474 393 H435 Q423 390 426 378 Z"
+        fill="#30343b"/>
+  <path d="M437 377 Q471 369 501 377" fill="none" stroke="#ef476f" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Rotating crank and pedals -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 480 540" to="360 480 540" dur="2.4s" repeatCount="indefinite"/>
+    <path d="M448 540 H512" stroke="#30343b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M503 540 H526 M434 540 H457" stroke="#30343b" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="512" cy="540" r="7" fill="#ffd166"/>
+    <circle cx="448" cy="540" r="7" fill="#ffd166"/>
+  </g>
+
+  <!-- Rider -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="1.2s"
+                      calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"
+                      repeatCount="indefinite"/>
+
+    <!-- Bushy tail -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-2 410 360;3 410 360;-2 410 360" dur="2.4s"
+                        repeatCount="indefinite"/>
+      <path d="M416 338 C361 319 332 351 292 344 C247 336 219 353 224 385 C231 432 300 452 358 431 C389 420 411 397 425 373 Z"
+            fill="#625b5b" stroke="#30343b" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M278 347 C259 374 264 410 289 435 M329 340 C309 369 315 413 342 439"
+            fill="none" stroke="#d8c6a8" stroke-width="19" opacity=".9"/>
+      <path d="M242 365 Q262 352 281 359 M259 416 Q286 432 312 426"
+            fill="none" stroke="#8e8179" stroke-width="7" stroke-linecap="round"/>
+    </g>
+
+    <!-- Rear leg -->
+    <path fill="none" stroke="#575154" stroke-width="18" stroke-linecap="round">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="
+        M438 367 Q414 448 448 540;
+        M438 367 Q430 435 480 508;
+        M438 367 Q454 444 512 540;
+        M438 367 Q474 456 480 572;
+        M438 367 Q414 448 448 540"/>
+    </path>
+    <ellipse rx="19" ry="9" fill="#454147" stroke="#30343b" stroke-width="4">
+      <animate attributeName="cx" values="448;480;512;480;448" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="540;508;540;572;540" dur="2.4s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Body -->
+    <ellipse cx="455" cy="320" rx="76" ry="92" transform="rotate(-12 455 320)"
+             fill="#8d7f78" stroke="#30343b" stroke-width="6"/>
+    <g clip-path="url(#bodyClip)">
+      <path d="M405 239 C379 292 385 360 415 411 L365 389 C345 327 361 269 390 232 Z"
+            fill="#454148"/>
+      <path d="M389 239 C367 293 374 349 392 382" fill="none" stroke="#e5d4b6" stroke-width="10"/>
+      <ellipse cx="491" cy="342" rx="43" ry="63" fill="#c9b8a2" opacity=".72"/>
+    </g>
+
+    <!-- Front leg -->
+    <path fill="none" stroke="#756a64" stroke-width="19" stroke-linecap="round">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="
+        M480 367 Q523 444 512 540;
+        M480 367 Q526 467 480 572;
+        M480 367 Q454 454 448 540;
+        M480 367 Q443 433 480 508;
+        M480 367 Q523 444 512 540"/>
+    </path>
+    <ellipse rx="20" ry="9" fill="#514a4b" stroke="#30343b" stroke-width="4">
+      <animate attributeName="cx" values="512;480;448;480;512" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="540;572;540;508;540" dur="2.4s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Rear juggling arm -->
+    <path fill="none" stroke="#6c615d" stroke-width="21" stroke-linecap="round">
+      <animate attributeName="d" values="
+        M428 292 Q404 322 390 350;
+        M428 292 Q400 316 386 338;
+        M428 292 Q404 322 390 350" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="390" cy="350" r="14" fill="#575052" stroke="#30343b" stroke-width="4">
+      <animate attributeName="cy" values="350;338;350" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Head and ear -->
+    <circle cx="481" cy="207" r="23" fill="#756963" stroke="#30343b" stroke-width="6"/>
+    <circle cx="481" cy="207" r="10" fill="#c7a89b"/>
+    <ellipse cx="510" cy="245" rx="62" ry="54" fill="#8d7f78" stroke="#30343b" stroke-width="6"/>
+
+    <!-- Long snout -->
+    <path d="M522 228 C561 223 608 238 643 259 Q660 269 648 279 C611 293 562 282 524 266 Z"
+          fill="#96867d" stroke="#30343b" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="648" cy="269" rx="13" ry="10" fill="#30343b"/>
+    <circle cx="652" cy="266" r="3" fill="#fff" opacity=".7"/>
+    <path d="M575 275 Q605 283 633 274" fill="none" stroke="#51484b" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Face -->
+    <ellipse cx="526" cy="237" rx="6" ry="7" fill="#30343b">
+      <animate attributeName="ry" values="7;7;.6;7;7" keyTimes="0;.44;.48;.52;1" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="528" cy="234" r="2" fill="#fff"/>
+    <path d="M513 222 Q527 216 539 222" fill="none" stroke="#454148" stroke-width="5" stroke-linecap="round"/>
+    <path d="M484 194 Q478 179 490 174 Q488 188 500 191 Q501 175 512 176 Q506 190 514 199"
+          fill="#8d7f78" stroke="#30343b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M477 252 Q470 264 480 273" fill="none" stroke="#c9b8a2" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Front juggling arm -->
+    <path fill="none" stroke="#8d7f78" stroke-width="22" stroke-linecap="round">
+      <animate attributeName="d" values="
+        M493 293 Q548 309 590 350;
+        M493 293 Q551 302 596 338;
+        M493 293 Q548 309 590 350" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="590" cy="350" r="14" fill="#756963" stroke="#30343b" stroke-width="4">
+      <animate attributeName="cy" values="350;338;350" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M584 345 l10 7 M588 340 l10 7" stroke="#c9b8a2" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Juggling guide and bottles -->
+  <path d="M390 350 C355 225 405 105 490 92 C575 79 632 208 590 350 C565 424 420 435 390 350 Z"
+        fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 18" opacity=".5">
+    <animate attributeName="stroke-dashoffset" from="0" to="-84" dur="2s" repeatCount="indefinite"/>
+  </path>
+
+  <g color="#2a9d8f">
+    <animateMotion dur="3.6s" begin="0s" repeatCount="indefinite"
+                   path="M390 350 C355 225 405 105 490 92 C575 79 632 208 590 350 C565 424 420 435 390 350 Z"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+      <use href="#bottle"/>
+    </g>
+  </g>
+  <g color="#e76f51">
+    <animateMotion dur="3.6s" begin="-1.2s" repeatCount="indefinite"
+                   path="M390 350 C355 225 405 105 490 92 C575 79 632 208 590 350 C565 424 420 435 390 350 Z"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+      <use href="#bottle"/>
+    </g>
+  </g>
+  <g color="#5386c7">
+    <animateMotion dur="3.6s" begin="-2.4s" repeatCount="indefinite"
+                   path="M390 350 C355 225 405 105 490 92 C575 79 632 208 590 350 C565 424 420 435 390 350 Z"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+      <use href="#bottle"/>
+    </g>
+  </g>
+
+  <!-- Small celebratory sparkles -->
+  <g fill="#fff8d6">
+    <path d="M326 173 l5 12 12 5-12 5-5 12-5-12-12-5 12-5 Z">
+      <animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M659 136 l4 10 10 4-10 4-4 10-4-10-10-4 10-4 Z">
+      <animate attributeName="opacity" values="1;.15;1" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M704 288 l4 9 9 4-9 4-4 9-4-9-9-4 9-4 Z">
+      <animate attributeName="opacity" values=".25;1;.25" dur="1.3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

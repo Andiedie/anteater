@@ -20,6 +20,7 @@ OFFICIAL_DOMAINS = {
     'Alibaba': ('alibabacloud.com', 'aliyun.com', 'qwen.ai', 'qwenlm.github.io'),
     'Moonshot AI': ('moonshot.ai', 'moonshot.cn', 'kimi.com'),
     'MiniMax': ('minimax.io', 'minimaxi.com'),
+    'Amazon': ('aws.amazon.com',),
 }
 OFFICIAL_ORGS = {
     'OpenAI': ('openai',), 'Anthropic': ('anthropics',), 'Google': ('google', 'google-deepmind'),
@@ -31,6 +32,7 @@ OFFICIAL_ORGS = {
 # Individually reviewed manufacturer announcements; this does not trust a social host or every post by an account.
 OFFICIAL_ANNOUNCEMENTS = {
     'Xiaomi': ('https://x.com/XiaomiMiMo/status/2046988157888209365',),
+    'StepFun': ('https://x.com/StepFun_ai/status/2127593712020799889',),
 }
 UNKNOWN = {'source_url': None, 'date_basis': 'unknown',
            'notes': {'en': 'Official release date not verified.', 'zh': '尚未核实官方发布日期。'}}
