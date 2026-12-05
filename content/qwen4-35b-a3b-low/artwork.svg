@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <title>An anteater riding a unicycle while juggling bottles</title>
+
+  <defs>
+    <!-- Sky gradient -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aee7ff"/>
+      <stop offset="1" stop-color="#e8f9ff"/>
+    </linearGradient>
+
+    <!-- Bottle shape -->
+    <g id="bottle">
+      <rect x="-7" y="-14" width="14" height="28" rx="4" fill="#2e8b57" stroke="#1d5c39" stroke-width="1.5"/>
+      <rect x="-3" y="-24" width="6" height="12" rx="2" fill="#2e8b57" stroke="#1d5c39" stroke-width="1.5"/>
+      <rect x="-4" y="-27" width="8" height="4" rx="1.5" fill="#c8a24a"/>
+      <rect x="-5" y="-6" width="10" height="9" rx="1" fill="#f4e9d0"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="450" fill="url(#sky)"/>
+  <circle cx="520" cy="70" r="38" fill="#ffd75e">
+    <animate attributeName="r" values="38;41;38" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <ellipse cx="110" cy="70" rx="55" ry="18" fill="#ffffff" opacity="0.9">
+    <animateTransform attributeName="transform" type="translate" values="0 0; 30 0; 0 0" dur="14s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="330" cy="45" rx="45" ry="14" fill="#ffffff" opacity="0.8">
+    <animateTransform attributeName="transform" type="translate" values="0 0; -25 0; 0 0" dur="11s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Ground -->
+  <rect x="0" y="380" width="600" height="70" fill="#8bc34a"/>
+  <rect x="0" y="380" width="600" height="8" fill="#7cb342"/>
+
+  <!-- ===== JUGGLING BOTTLES (3-bottle cascade) ===== -->
+  <!-- Each bottle: arc up (translate with keySplines), staggered by 0.6s of a 1.8s cycle -->
+  <g>
+    <use href="#bottle" x="0" y="0">
+      <animateTransform attributeName="transform" type="translate"
+        values="200,180; 250,60; 300,180"
+        keyTimes="0; 0.5; 1"
+        calcMode="spline" keySplines="0.33 0 0.67 1; 0.33 0 0.67 1"
+        dur="1.8s" begin="0s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" additive="sum"
+        values="-15; 15; -15" dur="1.8s" begin="0s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <g>
+    <use href="#bottle">
+      <animateTransform attributeName="transform" type="translate"
+        values="300,180; 350,60; 400,180"
+        keyTimes="0; 0.5; 1"
+        calcMode="spline" keySplines="0.33 0 0.67 1; 0.33 0 0.67 1"
+        dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" additive="sum"
+        values="15; -15; 15" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <g>
+    <use href="#bottle">
+      <animateTransform attributeName="transform" type="translate"
+        values="250,180; 300,60; 350,180"
+        keyTimes="0; 0.5; 1"
+        calcMode="spline" keySplines="0.33 0 0.67 1; 0.33 0 0.67 1"
+        dur="1.8s" begin="1.2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" additive="sum"
+        values="-15; 15; -15" dur="1.8s" begin="1.2s" repeatCount="indefinite"/>
+    </use>
+  </g>
+
+  <!-- ===== RIDER GROUP: gentle bob while rolling ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 0 -4; 0 0; 0 -4; 0 0" dur="1.2s" repeatCount="indefinite"/>
+
+    <!-- Unicycle wheel (spins) -->
+    <g transform="translate(300,350)">
+      <circle r="42" fill="none" stroke="#37474f" stroke-width="8"/>
+      <circle r="42" fill="none" stroke="#546e7a" stroke-width="3"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+          from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+        <line x1="-40" y1="0" x2="40" y2="0" stroke="#90a4ae" stroke-width="3"/>
+        <line x1="-20" y1="-34.6" x2="20" y2="34.6" stroke="#90a4ae" stroke-width="3"/>
+        <line x1="-20" y1="34.6" x2="20" y2="-34.6" stroke="#90a4ae" stroke-width="3"/>
+        <circle r="7" fill="#37474f"/>
+        <!-- pedals -->
+        <rect x="-4" y="-30" width="8" height="6" rx="2" fill="#263238"/>
+        <rect x="-4" y="24" width="8" height="6" rx="2" fill="#263238"/>
+      </g>
+    </g>
+
+    <!-- Frame + seat -->
+    <line x1="300" y1="350" x2="300" y2="285" stroke="#37474f" stroke-width="7" stroke-linecap="round"/>
+    <rect x="284" y="275" width="32" height="12" rx="6" fill="#5d4037"/>
+
+    <!-- ===== ANTEATER ===== -->
+    <!-- Tail (curled, wags) -->
+    <g transform="translate(250,280)">
+      <animateTransform attributeName="transform" type="rotate" additive="sum"
+        values="-6; 6; -6" dur="1.5s" repeatCount="indefinite"/>
+      <path d="M0,0 Q -45,5 -65,-25 Q -75,-45 -60,-55 Q -50,-60 -45,-45 Q -35,-15 0,-12 Z"
+            fill="#8d8d8d"/>
+    </g>
+
+    <!-- Body -->
+    <ellipse cx="300" cy="245" rx="52" ry="42" fill="#9e9e9e"/>
+    <!-- Gray-and-black vest pattern -->
+    <path d="M300,203 Q 330,245 300,287 Q 315,245 300,203 Z" fill="#4e4e4e" opacity="0.6"/>
+    <path d="M262,225 Q 300,210 338,225 L 338,235 Q 300,222 262,235 Z" fill="#4e4e4e" opacity="0.6"/>
+
+    <!-- Legs pedaling -->
+    <g stroke="#7d7d7d" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M292,278 Q 285,310 296,322">
+        <animate attributeName="d" dur="1.2s" repeatCount="indefinite"
+          values="M292,278 Q 285,310 296,322;
+                  M292,278 Q 305,305 300,318;
+                  M292,278 Q 315,300 304,322;
+                  M292,278 Q 300,305 300,322;
+                  M292,278 Q 285,310 296,322"/>
+      </path>
+    </g>
+    <g stroke="#7d7d7d" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M308,278 Q 318,308 306,320">
+        <animate attributeName="d" dur="1.2s" repeatCount="indefinite"
+          values="M308,278 Q 318,308 306,320;
+                  M308,278 Q 295,302 296,318;
+                  M308,278 Q 288,302 296,322;
+                  M308,278 Q 300,305 300,322;
+                  M308,278 Q 318,308 306,320"/>
+      </path>
+    </g>
+
+    <!-- Neck/head group -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" additive="sum"
+        values="-2 300 215; 2 300 215; -2 300 215" dur="1.2s" repeatCount="indefinite"/>
+      <!-- Head -->
+      <circle cx="300" cy="195" r="26" fill="#9e9e9e"/>
+      <!-- Long snout -->
+      <path d="M318,190 Q 380,196 385,204 Q 380,212 318,206 Z" fill="#b0b0b0"/>
+      <path d="M318,190 Q 380,196 385,204 L 385,200 Q 378,193 318,187 Z" fill="#8a8a8a"/>
+      <circle cx="384" cy="203" r="5" fill="#2b2b2b"/>
+      <!-- Mask stripe -->
+      <path d="M286,178 Q 300,168 316,178 L 320,196 Q 300,186 282,196 Z" fill="#4e4e4e" opacity="0.75"/>
+      <!-- Eye -->
+      <circle cx="306" cy="190" r="4.5" fill="#1b1b1b"/>
+      <circle cx="307.5" cy="188.5" r="1.5" fill="#ffffff"/>
+      <!-- Ear -->
+      <ellipse cx="282" cy="172" rx="8" ry="12" fill="#7d7d7d" transform="rotate(-20 282 172)"/>
+
+      <!-- Arms juggling (both raised, waving) -->
+      <g stroke="#8d8d8d" stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M270,235 Q 245,215 240,190">
+          <animate attributeName="d" dur="0.9s" repeatCount="indefinite"
+            values="M270,235 Q 245,215 240,190;
+                    M270,235 Q 240,220 232,198;
+                    M270,235 Q 245,215 240,190"/>
+        </path>
+        <path d="M330,235 Q 355,215 360,190">
+          <animate attributeName="d" dur="0.9s" repeatCount="indefinite"
+            values="M330,235 Q 355,215 360,190;
+                    M330,235 Q 360,220 368,198;
+                    M330,235 Q 355,215 360,190"/>
+        </path>
+      </g>
+      <!-- Long sticky tongue flick (bonus anteater trait) -->
+      <path d="M380,206 Q 400,210 410,204" stroke="#e57373" stroke-width="4" fill="none" stroke-linecap="round">
+        <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+          values="M380,206 Q 382,206 383,205;
+                  M380,206 Q 400,212 412,204;
+                  M380,206 Q 382,206 383,205"
+          keyTimes="0; 0.4; 1"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- Shadow -->
+  <ellipse cx="300" cy="395" rx="70" ry="8" fill="#000000" opacity="0.15">
+    <animate attributeName="rx" values="70;64;70;64;70" dur="1.2s" repeatCount="indefinite"/>
+  </ellipse>
+</svg>

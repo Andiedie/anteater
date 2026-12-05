@@ -311,6 +311,7 @@ def check():
         assert 'https://unpkg.com' not in page
         assert not re.search(r'CPA|cliproxyapi|opencode-go', page)
         public = json.loads(re.search(r'<script type="application/json" id="catalog-data">(.*?)</script>', page, re.S)[1])
+        price_snapshot = json.loads(gallery.PRICES.read_text())
         local_runs = [run for run in public if run['source'].get('kind') == 'local']
         for run in local_runs:
             for extension in ('json', 'html'):
@@ -368,7 +369,9 @@ def check():
             assert run['price']['basis'] in ('official', 'unknown')
             assert run['price']['amount_usd'] is None or run['price']['amount_usd'] >= 0
             if run['price']['amount_usd'] is not None:
-                assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-03'
+                assert run['price']['basis'] == 'official'
+                model_price = price_snapshot['models'][run['price']['model_id']]
+                assert run['price']['checked_at'] == max(price_snapshot['as_of'], model_price.get('source_checked_at', price_snapshot['as_of']))
         assert 'i18n.js' in page and 'id="language"' in page
         assert 'motion-toggle' not in page and 'Play all animations' not in page
         assert all(control not in page for control in ('data-motion', 'data-restart', 'preview-controls'))

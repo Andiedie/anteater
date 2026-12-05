@@ -1,0 +1,232 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes pedaling {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    @keyframes armSwing {
+      0%, 100% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+    }
+    
+    @keyframes juggle {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+      25% { transform: translateY(-120px) translateX(-40px) scale(0.9); opacity: 0.9; }
+      50% { transform: translateY(-160px) translateX(0) scale(0.8); opacity: 0.7; }
+      75% { transform: translateY(-120px) translateX(40px) scale(0.9); opacity: 0.9; }
+      100% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+    }
+    
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    
+    @keyframes headBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+    
+    .wheel {
+      animation: wheelSpin 2s linear infinite;
+      transform-origin: center;
+    }
+    
+    .rider-body {
+      animation: pedaling 0.8s ease-in-out infinite;
+    }
+    
+    .juggling-arm {
+      animation: armSwing 1.2s ease-in-out infinite;
+      transform-origin: 350px 280px;
+    }
+    
+    .bottle-1 {
+      animation: juggle 2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    
+    .bottle-2 {
+      animation: juggle 2s ease-in-out infinite 0.66s;
+      transform-origin: center;
+    }
+    
+    .bottle-3 {
+      animation: juggle 2s ease-in-out infinite 1.33s;
+      transform-origin: center;
+    }
+    
+    .tail {
+      animation: tailWag 1.5s ease-in-out infinite;
+      transform-origin: 280px 320px;
+    }
+    
+    .head-group {
+      animation: headBob 0.8s ease-in-out infinite;
+    }
+  </style>
+  
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Unicycle wheel pattern -->
+    <radialGradient id="wheelGradient">
+      <stop offset="0%" style="stop-color:#333;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#555;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#222;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Sky background -->
+  <rect width="800" height="600" fill="url(#skyGradient)"/>
+  
+  <!-- Ground -->
+  <ellipse cx="400" cy="580" rx="380" ry="30" fill="#8B7355" opacity="0.6"/>
+  
+  <!-- Shadow under unicycle -->
+  <ellipse cx="400" cy="520" rx="60" ry="15" fill="#333" opacity="0.3"/>
+  
+  <!-- Unicycle -->
+  <g class="unicycle">
+    <!-- Wheel -->
+    <circle cx="400" cy="480" r="45" fill="none" stroke="#333" stroke-width="8"/>
+    <circle cx="400" cy="480" r="40" fill="url(#wheelGradient)" class="wheel"/>
+    <!-- Spokes -->
+    <g class="wheel">
+      <line x1="400" y1="440" x2="400" y2="520" stroke="#666" stroke-width="2"/>
+      <line x1="360" y1="480" x2="440" y2="480" stroke="#666" stroke-width="2"/>
+      <line x1="372" y1="452" x2="428" y2="508" stroke="#666" stroke-width="2"/>
+      <line x1="428" y1="452" x2="372" y2="508" stroke="#666" stroke-width="2"/>
+    </g>
+    <!-- Hub -->
+    <circle cx="400" cy="480" r="8" fill="#888"/>
+    
+    <!-- Pedals -->
+    <rect x="385" y="475" width="30" height="10" rx="3" fill="#444"/>
+    
+    <!-- Seat post -->
+    <rect x="396" y="380" width="8" height="100" fill="#666" rx="2"/>
+    
+    <!-- Seat -->
+    <ellipse cx="400" cy="375" rx="25" ry="12" fill="#8B4513"/>
+    <ellipse cx="400" cy="372" rx="22" ry="10" fill="#A0522D"/>
+    
+    <!-- Handlebars -->
+    <path d="M 395 380 Q 390 360 385 350 L 375 350 Q 370 360 375 380" 
+          fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 405 380 Q 410 360 415 350 L 425 350 Q 430 360 425 380" 
+          fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Anteater -->
+  <g class="rider-body">
+    <!-- Tail -->
+    <g class="tail">
+      <path d="M 280 320 Q 220 310 180 340 Q 160 360 170 380" 
+            fill="none" stroke="#8B7355" stroke-width="25" stroke-linecap="round"/>
+      <path d="M 180 340 Q 165 350 170 370" 
+            fill="none" stroke="#A0826A" stroke-width="20" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Body -->
+    <ellipse cx="340" cy="320" rx="65" ry="55" fill="#8B7355"/>
+    <ellipse cx="340" cy="315" rx="60" ry="48" fill="#9B8365"/>
+    
+    <!-- Belly patch -->
+    <ellipse cx="350" cy="340" rx="35" ry="30" fill="#C4A77C"/>
+    
+    <!-- Legs on pedals -->
+    <path d="M 370 360 Q 385 400 395 470 L 405 475 Q 400 400 380 355" 
+          fill="#7A6347" stroke="#6B5639" stroke-width="2"/>
+    <path d="M 350 360 Q 360 420 370 480 L 380 485 Q 375 425 360 355" 
+          fill="#7A6347" stroke="#6B5639" stroke-width="2"/>
+    
+    <!-- Feet on pedals -->
+    <ellipse cx="400" cy="478" rx="12" ry="6" fill="#5D4E37"/>
+    <ellipse cx="375" cy="483" rx="12" ry="6" fill="#5D4E37"/>
+    
+    <!-- Arms holding handlebars -->
+    <path d="M 320 300 Q 340 320 375 350 L 380 345 Q 345 315 325 295" 
+          fill="#8B7355" stroke="#7A6347" stroke-width="2"/>
+    
+    <g class="juggling-arm">
+      <path d="M 350 280 Q 380 260 410 250 Q 430 245 440 250" 
+            fill="none" stroke="#8B7355" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 430 248 Q 445 245 450 250 Q 455 255 450 260" 
+            fill="#C4A77C" stroke="#8B7355" stroke-width="2"/>
+    </g>
+    
+    <!-- Head and snout group -->
+    <g class="head-group">
+      <!-- Head -->
+      <ellipse cx="320" cy="260" rx="35" ry="30" fill="#8B7355"/>
+      
+      <!-- Long snout -->
+      <path d="M 340 255 Q 380 250 420 245 Q 440 243 450 245 Q 455 248 450 252 Q 440 255 420 253 Q 380 258 345 260" 
+            fill="#7A6347"/>
+      
+      <!-- Snout tip (nose) -->
+      <circle cx="448" cy="248" r="6" fill="#2F2F2F"/>
+      
+      <!-- Eye -->
+      <circle cx="325" cy="250" r="8" fill="#FFF"/>
+      <circle cx="327" cy="250" r="5" fill="#2F2F2F"/>
+      <circle cx="329" cy="248" r="2" fill="#FFF"/>
+      
+      <!-- Ear -->
+      <ellipse cx="295" cy="240" rx="12" ry="18" fill="#8B7355"/>
+      <ellipse cx="295" cy="242" rx="8" ry="12" fill="#C4A77C"/>
+      
+      <!-- Mouth line -->
+      <path d="M 420 252 Q 430 254 435 252" 
+            fill="none" stroke="#5D4E37" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+  
+  <!-- Juggling bottles -->
+  <g class="bottle-1">
+    <rect x="435" y="180" width="20" height="45" rx="10" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+    <rect x="440" y="165" width="10" height="20" rx="5" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+    <rect x="437" y="160" width="16" height="8" rx="4" fill="#66BB6A" stroke="#2E7D32" stroke-width="1"/>
+    <ellipse cx="445" cy="200" rx="8" ry="3" fill="#81C784" opacity="0.6"/>
+  </g>
+  
+  <g class="bottle-2">
+    <rect x="385" y="140" width="20" height="45" rx="10" fill="#2196F3" stroke="#1565C0" stroke-width="2"/>
+    <rect x="390" y="125" width="10" height="20" rx="5" fill="#2196F3" stroke="#1565C0" stroke-width="2"/>
+    <rect x="387" y="120" width="16" height="8" rx="4" fill="#42A5F5" stroke="#1565C0" stroke-width="1"/>
+    <ellipse cx="395" cy="160" rx="8" ry="3" fill="#64B5F6" opacity="0.6"/>
+  </g>
+  
+  <g class="bottle-3">
+    <rect x="335" y="180" width="20" height="45" rx="10" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+    <rect x="340" y="165" width="10" height="20" rx="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+    <rect x="337" y="160" width="16" height="8" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1"/>
+    <ellipse cx="345" cy="200" rx="8" ry="3" fill="#FFCC80" opacity="0.6"/>
+  </g>
+  
+  <!-- Motion lines for wheels -->
+  <g opacity="0.3">
+    <path d="M 355 480 L 345 478 L 345 482 Z" fill="#666"/>
+    <path d="M 445 480 L 455 478 L 455 482 Z" fill="#666"/>
+    <path d="M 400 435 L 398 425 L 402 425 Z" fill="#666"/>
+    <path d="M 400 525 L 398 535 L 402 535 Z" fill="#666"/>
+  </g>
+  
+  <!-- Speed lines -->
+  <g opacity="0.2">
+    <line x1="150" y1="350" x2="180" y2="350" stroke="#666" stroke-width="3" stroke-linecap="round"/>
+    <line x1="140" y1="380" x2="175" y2="380" stroke="#666" stroke-width="3" stroke-linecap="round"/>
+    <line x1="160" y1="410" x2="185" y2="410" stroke="#666" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

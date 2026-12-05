@@ -121,7 +121,7 @@ python3 tests/test_cache_assumptions.py
 python3 scripts/gallery.py build
 ```
 
-`content/pricing.json` is the reviewed **official API price snapshot** (schema 2). All models share its `as_of` date, so comparisons do not mix historical SDK estimates with current prices. `models` stores manufacturer links, explicit model-ID aliases, USD token rates and applicable conditions. Matching requires the exact ID and maker; retired versions are not silently priced as their replacements. Builds never fetch prices or modify source metrics. The previous models.dev/OpenRouter/LiteLLM refresh path has been removed.
+`content/pricing.json` is the reviewed **official API price snapshot** (schema 2). Its `as_of` date records the last full review. A newly reviewed model can carry a later `source_checked_at` date for its own official source. `models` stores manufacturer links, explicit model-ID aliases, USD token rates and applicable conditions. Matching requires the exact ID and maker; retired versions are not silently priced as their replacements. Builds never fetch prices or modify source metrics. The previous models.dev/OpenRouter/LiteLLM refresh path has been removed.
 
 Every delivered SVG needs a computable, reviewed estimate. For a retired model, use its own archived official tariff covering the recorded date. A profile's `historical_rates` stores the manufacturer's dated quote and audited coverage; the estimator selects exactly one matching period and shows **Historical official rates** beside the amount. The shared `as_of` remains the review date, while the historical tariff period is displayed separately. Replacement model prices, SDK cost fields, and unpublished cached-token rates cannot substitute for this evidence.
 

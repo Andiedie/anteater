@@ -1377,6 +1377,31 @@
         "en": "MiniMax public API input, output and cache-read rates, also listed by Command Code GOAT. Output includes reasoning. This estimate uses recorded usage. The channel reports no separate cache-write usage and actual billing is unverified.",
         "zh": "采用 MiniMax 公开 API 的输入、输出及缓存读取费率，与 Command Code GOAT 公示费率一致。输出包含思考。估算按记录用量计算，渠道未单独报告缓存写入，实际账单尚未核实。"
       }
+    },
+    "qwen4-35b-a3b": {
+      "vendor": "Alibaba",
+      "source_kind": "official",
+      "source": "Alibaba Cloud Model Studio",
+      "source_url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen4-35b-a3b",
+      "source_checked_at": "2026-12-05",
+      "aliases": [
+        "qwen/qwen4-35b-a3b",
+        "qwen/qwen4-35b-a3b-20261203"
+      ],
+      "region": "Singapore",
+      "deployment_scope": "International",
+      "rates_per_million": {
+        "input": 0.06,
+        "output": 0.36,
+        "cacheRead": 0.003,
+        "cacheWrite": 0.075,
+        "reasoning": null
+      },
+      "cache_write_ttl_seconds": 300,
+      "rate_note": {
+        "en": "Singapore International standard pay-as-you-go. Output includes reasoning. Implicit and explicit cache hits share the same rate. The listed cache-write rate applies to 5-minute explicit writes. OpenRouter reported zero cache writes for these runs.",
+        "zh": "采用新加坡 International 标准按量报价。输出含思考。隐式与显式缓存命中同价，所列写入价适用于 5 分钟显式缓存。本批 OpenRouter 逐笔报告的缓存写入量均为 0。"
+      }
     }
   },
   "runs": {

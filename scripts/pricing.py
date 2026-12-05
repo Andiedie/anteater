@@ -48,7 +48,8 @@ def find_price(run, snapshot):
         if (profile.get('source_kind') == 'official' and profile['vendor'] == run['vendor']
                 and run['model_ids'][0] in [model_id, *profile.get('aliases', [])]):
             resolved = (historical_price(run, profile) or profile) if profile.get('unavailable') else profile
-            return {**resolved, 'model_id': model_id, 'checked_at': snapshot['as_of']}
+            checked_at = max(snapshot['as_of'], resolved.get('source_checked_at', snapshot['as_of']))
+            return {**resolved, 'model_id': model_id, 'checked_at': checked_at}
     return None
 
 

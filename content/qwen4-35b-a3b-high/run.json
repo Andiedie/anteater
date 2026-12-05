@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "slug": "qwen4-35b-a3b-high",
+  "name": "Qwen4 35B A3B",
+  "vendor": "Alibaba",
+  "date": "2026-12-05T07:36:10.868Z",
+  "model_ids": [
+    "qwen/qwen4-35b-a3b"
+  ],
+  "providers": [
+    "openrouter"
+  ],
+  "reasoning": [
+    "high"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 46.901,
+    "request_seconds": 46.799,
+    "average_tps": 260.75,
+    "tool_calls": 1,
+    "tool_breakdown": {
+      "write": 1
+    },
+    "assistant_turns": 2,
+    "errors": 0,
+    "tool_errors": 0,
+    "tokens": {
+      "input": 13348,
+      "output": 12203,
+      "cacheRead": 1280,
+      "cacheWrite": 0,
+      "reasoning": 7900,
+      "totalTokens": 26831
+    },
+    "recorded_cost_usd": 0.0051978,
+    "cost_usd": 0.0051978
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/qwen4-35b-a3b-high.html",
+    "snapshot_url": "./sessions/qwen4-35b-a3b-high.json",
+    "session_sha256": "1e0d6f7462eac0547a503fff89707c87fed5ddb06986c2c9338b7eed95738b6e",
+    "export_sha256": "570e04078418df23320a2329f35141cffe8fe3c0aa30037f78c30234f2217ced",
+    "session_id": "01a24521-c56c-718f-a159-e2f4952e0766",
+    "imported_at": "2026-12-05T07:41:41.918367+00:00",
+    "artwork_sha256": "5f4a21fcbead03b8dd61ee7028e41e5fac92b2e6556ffe67f46073c8ac41354d"
+  },
+  "response_model_ids": [
+    "qwen/qwen4-35b-a3b-20261203"
+  ]
+}

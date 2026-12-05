@@ -23,6 +23,11 @@ def check():
     price = pricing.display_price(run, snapshot)
     assert price['basis'] == 'official' and price['amount_usd'] == .00403
     assert price['checked_at'] == snapshot['as_of'] and run == baseline
+    separately_reviewed = deepcopy(snapshot)
+    separately_reviewed['models']['gpt-test']['source_checked_at'] = '2026-10-23'
+    assert pricing.display_price(run, separately_reviewed)['checked_at'] == '2026-10-23'
+    separately_reviewed['as_of'] = '2026-10-24'
+    assert pricing.display_price(run, separately_reviewed)['checked_at'] == '2026-10-24'
     for amount in (None, 0, 99):
         candidate = {**run, 'metrics': {**run['metrics'], 'cost_usd': amount}}
         assert pricing.display_price(candidate, {})['amount_usd'] is None
