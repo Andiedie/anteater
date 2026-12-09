@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">An anteater riding a unicycle while juggling bottles</title>
+  <desc id="desc">A giant anteater with a long snout and bushy tail pedals a red unicycle and juggles three bottles.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ec8f7"/>
+      <stop offset="0.65" stop-color="#cdeffd"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfa07e"/>
+      <stop offset="0.55" stop-color="#a98a68"/>
+      <stop offset="1" stop-color="#8a6f52"/>
+    </linearGradient>
+    <linearGradient id="tailGrad" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9b7d5e"/>
+      <stop offset="1" stop-color="#5f4a36"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7ae" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff7ae" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Reusable bottle, origin at its centre. Colour comes from `color`. -->
+    <g id="bottle">
+      <rect x="-7" y="-32" width="14" height="11" rx="3" fill="#374151"/>
+      <rect x="-7" y="-32" width="14" height="4" rx="2" fill="#9ca3af" opacity="0.7"/>
+      <path d="M -6 -21 L 6 -21 L 12 -10 L -12 -10 Z" fill="currentColor"/>
+      <rect x="-14" y="-11" width="28" height="46" rx="10" fill="currentColor"/>
+      <rect x="-14" y="-11" width="28" height="46" rx="10" fill="none" stroke="#000000" stroke-opacity="0.25" stroke-width="2"/>
+      <rect x="-10" y="4" width="20" height="16" rx="3" fill="#ffffff" opacity="0.92"/>
+      <circle cx="0" cy="12" r="4" fill="currentColor" opacity="0.75"/>
+      <path d="M -8 -6 L -8 26" stroke="#ffffff" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <style>
+    .wheel-spin { transform-origin: 400px 470px; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .rider-bob { animation: bob 0.45s ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+    .tail { transform-origin: 268px 302px; animation: wag 1.3s ease-in-out infinite alternate; }
+    @keyframes wag { from { transform: rotate(-2.5deg); } to { transform: rotate(3.5deg); } }
+
+    .head { transform-origin: 498px 262px; animation: headBob 0.9s ease-in-out infinite alternate; }
+    @keyframes headBob { from { transform: rotate(-1.5deg); } to { transform: rotate(2.5deg); } }
+
+    .ear { transform-origin: 497px 205px; animation: earWiggle 0.9s ease-in-out infinite alternate; }
+    @keyframes earWiggle { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+
+    .scarf-tail { transform-origin: 488px 258px; animation: flutter 0.55s ease-in-out infinite alternate; }
+    @keyframes flutter { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(5deg) translateY(-4px); } }
+
+    .leg-near { transform-origin: 362px 322px; animation: pedalNear 0.9s ease-in-out infinite alternate; }
+    @keyframes pedalNear { from { transform: rotate(-15deg); } to { transform: rotate(15deg); } }
+
+    .leg-far { transform-origin: 352px 322px; animation: pedalFar 0.9s ease-in-out infinite alternate; }
+    @keyframes pedalFar { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+
+    .arm-back { transform-origin: 462px 292px; animation: catchBack 0.8s ease-in-out infinite alternate; }
+    @keyframes catchBack { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+
+    .arm-front { transform-origin: 486px 298px; animation: catchFront 0.8s ease-in-out infinite alternate; }
+    @keyframes catchFront { from { transform: rotate(5deg); } to { transform: rotate(-4deg); } }
+
+    .tongue { transform-origin: 618px 286px; animation: flick 3.2s ease-in-out infinite; }
+    @keyframes flick {
+      0%, 62% { transform: scale(0); opacity: 0; }
+      68% { transform: scale(1); opacity: 1; }
+      78% { transform: scale(1); opacity: 1; }
+      86%, 100% { transform: scale(0); opacity: 0; }
+    }
+
+    .eye { transform-origin: 524px 243px; animation: blink 3.4s ease-in-out infinite; }
+    @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(0.12); } }
+
+    .ground-move { animation: groundMove 0.7s linear infinite; }
+    @keyframes groundMove { from { transform: translateX(0); } to { transform: translateX(-160px); } }
+
+    .cloud1 { animation: drift 9s ease-in-out infinite alternate; }
+    .cloud2 { animation: drift 13s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { from { transform: translateX(28px); } to { transform: translateX(-28px); } }
+
+    .speed { animation: speedPulse 0.45s ease-in-out infinite alternate; }
+    @keyframes speedPulse { from { opacity: 0.25; } to { opacity: 0.75; } }
+
+    .shadow { transform-origin: 400px 557px; animation: shadowPulse 0.45s ease-in-out infinite alternate; }
+    @keyframes shadowPulse { from { transform: scaleX(1); opacity: 0.28; } to { transform: scaleX(0.94); opacity: 0.2; } }
+  </style>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="678" cy="92" r="86" fill="url(#sunGlow)"/>
+  <circle cx="678" cy="92" r="38" fill="#fde68a"/>
+  <circle cx="678" cy="92" r="38" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="3"/>
+
+  <g class="cloud1" fill="#ffffff" opacity="0.92">
+    <ellipse cx="150" cy="88" rx="62" ry="24"/>
+    <ellipse cx="185" cy="72" rx="42" ry="22"/>
+    <ellipse cx="115" cy="74" rx="34" ry="18"/>
+  </g>
+  <g class="cloud2" fill="#ffffff" opacity="0.8">
+    <ellipse cx="470" cy="62" rx="52" ry="19"/>
+    <ellipse cx="498" cy="48" rx="34" ry="17"/>
+    <ellipse cx="730" cy="178" rx="46" ry="16"/>
+  </g>
+
+  <!-- Distant hills / trees -->
+  <path d="M0 470 Q 140 410 300 462 T 800 452 L800 600 L0 600 Z" fill="#86c98a" opacity="0.75"/>
+  <g fill="#5da866">
+    <path d="M62 500 l16 -52 16 52 Z"/><path d="M82 504 l14 -40 14 40 Z"/>
+    <path d="M700 502 l16 -54 16 54 Z"/><path d="M722 506 l12 -36 12 36 Z"/>
+  </g>
+  <rect x="77" y="494" width="6" height="16" fill="#7c5a3a"/>
+  <rect x="715" y="496" width="6" height="18" fill="#7c5a3a"/>
+
+  <!-- Ground / path -->
+  <rect y="545" width="800" height="55" fill="#d9b078"/>
+  <path d="M0 545 L800 545 L800 553 L0 553 Z" fill="#b98d55"/>
+  <g class="ground-move">
+    <g stroke="#8a6844" stroke-width="5" stroke-linecap="round" opacity="0.7">
+      <path d="M-160 580 h58 M0 580 h58 M160 580 h58 M320 580 h58 M480 580 h58 M640 580 h58 M800 580 h58 M960 580 h58"/>
+      <path d="M-160 565 h34 M0 565 h34 M160 565 h34 M320 565 h34 M480 565 h34 M640 565 h34 M800 565 h34 M960 565 h34"/>
+    </g>
+    <g fill="#6aa84f">
+      <path d="M-120 548 q4 -18 10 -4 q6 -14 8 4 Z M40 548 q4 -18 10 -4 q6 -14 8 4 Z M200 548 q4 -18 10 -4 q6 -14 8 4 Z M360 548 q4 -18 10 -4 q6 -14 8 4 Z M520 548 q4 -18 10 -4 q6 -14 8 4 Z M680 548 q4 -18 10 -4 q6 -14 8 4 Z M840 548 q4 -18 10 -4 q6 -14 8 4 Z M1000 548 q4 -18 10 -4 q6 -14 8 4 Z"/>
+    </g>
+  </g>
+
+  <ellipse class="shadow" cx="400" cy="558" rx="118" ry="13" fill="#3f2d18"/>
+
+  <!-- Speed lines -->
+  <g class="speed" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6">
+    <path d="M58 250 h64 M30 300 h86 M66 352 h58"/>
+  </g>
+
+  <!-- Unicycle wheel (behind rider) -->
+  <g>
+    <circle cx="400" cy="470" r="86" fill="#e5e7eb" fill-opacity="0.25"/>
+    <circle cx="400" cy="470" r="85" fill="none" stroke="#232a31" stroke-width="15"/>
+    <circle cx="400" cy="470" r="74" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+    <g class="wheel-spin">
+      <g stroke="#94a3b8" stroke-width="4">
+        <path d="M400 470 L400 398 M400 470 L400 542 M400 470 L328 470 M400 470 L472 470"/>
+        <path d="M400 470 L349 419 M400 470 L451 419 M400 470 L349 521 M400 470 L451 521"/>
+      </g>
+      <!-- crank arms -->
+      <path d="M400 470 L440 470 M400 470 L360 470" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+      <rect x="430" y="464" width="24" height="9" rx="4" fill="#334155"/>
+      <rect x="346" y="464" width="24" height="9" rx="4" fill="#334155"/>
+      <circle cx="400" cy="470" r="11" fill="#64748b" stroke="#e2e8f0" stroke-width="3"/>
+    </g>
+    <!-- fork + seat post -->
+    <path d="M400 362 L400 470" stroke="#e63946" stroke-width="11" stroke-linecap="round"/>
+    <path d="M400 388 L388 464 M400 388 L412 464" stroke="#e63946" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Far leg (behind body) -->
+  <g class="leg-far">
+    <path d="M352 322 Q 330 392 356 452 L 376 462" fill="none" stroke="#6f5942" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="380" cy="464" rx="27" ry="12" fill="#b91c1c" transform="rotate(-8 380 464)"/>
+    <ellipse cx="382" cy="460" rx="20" ry="9" fill="#dc2626" transform="rotate(-8 382 460)"/>
+  </g>
+
+  <!-- ================= RIDER ================= -->
+  <g class="rider-bob">
+
+    <!-- Bushy tail -->
+    <g class="tail">
+      <path d="M272 278
+               C 210 220, 138 208, 104 238
+               L 128 258 L 92 268 L 126 292 L 88 316 L 134 330
+               C 132 352, 188 362, 232 348
+               C 258 340, 276 330, 282 312
+               C 286 298, 282 286, 272 278 Z"
+            fill="url(#tailGrad)" stroke="#4f3c2a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M240 268 C 200 244, 160 242, 132 256 M246 306 C 206 330, 168 334, 140 326 M228 288 C 190 282, 150 284, 118 292"
+            fill="none" stroke="#e8dcc3" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+      <path d="M258 262 C 226 240, 194 232, 164 238" fill="none" stroke="#3e2f22" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- Far arm (juggling, behind head) -->
+    <g class="arm-back">
+      <path d="M462 292 Q 438 238 462 188 L 476 192 Q 466 240 486 288 Z" fill="#7d6350"/>
+      <path d="M462 188 Q 462 162 482 160 Q 498 160 496 180 Q 494 200 478 200 Q 460 200 462 188 Z" fill="#7d6350"/>
+      <path d="M478 166 q2 12 -2 20 M488 164 q3 12 0 21" stroke="#5f4a36" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Torso -->
+    <path d="M262 278
+             C 292 232, 356 214, 418 228
+             C 462 238, 492 256, 496 282
+             C 500 314, 470 340, 420 348
+             C 364 357, 302 350, 272 328
+             C 254 314, 252 294, 262 278 Z"
+          fill="url(#fur)" stroke="#6b543f" stroke-width="3"/>
+    <!-- pale belly / chest -->
+    <path d="M292 322 C 340 342, 420 344, 466 322 C 452 342, 400 356, 348 352 C 318 350, 298 338, 292 322 Z" fill="#e8dcc3" opacity="0.85"/>
+
+    <!-- Giant-anteater shoulder stripe: white border, black band -->
+    <path d="M452 244 C 470 272, 476 306, 464 340 L 428 346 C 442 312, 442 276, 430 248 Z" fill="#ffffff"/>
+    <path d="M448 256 C 462 280, 466 308, 456 338 L 436 342 C 446 314, 446 284, 436 260 Z" fill="#2b2320"/>
+
+    <!-- Head: long tubular snout -->
+    <g class="head">
+      <!-- neck -->
+      <path d="M476 268 C 492 238, 508 224, 530 220 L 540 282 C 522 296, 496 296, 482 284 Z" fill="url(#fur)" stroke="#6b543f" stroke-width="3"/>
+      <!-- snout -->
+      <path d="M518 216
+               C 560 222, 606 246, 634 272
+               C 640 278, 640 288, 632 293
+               C 600 308, 556 302, 524 286
+               C 506 277, 500 258, 504 238
+               C 506 226, 510 218, 518 216 Z"
+            fill="url(#fur)" stroke="#6b543f" stroke-width="3" stroke-linejoin="round"/>
+      <!-- snout shading + mouth line -->
+      <path d="M516 272 C 556 290, 598 292, 628 284" fill="none" stroke="#6b543f" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <path d="M532 232 C 566 244, 600 260, 622 276" fill="none" stroke="#e8dcc3" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+      <!-- nose tip -->
+      <ellipse cx="632" cy="282" rx="10" ry="12" fill="#3a2c22" transform="rotate(35 632 282)"/>
+      <circle cx="628" cy="277" r="3" fill="#0f0c0a"/>
+      <!-- eye -->
+      <g class="eye">
+        <circle cx="524" cy="243" r="10" fill="#ffffff"/>
+        <circle cx="527" cy="244" r="6.5" fill="#211a15"/>
+        <circle cx="529" cy="241" r="2.2" fill="#ffffff"/>
+      </g>
+      <path d="M510 230 q14 -8 28 -2" fill="none" stroke="#6b543f" stroke-width="4" stroke-linecap="round"/>
+      <!-- ear -->
+      <g class="ear">
+        <path d="M486 214 C 480 192, 494 178, 510 184 C 522 189, 522 206, 512 216 C 502 224, 490 224, 486 214 Z" fill="#a98a68" stroke="#6b543f" stroke-width="3"/>
+        <path d="M494 204 C 494 196, 500 192, 506 195 C 510 199, 508 207, 502 209 C 497 210, 494 209, 494 204 Z" fill="#e8b4a0"/>
+      </g>
+      <!-- tongue flick -->
+      <g class="tongue">
+        <path d="M624 288 C 646 296, 664 310, 668 330" fill="none" stroke="#f472b6" stroke-width="9" stroke-linecap="round"/>
+        <path d="M624 288 C 646 296, 664 310, 668 330" fill="none" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      </g>
+    </g>
+
+    <!-- Scarf (flutters backwards) -->
+    <g class="scarf-tail">
+      <path d="M492 252 C 452 230, 408 224, 364 238 C 388 248, 392 258, 366 272 C 410 282, 456 276, 492 266 Z" fill="#dc2626" stroke="#991b1b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M392 240 l6 28 M410 236 l5 32" stroke="#fbbf24" stroke-width="5"/>
+    </g>
+    <path d="M478 246 C 492 240, 504 250, 502 268 C 500 284, 486 292, 474 286 C 464 280, 464 254, 478 246 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+
+    <!-- Near arm (juggling, in front) -->
+    <g class="arm-front">
+      <path d="M486 298 Q 530 258 570 210 L 586 222 Q 552 272 506 318 Z" fill="#a98a68" stroke="#6b543f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M570 210 Q 578 184 600 188 Q 616 192 610 212 Q 604 232 586 228 Q 568 224 570 210 Z" fill="#bfa07e" stroke="#6b543f" stroke-width="3"/>
+      <!-- big claws -->
+      <path d="M586 192 q10 -6 16 2 M596 196 q11 -3 15 5 M602 206 q11 0 13 8" stroke="#e7e5e4" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M586 192 q8 -4 13 1 M596 200 q8 -2 12 3" stroke="#78716c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Juggling bottles : three bottles on the same loop, offset in time -->
+    <g>
+      <animateMotion dur="1.6s" repeatCount="indefinite" rotate="auto"
+        path="M 482 182 C 500 62, 562 62, 588 202 C 570 238, 502 238, 482 182 Z"/>
+      <use href="#bottle" color="#14b8a6"/>
+    </g>
+    <g>
+      <animateMotion dur="1.6s" begin="-0.533s" repeatCount="indefinite" rotate="auto"
+        path="M 482 182 C 500 62, 562 62, 588 202 C 570 238, 502 238, 482 182 Z"/>
+      <use href="#bottle" color="#f59e0b"/>
+    </g>
+    <g>
+      <animateMotion dur="1.6s" begin="-1.067s" repeatCount="indefinite" rotate="auto"
+        path="M 482 182 C 500 62, 562 62, 588 202 C 570 238, 502 238, 482 182 Z"/>
+      <use href="#bottle" color="#ec4899"/>
+    </g>
+  </g>
+
+  <!-- Seat -->
+  <path d="M358 318 C 376 304, 416 304, 434 316 C 438 328, 428 338, 400 338 C 372 338, 354 330, 358 318 Z" fill="#44403c" stroke="#292524" stroke-width="3"/>
+  <path d="M368 320 C 386 312, 412 312, 426 319" fill="none" stroke="#a8a29e" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Near leg (front, over seat/body lower edge) -->
+  <g class="leg-near">
+    <path d="M362 322 Q 392 392 430 450 L 448 458" fill="none" stroke="#a98a68" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M362 322 Q 392 392 430 450" fill="none" stroke="#6b543f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+    <ellipse cx="452" cy="462" rx="30" ry="13" fill="#dc2626" stroke="#991b1b" stroke-width="3" transform="rotate(-10 452 462)"/>
+    <ellipse cx="454" cy="458" rx="22" ry="9" fill="#f87171" transform="rotate(-10 454 458)"/>
+    <circle cx="448" cy="455" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- caption -->
+  <g font-family="Verdana, sans-serif" text-anchor="middle">
+    <rect x="238" y="566" width="324" height="28" rx="14" fill="#000000" opacity="0.18"/>
+    <text x="400" y="586" font-size="16" font-weight="bold" fill="#ffffff" letter-spacing="0.5">Anteater Unicycle Juggler</text>
+  </g>
+</svg>

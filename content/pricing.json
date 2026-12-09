@@ -1402,6 +1402,57 @@
         "en": "Singapore International standard pay-as-you-go. Output includes reasoning. Implicit and explicit cache hits share the same rate. The listed cache-write rate applies to 5-minute explicit writes. OpenRouter reported zero cache writes for these runs.",
         "zh": "采用新加坡 International 标准按量报价。输出含思考。隐式与显式缓存命中同价，所列写入价适用于 5 分钟显式缓存。本批 OpenRouter 逐笔报告的缓存写入量均为 0。"
       }
+    },
+    "muse-ember-1.1": {
+      "vendor": "Meta",
+      "source_kind": "official",
+      "source": "Meta",
+      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "source_checked_at": "2026-12-09",
+      "aliases": [
+        "meta/muse-ember-1.1"
+      ],
+      "region": "Meta Model API public USD tariff",
+      "deployment_scope": "Meta Model API Standard",
+      "rates_per_million": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": null,
+        "reasoning": null
+      },
+      "rate_note": {
+        "en": "Meta Model API Standard launch promotion; the recorded runs are within the free period. Output includes reasoning. The public rates do not list a separate cache-write charge. Command Code GOAT debits are unverified.",
+        "zh": "采用 Meta Model API Standard 首发优惠，本批测试均在免费期内。输出包含思考，官方未列出独立缓存写入费率。Command Code GOAT 实际扣额未核实。"
+      },
+      "conditions": [
+        {
+          "kind": "promotion",
+          "label": {
+            "en": "Launch promotion",
+            "zh": "首发优惠"
+          },
+          "description": {
+            "en": "Meta Model API is free through 11:59 p.m. Pacific Time, December 15, 2026. The alternative prices the same recorded usage at the published Standard rates.",
+            "zh": "Meta Model API 免费期截至太平洋时间 2026 年 12 月 15 日 23:59。优惠结束后的金额按已公布的 Standard 费率重算同一用量。"
+          },
+          "alternatives": [
+            {
+              "label": {
+                "en": "After the promotion",
+                "zh": "优惠结束后"
+              },
+              "rates_per_million": {
+                "input": 0.07,
+                "output": 0.35,
+                "cacheRead": 0.002,
+                "cacheWrite": null,
+                "reasoning": null
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "runs": {

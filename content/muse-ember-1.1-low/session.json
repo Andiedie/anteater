@@ -1,0 +1,388 @@
+{
+  "header": {
+    "type": "session",
+    "version": 3,
+    "id": "01a25948-f780-72f8-a9f1-5f3de8dbc8eb",
+    "timestamp": "2026-12-09T05:31:23.906Z",
+    "cwd": "/Users/andie/.local/share/anteater/runs/muse-ember-1.1-commandcode-goat-20261209/muse-ember-1.1-responses/runs/low/attempt-01/work"
+  },
+  "entries": [
+    {
+      "type": "model_change",
+      "id": "e44999c5",
+      "parentId": null,
+      "timestamp": "2026-12-09T05:31:23.907Z",
+      "provider": "commandcode-goat",
+      "modelId": "meta/muse-ember-1.1"
+    },
+    {
+      "type": "thinking_level_change",
+      "id": "f680c34e",
+      "parentId": "e44999c5",
+      "timestamp": "2026-12-09T05:31:23.909Z",
+      "thinkingLevel": "low"
+    },
+    {
+      "type": "custom",
+      "customType": "anteater-benchmark-policy",
+      "data": {
+        "model": "meta/muse-ember-1.1",
+        "level": "low",
+        "outputBudgetPolicy": "Omit tester-selected output and thinking ceilings from serialized requests.",
+        "tools": [
+          "read",
+          "write",
+          "edit"
+        ],
+        "retries": false,
+        "providerRetries": 0,
+        "compaction": false,
+        "cacheWarming": false,
+        "publicationApproved": false,
+        "invocation": "Pi 1.8.0 SDK; original prompt; isolated agent and session directories"
+      },
+      "id": "80bb970b",
+      "parentId": "f680c34e",
+      "timestamp": "2026-12-09T05:31:23.919Z"
+    },
+    {
+      "type": "message",
+      "id": "d110eb8a",
+      "parentId": "80bb970b",
+      "timestamp": "2026-12-09T05:31:23.923Z",
+      "message": {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /Users/andie/.pi/agent/install/releases/1.8.0/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /Users/andie/.pi/agent/install/releases/1.8.0/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /Users/andie/.pi/agent/install/releases/1.8.0/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "cwd": "<cwd>\n/Users/andie/.local/share/anteater/runs/muse-ember-1.1-commandcode-goat-20261209/muse-ember-1.1-responses/runs/low/attempt-01/work\n</cwd>"
+        },
+        "timestamp": 1796794283922,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          },
+          {
+            "name": "write",
+            "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path",
+                "content"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to write (relative or absolute)"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Content to write to the file"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          },
+          {
+            "name": "edit",
+            "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path",
+                "edits"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to edit (relative or absolute)"
+                },
+                "edits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "oldText",
+                      "newText"
+                    ],
+                    "properties": {
+                      "oldText": {
+                        "type": "string",
+                        "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                      },
+                      "newText": {
+                        "type": "string",
+                        "description": "Replacement text for this targeted edit."
+                      }
+                    }
+                  },
+                  "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "id": "5832ab12",
+      "parentId": "d110eb8a",
+      "timestamp": "2026-12-09T05:31:23.923Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Generate an animated SVG of an anteater riding a unicycle while juggling bottles."
+          }
+        ],
+        "timestamp": 1796794283922
+      }
+    },
+    {
+      "type": "message",
+      "id": "c68136fd",
+      "parentId": "5832ab12",
+      "timestamp": "2026-12-09T05:31:54.459Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Designing a self-contained animated SVG with CSS for an anteater riding a unicycle and juggling bottles, including motion for the wheel, legs, tail, and bottles within an 800x600 viewBox.\n\nAdding SMIL animateMotion for bottle arcs and sampled animate for leg endpoints to approximate pedal motion.\n\nSwitching to pure CSS/SMIL for deterministic animation and simplifying leg motion with rotating groups and bobbing.\n\nAdding motion paths and defs for bottle variants while structuring SVG groups and layers.",
+            "thinkingSignature": "{\"type\":\"reasoning\",\"id\":\"rs_6b18e7b0b05514f4288d48e1:rs_01a259490a76778daa14ab98ebe6c82f\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"Designing a self-contained animated SVG with CSS for an anteater riding a unicycle and juggling bottles, including motion for the wheel, legs, tail, and bottles within an 800x600 viewBox.\"},{\"type\":\"summary_text\",\"text\":\"Adding SMIL animateMotion for bottle arcs and sampled animate for leg endpoints to approximate pedal motion.\"},{\"type\":\"summary_text\",\"text\":\"Switching to pure CSS/SMIL for deterministic animation and simplifying leg motion with rotating groups and bobbing.\"},{\"type\":\"summary_text\",\"text\":\"Adding motion paths and defs for bottle variants while structuring SVG groups and layers.\"}],\"encrypted_content\":\"Q-PaDgG92Qcb0wUgjQHWWoO8n2mAORdnCSaBT5AvvS6ApdsNFB8qk3VmBY-IigsjP5LvheeZRncN-_aQydSOvbsOIqsExXeoqrtYiWltJ63AiseHfSVEm4_-4jvWoNW1YQXi7MkaJO-ecSpoTT8Y8T7c7tgpCqsheEPB-ozF9FUziYr8LIUj9MylQWUtpPy4RlvWo6e4Fqjbd0x5Daygr3KQMeJM7E4u3rR30q8_wgD05BnlDFw-JQN5MheENt4ciSHRyIxvjJk392txVRED8LQP5VW0WGXRPB8VN6ZFmWWT9EDSQGIZt0Ett0qinaxFzp9fR1XAL-5-qyZxoskU-NCYyMbJILuOkIxj3tyV-jaRf61ePiGkqH63ijjYlkLlFSEtY5302Da6FQ2KZrK39ZWAvOOh0jGXw6V9x4crQf1TVjAChZmr7OwBWrvunrem-kDp0LjwMZC97CixBRTplXftgIQ28YtFpEVzNlQRzJAedlMDurHMC2Kgp5XuOXTYEd7CKJbKB42CUAf4_vAV3b1UbuV0YEBu5oDZdbfDprRIRLvgCm40C-hpoMPcHK1JC-n1PhBSw0AbGXgXG7iqWGBVtVFYox7hT0abPhwF5S33KEwxVVytM5tyjMTZ4kP4aUe9oqiZkUl8k2IMvro3ZKzPuezgaGCccauvcvu4YL40TZyMNCM1Lz57xYQwSVFNH-bKQJsK20K4kfPB-oiIxT6QrOcS8jFoR3m-NL1SV98pC78vWF03_yETesTVvCCOzzJfrjvxDl8FN7nCb_QOV-Hh4bwxsiWJlrW5qUJQzZkTJxJj8KZW-zNxSSFbfRl5sMX8FaUigrK_msxXGPDTaQNepqOU5VcMjWFThAJKk1g0IAp12b9P1AmnpASM1YAlXzxKqxiNlOVQtxi-oZD5dkGGKt7181S17xSX71VR0qBvFZswHCDoOMNDUJrv8zQSUMDNg1lT98RoZUFKT7IJjOEv_NB1pvkD3D83gJCqvfG-ZHcP3UiDiTwCjj6QZPwX2uM2QS2VCqquxbEzodHrNChROhMuPSjrePa4cU50JkZiLRoJ_jccgTwcZ8xCPWOwZPtd0BX8XjRCYH4ZAJKwCAe2FRGRnbE2gRJiD1enYT_kwXK2YTmshrbkqKrHaHYW5LSuFCFCJKWjqs1DGb_61vVAAaB1TV2bSIcwobtR9et8J0SQPpfs0Qt2kfHKgJke61H9BZkEo9dBK1YzELeQJWX4hC-opclkF8EBVHCEhqlNRr1pgjI1oDv7Vc0MTqUOA8TcAM8IS2plmJXSaytO8A8_3rJ6MGsKheQAIs09sbuKvlw-oPPOatAvyeI_wunHT7wmY7f_fGkvhzPlyKQm6wlkDuvMfJJCDVSQdjGlDq7quSAJEsG9EHDuZwTkMJIgNSZZM8y2z564_p0nhtCWxWqOFvrzXdxe_fUgk1S1Ryc2kRtpYSWD3bwb2ZbXT0pZ9cEJDjwPIi462oSeso7Epwit2TxSE5xiLbkit6TQXI2ZKj9iMO9KlM3TManEwdRipunBM83o02ZjZV_FfAtDHsaik280Ega9bA6MKTuazUf_7Iug60ud5_ZQ_Mg_AOZKdZv3rDOkTwbKjz0SAWQr9ImVhvjyLP1Nm3SOps3IqKRUE4Zsa0H5Joq3zZk22gZjwXF0vfQGhdehqpKwGkdciLA7-E47QpyZQkyNYXHTbFv8anAKie9XV2ull-m1m7h3h81rvTBNQLrnqSUyL0YVAIWiVgzHUSxtW3q-roPLrDrjiXlbw3AUDCEafTnybBzhf_StJbtIMK_Xog3OlFpF4ZaXifz8BbSd0Q58OP0U-lTt0NizyaVLj9tJ4R3JYEoVC4MgYqBmoXU_PxdQBoPfAS0hLTE98S0wrFkrniKMt7EhsOsAzmxxjis4sdaITXtTLNvO5QQz_CNKzr2e_woDw6vDSp1hQzRoJ6O8c8LPhZvrzf8pZGqB6rpFadUuL41m6qDXB-2JmlXWLPT1Ek9RPor11uxbwBcTdvJZyjhxiNyw6swzCGLdd6ITydOCrfDRHn69PpY6yq2YfxiinMMib1XVLyi-BgbGvafdqoE08mMOKrl0vpSp2DrNcYTzU_lBH5bg3ypIbDnb7suit7RCvdnMXz7urEi5lpK7YndMBq94xwGgNaIqYRZtSOJhrhQHRgZYYCtSAhMW2Ud9EskLH7Nd2dqW2lREh469sJI4MYmVwOaGvz7jU8FKRs86aPD-jiDc_eBo0PpQ_2IGUsPHnz51p0Jhyi4amKWnNJi7iHSFIbeypIQuMQ_-0x7_HAkw_4Fap2C81TB9NdUHI-bR7eQOB1UwfE1XiXWCxsqBF20Iy2HgyQiuDJypOI7ln9c_-Pt1SHveOKRoL6YgKFN_jTcDwUrZCYmzDIEKyCyI0NfIIqC_AxbNDPnIij_QeMtyKlw2Bd9DI6_iKjm3IOMsDQDdlhlLIxuifLdLwWAR9-atu-Xk74HJpCLtp-d3eOEpAYev2QateACV3rasbryAoJZbALJB5IKIYL4rd20mdSKfnClqtHf_Iprm_qDCvXiBWP8dMsz6XB7vEdPPcn3W2xSdds10-5S7o440ICyiJOpWRtYgmNRFDIuvCnKTW6xHB5vGGoCJBXib2Y_QQbX8V-VzFw6k-fftzd5P6YlgbZFje9R5W512uCqJ3IugddCE1n5HI6h715WEpKYcpJTx3-5JlqLtkKvCdzcZmNfdxwd1c93aIXOAhIGNskzR9k878X9NpnqbDFoGE3ZnsqLpe-EY-m8RlKw9NYl-sr6naYVAmppAavw8oE7lEWlRct3eVLU_eqZVEs8nPBhq0EuNLe2JabovmRljpaMO2uLmD0_vfggG_KPXPw9D3dvBsjIJ6zvWnvTq_ZBd6mSWubq5AAQpT-uVspVkR17-Utu-EVsvGURgwiVcWIh4cFQHG26AQKt1913tk5l2CCb1qEqB_7XUYb8pVLCyjBanTrRj-9LnFTooPLab1y_hjiz939xtbcNlqRk_9x8UzTZG7uS-xQrltlcGgETkm5wFjXT-_O-tpUi_ZzdkxXapko8u-7n5-X9SzXO17c7g9sOLd7z9MqDSVF_eqtZyxC7SmbGf-Vks4noviEs0J8zhtG3r7jhnscoj5j1H-zpmRSood8gVcCRtKf2m3J4uOQ4Eq_bDLgSBIm_yBZiv5eb_AT1d6mQw-FnKFZ_aI5kfFkyYdlnzSisqFS4ZOarbVL-zpCfTBtdb2V2aQJ4ClLEBBcQCOJJAO4SrqGS6Yhe_Zq1mvlnOyJ46i0ABoKTSRfdwJVxn6VKLCYOu_K1LPDRT2ATHgX-8fY_ZHya16ZugRzE17qeIEQCzhgQQH2xXCHztbX7bCQLx-hAnll3IOAoyBgdY714W_68Ig2bEt02c36HK0h6q2uQ0os6rTJTmV4inVlJHMetSEYbtRmTcyB_mkgvxoi_E-HPOPc_FT7uW_Xv2124C9bGBN1yCnG-lSIomqhQ0qpqB8CftSkhNCSMeJD2nboJoXTW5JcwglYoVIBfkZS9oqnmxs-HXkg5jXdeFFuaqw8ud65BbLOqXSfzFpcsZHXmoLB9IIB1ZJNVfvaeCVyvFr94ZVP_uhb8X6D0dCKse3N_qAQDcG-Xv8L8XXlFbEmsWtm2y5I30mY3ag0ored7eLJBUV2Y0NvdJNL1ZtQByq3mH_3m0dVVVrS2ADHVijuxPKwjmhfFTGPZBSVg9XEbilgP3H00_C2rKLhaCPycqUeDGurK9qLXcO7KEskXONKB5F9py87hRfWegL0vf9yaDJzWqjKjR8ArluzzUq-WEtMBWQ-UdYkxdhj0yQ_Sz0JkOoAa_yL9zss8djE_yDl-vK-8gYJjvrm09k2BbJt1mvn9ezTkJwjjS-E1agyGCVbRx-rhDMbWWv6-eiZxX3MiyGPuLHlC8QrNMB5z8Zu888EClgevz-bxK0i-QK9YLqsTf9B7WxDH1fNVpmWtMQC6ZbWYzgDmnOzz8X-a4W6TZpzCE60g5qjHWLnvjSO0KhN7vx0QSt_gdCOrWlgxkmwFHKW1MVnh07b3V8YGHhrIzMOesrEx52YKm7rEKR38XQmgcVO7R99Nzif0rTCRZvlwMVQ_9T1PDoGfvK32dVT7jzyAxlYAbP2-5fNrX_fcu_1fDgQ6JPNj7RjDNJFEsmGouxy-LcVesI7TGrw4noaZoDobUDx6nNFXUSgN6vr8x1vBvGfg2ACYRmPrbsG5BkiOcujdf0Rr5oD3KYKCpW4Y3CHlz0VnHNMIB1dlFOmQLg6-toqUZNXuFivuzZ77v9wxteMQZQxHWDyM4au8gIpOSk_aXfDfL7owBsIWkm0yQgnBeloceCWN42vEU8UKqXolNPeyTYHhCiIks-ESPehOL-x9Kkbwb1d-0xhsqEIG_-CVZXetAqtiPEakuBHC2TNjxo_igUZyKPcvt8l79X1ZKDXAe0hOiBsPYqUTyFhOSgcMQIwXVNzR-ZGEHu_dgYS7xyjFxW4Jwu7gIlu22dbs_JnZ-GWbpzlXcvLSZ5K8JDxs8o-ZIcSAxuAz1EHHoBQQJOyVPUSxAbthix1qNqnRvqqX-4moPGX2LbKiMPXKUBe53WcnT6z11JsrcxG4ze6qlBjhllnZwpwiAzErqF_mpqg0IkBexLHeIWRp5X6gcQVWYQEYzK33FscIW6zj0b4Y2m-3TSCw2JN-rFBwEr5vOOWfa8_T_k5eJb2PhsvRQnmrWqbs4eiG0KbAyS0-VV_iYzpR375J0fjgtgEcsCC9btXQBMhoymWNk_j61LTF-Zj7DStVkb648uh2MRZWmFs23Qxq-R85VpwFROJ06TfNGgi89aYLPO_xXkvkQFiv6qVs50f2NB0BKlhV79vkHVYSM_sKinGoJWCmWlIl6wayQE3ZNViIPTSJ_26cwoueMxvGseVrV7-x-_CU_BgHKDwE5fo0s3NQsTzwVcAM3wXX4_3B6T6yfTDsKgf8MXm6jzl6z5Cd5TVS3mHI1ZnzMgL3yAemdK0yDUgnoqU_PvSFUe9vI_SnGSbbvH1JO4fHnrtBuLWgUG8i4rgGSHQPfHpElhModAUOXfTfIP7SNyk5_Tmku09jORjnZsSWGnFD0mbt4Y0KJayFXLHSyY-QbgGlK1LyyhlYEt66ad9T_dsfZPYXVeRRAF9MKk2EpupKpfKwsvVlnsomYkc83o-V-UwwUq-tDyPJKO9kBarV58NOK7naIJNbfmdrnjTITOmvd07PzstSATNHaf9emKNVFf2f3LdHdvFDbdonjPmWk6o7wbgmsvUzDndCdLM_7xKqVHWOFe5rsKbD3LzqEYSTd3v_SE72l6ykjbNGK-Umj1_649yABMU-PMSwAbiy2CW-cCmi99x-yOSLBUjj1umIC1tkT0FkF000YPDuvFpxgDq7dFFWXOdrhdlt0Taz1xMC9ZV8qYFtKBZJplnTkbdTHtsuRwp9fDS_Pz9lLH4HfFGOwEljk83Hxif1maU2ZWmIht57f5S6505yJ5xZ243F4260keCqpbDWjFiN2HflKT_jJsN7SAjAgk6K0HsUHZtPek-wUUWl7UWZsC-9TALIRvIcKDAIq77hPiweqg4a4P4CxV6uHKP01YTi9BsOoHX-UQYiYr3gbuwnf-1Cp7zqwQTcpkbb83lxOfe15PFeUwv3R6Qbi1C7VvoVUIde2bvEYyGOxU4XqGKtup-n8REYiMVkvEW-7Orj0iVRjC3ctHzs3So7duy4F2XEap1LaVRjjx7ptWMolrvq7uVG-kAaPs6h054DLULiC1eKkr8CQ-WTOT8m2CNBGbnrptKvOUwsXLUELudQW5uoIC05MDc-2CkL_tdZknqEqeOkplPsoOtbeySId2lxwMKhinda4z8CpCiAxGdyCA-g-zWA0q2-OKo6c4Kc-Q6NfBNNszyY45IiBkBfFpulc0zRQWS_mFHYpepWglT6bT8kmrUTkvgS6shdtxU0lRPZuW62EQksWaGUyToXiWHnpHY1Z6Du0KZyQIye_K1FvmpO8ekrv9jF_XLvqvHbzyXcr-oyGLKQ5STqXPd81_DbfGybjhAW3C4fOGGUbQM6fzMM1Nm0n5S_p3HIQrW5nORq0QVTQ7HDUzRfOa74rIM8vdUJhsIuL7GLeI5GpnXmj2twT72mEqRYlnagsJp27cZopabD-MMxwfU_GsmGF1zvoRcVXDc_meC4A9T8KX-nWxk3OTtN5GLX0zZJ_mh5Q7cRHPr_cMYOTDRipZCQmCEDmbjM4ppZzN0cY2Al79AB8Vy0IQLYbLmtPFJNGe-tqdn1KhvGufACiDmtE4Bj9Fz3bDWyuUsXJp-XBgHyePdHMAX3OgPgujUji3wUtmWSezU7yko8C6s5Mh7m_B59SCHa1zzD506LF8fs8zlPFIF27DOdybVwhhiKlka15w1Exw1aymD_mpFQghkIj1vBNilvkNTanmlj4erSG4fpyuuBIADUs6djFs5qeHVZRQf7nGPZ21ijSO0zxICjZO5wkq0f1kieveIVgeYd32IkGKzp7o_kEtJZ5pXhNCJMEuv-B1XDa4kxDhyy_nI6qY4Bcq7TfAeaRbln_xb19ZxXKBMEjU1tELx4r4Jx18bOenMg-WagWZWJbGB_JniVx5WcCjUL9D-EtQmEsRX-u-f4i_9x54m3Ci4A6VdR2_8VH6ldZSLDkvlXBZclzBJtn2Ql0Wlaj53hriW0T371OqyDUhu3uj7VpAZ5vRLddsSWSjKfCjGvvYTa2Vqwq_vGq2mX3lg7hPpt8kwAlZ6TbSBz-oIG5JzOm3xZUzszbGKnfl5V7ox6E45Q7MUZHuNPRd7rIj-nICC7bCqxzFLW8LmfMJmb039_RwfOrUaiJN-Y4JFXRuZyOxfWFqnfAuvHv3ib4uJlcCV0pA47N8T-s4_Yh55WYC-Lgk0l3MQ-Z49L-jxHwPjyNkY10sFpV0jIcL-ycL7ye7IRH86YI9saM1MyDZAG_qEZc_sIa25Xq0kYtf_kyEcaXgS4FqoJcoOrD2ncXeGDN9WJjwVZP1BTFvTwKAQr5zyPK2igvB0ct-4UnoUtvFiTFEuk84A2ojW5Z-f1ZrkAEPiV7ECbefNvYULVlX69vWA8n3wglX6Ll4HJVRlJrSUlErOWiUJWZ_KilkyulwsErvaY5IcmpRq3-HNdy2QL2k0aD6R2LsycPknN-fgyJH0DkA-xaaswt3ifVSAqtYbP9bvor3pTselnGOJnLLPP9KFByKZFlFblySsKWkrbVzdzxCB8mMK5LKWF7R1Mc7ztiKSGY7Ghn6vVuA0036T0mXPjgTyzw3lDVW3fNrPwVddqB2Lo8fLEZmV2RRioJ9X7tIxGhUIX6y815fnhTDi_BNE83PTW2_T6Rsk4cRVv1xhz9afac9ICTKbJQtP8edEKWCUFbTLjKT8z24Hn4UkzUMiLxyW-YSMEAFiitJQLXlOZ3RaUPRsy--JVoyfW9hyjlpGp8XPcG4_U89tCdasIiPk1Cj_AWsXjU6u5JKRJF3bOm3gIu2Dsy4r6VdxJ_4TQWE5E8enLQId2lC2TxNzb463vHLobj74dxLfjnJSwuz-3UoxoEy8xYMqIb7T6u6WIkixPQT_MmmnU-PLV97eph_2O1Txv-FduTNNymqmPkET2aBdg6r1L9NTr40LmxHVXzT1jrCByo5MNP4t1OMja8dbrElePQIjANJFzr-6xYBXNEpGoTiDKM2SYtnSCJ7HyUxt71gIIdNbDv-gDDp58bM1lNWgdknYTzosSOKhYk-VuZ7BGyHwWCg8oqTZ1XajQ7v0SPGRKZ37DsHt0VxwQzNlq3v3OLKS0Xbbwb825FZ7gjn1kQhVkygg0P2fqORWwsq8-TDkS4lYPBYQfGcq448IaqBGiMgbVamXwyYgYT1yD6jLCW09JvbTNiex89WEBelV90QlmZ2lpr7yzdP3u6DOa_nPxgDULC1pDdt-EZTG1QdUZ7HrftR91XMQoyJChfYzB8D1sYdkc-SKg1yihLbB3zLz52mi2aFBU9cq9JfY61XcAMLK_OZnvV0t5MJ19jrAPInYy3YfnZt_Lr9Vg41IVHMcuHve7hFsk9KcXUN6IUsI5IyuC9pIZhP_gT5DQRHiVLj5wW3Maz4N0AyYvCcHcSGvxOzZoPH4wOjA_XPFFJR7L2fYPIn4kYADYzB3r8dlFcKWMUqzOh-k-QyaWR180R7jDeZWX47n-QiBfNKo7q7K79iIswQI-rsefU4KDFhcTh7xNjDMpnmAOQdeaVHyp1uN0avfhIl0f2E8b63hJiTozV4EdBv8DQWyHOdUYSbCV2u0NCplf2pPdos5r959ZbmUmAd3KcDKHfdnSDsVqrpd8oxsx4ef79Wy1S523FbjDu0XCc0JqDBGeV3cFuUYWQR18OX9bIPhPGeuZiB_tCQeMFFfL0XW7DS0BbasZMhJZ7kY8hIG5T_BytxqYugMA-aQ_7Ot6cKzn56uomstgbR0Urt9U-V0D7IDKSWYwpY7tTvmAxlBnWmEarnhT-DD-kli37lGtDEhGism6pc45gTvUlfI8bz8H4ZKXDS7wYisYOydqYx2rFCqocENkQr9CTKot9N9Bvb_4oEHR4zaCxd79OznTTXW3M6orOUtpZdCokwRCd-WFuSELfSny2rdyNfJiDkQiZgP6YIs9RpsTHsgzx56nDlvFFzQ0mYTgdjo_goN1Vp6vajZO9U4OizGN3PtVy6JwWTzxfua60rQTvfD_Ntq0aqqUbRumGMc81SyPHhPVEZFTmdwVJnPVeOuu_OkABaTOaSvCDFvhuySGXUxp8c186loeV64CcWAGrufuLihBregi0_T6xF2BOCzMjtWT0cIMNMt9v-XsRu0iDD4v5K1gtApxqI2TIp_Rp22OvLpO0Ikvuam7NdE3dWtqYwVpUPiUFHzmr4uvN6AmxWTXP4ib8v-zO-HQLyGPe9aJxHXduUXy6--Quj6b35cd_StFnNnzOy-6wXTaf-DSOvZkWsuN8UKgCjX5c4WDXu3axIlW4a3SOt20UyOxJzI2HiHGa2LHXksUoAN_PMzAePzcN4lnZZh9Nesgcmrw4ZSSBe0S2kdpCHe-eCoCeXz2YwQ8idHcjHuQ1dpurLMgtuxpghmT2wIIkQQRdCc3r1NRR4K3RpX7aOqKNXVM0OO4ZAb_vtEaxA2tRd0FfEFxYzhrWH6_RFa73Pv_iDlGGSMuYObkDouTunELgrei2sWMCqhrdr72szMovDkUBYyMKKaWVF5xUfxqFPhga_fuPdBfUOoQ5sE1dOFEBVGVakWz8S0crG80Q9rS-Z_VLuwvKAaoC1brmACSeeKe33ZS9m5SPdYIiIbFkfYV1zDKNDshT9rNIMAnJAvBQZ0A082THQwAyojzqr96hJ8wK47jueeF581xkExdhCw4vZgMfUOhu8_ZsAN7pbmE_7LUc6lHLSwABLP8iFXEJ4ijVBbmLmkCA3KJlw23cA99aHCWGI_ZGR1oNIH2w7SesoIMMZT1Mcu0UPHXBClDtwJKufCF72fEMTn_AYWeqp2UDRjzNQpAkzcyvnKgqk06LGBQzvuRtWZ1d5foNz_tFW5D3_dKm16pyJw5kLrRlx6usIJij2lpbBh6V6HzZ_svNIdrhDdDiIpghRovrwr-qAAR8qHufbSvc0JjqGtxxCYGnYZYUCo7eDGyykCyhRaJsmRjSAwmEUzrI8hJElEVnLKI5IW4kpK97bzwU_LVEoDAy6XzHDtmJ8YnBKWYav73rm7N_XNtc4-jWo7rrMiN6GhVhjQaavEL8XXg_6a6WFlJFyzSbF3t3ITnHVl5uycaXq4APIW0kf3nDCEqJSQy2ooQ9zkR3H1TddX4P8BpMXVN_BM185zaJW6Rf24it45W8tu1cRTEIrX5_jGLgvmxCAYSR_2dTTb62BwdKDea56KlFUHa5U5w2wjbTSW2RCXzIk4fLywfa9B5ezVsAD4o6CfcfSq1PHjS1ENY9inx4XezTqOVY1IXUZpfH7RcDpmE3kBJRvHE30nU937PfGTdd6y5rQ74WvMwEhUULU66c9OkIJqCoFQAFnBnQiDUaNMCx6xUD-cD6TAWvwTllLRy8s0vnFsiqkIS4YaGKNcjYbr98V1Hy0I3LYVaK1090WQBfYrNy1OWiZS5TS-cQGTHnAq0EwNdZ91gaA1Bw0Qfwx9YCOmnnKH_3oWMB1Lj_Jy9kPQIo1p4Rg3_-UnSFobTICNrNaMmzz6PnoLcmpMorzqU46yWPjTy9B7Ie0cGPK41MMxcZOIzciwG9iL3ouUovRaNdglLWCtmo6uxwhLpCKE3w9HBfo5FHtzRdPDppBJNyT56942Gzrpv-kxpwu_SM__pi-04rAruLMZpfPoaPw0sdebOsl9S67psU5E-WpanSTJmYjcX7HgpUDkCYACFh4BkFOLC6_Ft7U5Tk0Pz63X4r62mB7WJmK1sn3qDlAIif_w_vjHB8JjAMgOP7zJjYaZxW_UWVgyVEsu3em8XwkuQKac9UAvb5S02_FM9PkLsHX8kQ7O3F61paAm03Hmnsso_Wxk9CNB6V0-zYaOkQWalHw6i8Fy-iv1KNmDv67wWpDuUlzLoXtg8s55XRC8dDypKfsFCLT_BhTzt24l7C7g2ltXDZaY1EqpaIpZpoLWyIrPYlf3p7el74TSeVTCXK-AH2GjGGZQ7UfrkLHpA_MYhtPQwaMwfYTVT1dr6ztH-QfOv32sVh6y-MOVaJEfkXBc6RRSdOmnQdjPG8Ym2wuUUO8p-wCrLsmeDRijyyknURIQpRPl3bTGEALwryVWL9NvGjBmISg8dIx3LiUU387njtdR9q54U3PrOc1U6GTOwwmQ10lv7rOioN1mgJb9Lx-A6jqhgXZR9rWYdRPmA68JhJz8iJhRhN55WgZ9yvZKqceg37NO3MN0-ZDEg8rV9yTNohFipKxLc0YnUy4MGDodcJreaB_yW_pHUPaEMLCyCgMJlz6YtwILslsTs5R7fVy0fKzF4thTl5_BQuX1Jo-cSic2j7PesgS8ivWfIkT4X5a4gvkLe90ybbtUIexHY4j3ZO3hEzVhpP27kty9S8mJixJS0ww15Hx1YG8e2EZ6T5uI-clbH-IAU0cy6jou1vQXq2DcLTMTau657T9UqdU5s2qu-QQbdVd1SOLNrpDkqkbDMhC32E9IQaCr8ZN-wqzb3NzlJ3ueCq2SCcEzjYrmW-o98RRwfxAT1wOM3o32guEHtsHgpuNXW4daBSyIgKx4YbwMCB43wvd7RLlo1gmLLHqQ9lEApsEQP24H1XHmjHUaV4FE3Oh1W4tw9z2v9j3pgoU7-JBMvWZx-FstcecUEezeuLfxqVgiErFNmy8IgCHFn7Y-pG1ZRk-YQVog9moGtXTcfV_1nu5Vou9syvX_4csqILLfOEUZsEVVV20Yg0grgEm9Ga8yi3mwvp4Bmq1qLN9DCZkZplyGb-glyahoCxI79su93aj4QGFRlDL-pZX3Q6dv3U2uP6dwoErgCYPWGoIPu5dW562biemZg79F5edJQtRliGgjDU8CMnRdrkwBo0HEkNb2-vGfB_ct1QVC_pzjx6M9wRsWOh0KbIOOnuEtBnsjrYmaCqFqVvLjn5B7L6AQaqBlrQ8bkXF91xxiLxCqfKncchgESyMWOaBq0sv_HiANOL1720tRaSIINqTz2bDnOoiIJ9kMeylveF1KOMmjW3ITTd0DG0G58YWh2-mB8LMTC7hanPhRjsO9rdAZtCoPdOzmI1etJ7Tb4G7h5YSqF2VQ0OP30-n7hecjM0ayE31uAlhy6nbirb6ToLUXIDvzH3Qqev5FKm9UEgm44zEChc1eW7FdrfM5F16ph4TRWAb4jQfpzmLGg7mkyc6Vr60rcxnkAAuWH3iY6ezMm8NTICXc69tPGXIG7NGqXHYt4wW-lHXKi13mhuj3b7F9KUG1_Jq96ZzoLAzBhRNgHJ_TvvXnDETDx2fSFDAak_u5V3Gt7ZFUokMoAXyDxG4GKD8-dt5rAqIZU7UXlQqhGUIs1_0pzghVWWWnbFlCx69ssC6UBrzV_X9k9teKeLGuYtPPW8SL3HEAXcHDKMNoZELxvWZAj0puqmKlQ3PncutYAJ6hvdXkOG8SvB5FTFz0VyGIaiip2GP_8b5fqEhG6KEEfW6eKmR_4XkS4mI1-PvpwsmOvksk11Kl5f5P5cE8yEUmV7k5zfBI_g0boWEyarKzCjyXN1QntCKuHO0_kRRaQGYUBWagSGApt9cub-JSF_Omlc-YtFsJAgAYrr8wQa_z3zJEqY-KEatliaCR3uarPtgJzSFIpLvEwXuQhW6TsnOjcbS6QiBV10hZUzx2ZPOR_5tO47bNTiaFzpfektSoUNkwiK3gatmpCuDi0MoENFhrzZf3Z6oC-Ty6gs243vNIKkrBgAFm0aeSWrJubAhPXu4QkSW5bgC3rg0VIG8Y6TIjzJylkdfYO2qODhXxEtfEWM6O_NTJJpXObiiCtdfdnScmI4L6jDJBUoDlUINbWHjbGIobpF6Da0WwXWYFVC0EWECTo4D1xjHLO7lVxiv-M7XOrL_YZx9uP5FuXxIawcjzG4IwG5WGSOK-BKryZYiGZlVWs_kIpzK6T1K8ussY_-bn3z_a_fI-LURcKi9ntQ7_8sKJBNiAAMSIjMURLp9ZiEI2fvnG3VdEn_UgCEKDO_x_d3kgGmmX2PCaaxWGGnNwckHindRHT5RSoqCEujEwoYHOGY5kgcCki5aCo8_75oloON1rJzZRxJtIoZ4PHojfEeR90QMSxe3ISgKFcGKN969bhtz1b11pMN0yK74-yOgQj_zcLUjlJYQMw2UoeGftB1HF3igOWwyxgXuDBVqLNOn1TWQpTkgn2VLL2bP_LZ5dKBlKxLOGm4X1MgdXRJD4PT1TOZlXYPvy7tBbbFWVTbXAeluq7v3suLdBZirwD700eZnCDU8-xOt_zLtkhTdjo2L7K4fy7eJsgqky4GzuzQoE6BwFOxp1XYrhvVnvlMWOjTxWkhd0HmY0HgsxX9mTmwjMwslrBQPfKWw_PR_bFqDi7VKqXiSolRVqY58wAY2VHXjYcJ-T0CmkSLBbshdzEk9IDAq2Ve1KwUETQJTDeVi7QR0uX8qddhDOjdBzBfWLT1ZMs1S2QhDDZI_m5FYo-xKkIJ6MBsTojyl-MIx14Hi-ifLGbKAwADl295-O2wWr_Q-DLoZFUeZXO-QxF5Z5pI4csKNJuTjMFy_L4cfx-GRTJycHx_csNjUe9JdJKvf3D0Fwl4BX_otSnaA9udwFKH8n4x4Qbb3i02tBRtzKlV8IMXzGs6GMD-51dJeGVabrNzUBa6adKTKXYiXmlbZePfpWUbogiAwcx7-tP0QZxkkEheXp1m395hY2_JWUMIFHDl7RM3qnEk5W27OO0sUCDKAW_k5_FQoPLFG9qlsRouj_6-T3TFTVmcNQDkD_F8aH13tmyW8qiZSYClzMMlnqB7e2JBSK0x1AdbeOQ0WL1n82r6K1ATIA-7fB8TwMrAf6aYX05oVgNG-42NrW23ve0wvMB2IhSvj2uLrhCATqN7g-RfJaH_DY_hloLSn_QKoYMQEoJcCkiGYGZ2Qg04Vpff3q4LDQtLVHSNt4iI_U5R5QsgQAEUvkyEn7Plbh5wkhyh89h2rIdXaH4FLtYgNMexAwtdhZhO1k1LdtnAB-5slFE2G1xA3ODXOMgomIHFZZXraMzvn5CuP9bM5yrfHbU91vxZ2scsQuzHg_uYysqKkv6emuUBsNxmkae4zHdw1Bb9t1u9-piaqXu3CDeZ-DybB3o2egjED4cttOqptsOreM_41jMIVd-2AqWHTLWL3vxMkuspl8RYVVAm0PW6MfZroalJAub0NVeMNYqoTtzQ4e52DeEUoVVyvHXQ1SFNTN5ZpmR0PRGkYVdWVMYQhHFXON4s_ilyM8FtX8bPVcwe2PbzCfCgCNym5lSJRG5VKngTKbrM0dqcRWikjMmZXfkw0GIZiv8AIlYbD69zSfvWreFnAKcl0CjA_6AIdC3YeuCZTjlWIoQBpKJzjqUwS0HYZGzIRCOASDHLCjEjgdgwgENP2nYK-NDTGi_RfmTflKKCcHDjBD2M19SNEoaiN4wnWvGMS5mGEMQjMFp8f8RzoDOCb37fLrl7uKc5jE6QzOnRC0GuMknhtFUl1mr1uc7a8bIf0EMXv6eJZQ82c-aZmJSG5o94AQKK0Q0AiZd1Q__xXIB4BgqjamQnYmUK0cxQ2stPb62DZz50CFecsHy_Kx0anNbk8mJjtnnZ9XJXxMR6XcTnYub6chC4nH4IEJyHZuYSPp9AD0NmvwhGZA25tantbVHy-mDqSsMWbzKShSX0CF7GRPKgiaE-23jj7PpRcUC21GTl0XUpC1GsOq8ggUYp6zm7jY4uyPbpr2gVwhVEFHN6nUdPhL0ojM-jy25RDg8ku1v_46tdFPKhy8XxcrOAjWHqYGiXFdxrxFAOxXif5zV0HkwbLoZYu9QCtxFhiyqn6zkFYps8uzLj70ovTw2txlTK_tOMbHvDxQ9_EsYtF3QVsagSzERvzhwsVw5yEzZJtt82zJaSxZdNS4D6ofcd8FaOzDumYowy7AHujnt7wWjek8uJ-3QI4uW-fHf6ulMKpe3b6nw1X1V3yMHm-L9W6etZ_IJ32QjLrv-CukxrQbNMOymwQUPglmhamB4GTNTaboPdoY6Bjx6qF-ndqClWQDu-EN_rB7wNX6Ik-kkiWiGMv3FveqG8QO4FH-FO0fyQwtGz5COAobvgjofowySa_ikf81KbQW1_-i2lHRDzWb4dCGXZRj2E4u5b2P7kBi5wm6LDNZYPpw60ZXjtEoEV0FKBQCuQJhfoQdIhYWT7OSfAJSJFa1Zt1SXkUi-DObIpjlorzvelNGw8ypukPfjIBMam1TWJeJgzl9O1b7M6jlJJltL3R2NJcbHqn2c8TNQSTw5wOHfWRc3E9Xx9nLDgig1mZwkUSCx7FbGO0cIKefbUxNcDUSJL4mAryeXfKvTrJxoBZNNROkzqjyePAOBLq4ZEeB0-12q5DbaI7qMt1tpdBxd3gFH2MVX-llePtkU0ui-w7NneKyxhMtqMCG8d0C6aNrgn91HEyCuqKI2M6suxwhcSv9krp39XAl50WGQRcLZo5EuvEdYUb3I5_5EHVbCxmnC2UJ6XmA7J-PUQ5LZeCw4AnZw0KpYUikper3kib7K22nAwcRvNWckDOA35f-zk-ANAgkG5tGKBm41yag-ncLLwdXtMKnm1uI3XrwhekIx2Wpiq9DmI6My8hNovWzCG5krC_iZGRFlGEwg46NLSaS1QKc1l1ETg0NWKX2iACYSeckPzSJo5Cqkh9imxoGzE7jG6qYDaxPju-Ao2CV3X832u4EbVlS2NY6XaI24eorAvDUEDdIjzBGh68_bT9him8gc_JVm7JluJRSTtgibQ4pjZqRTgCVkIfXzHed-dpogIZpP8dQnrDpWDYj-uOrehf-1V_baoi7wSLHB81i2rXipSY0fRSUQfVbrnra8BTxqdGccbbcrNdGdluTBjtpa6kOm-7dbV7tAMStkiDRsIxE_R9QmsNxfVWm3VbvW9wc47c-QYLkCz6G-bnz4N0hq6KxSRlf8rrw6ba_xGHYfEevYccA3JEcoXMC_l7ExpSDfPh4laCmpsOq3MFysUldpqQ46SkvGAqYzhLabxFXd27IIdo3Vjutruuqz2G77yd7zdeOmqtqpz8WRRiMXFnNvQV5DX1osecHSR5FXfN2GsM9tLp7IjEj7L5vo3zkOKi4wTxiFcFRcG9uC17AqItPd8qinhALP67aRkCSiDdA9pIWEuvHovtlwL2-54r-ygqnQf9j0QCSSlaZK0Scf0_Z_7pkfppOrjp_tgwC8HTXKcAV22Nf-Wa6HJ8EDYRUA8R9MAgcyLRbRJ5jo8q7UY9LYFmUgnwi28hq6vuJp6HwXikaibIiZZZ1Vj3wNmwrBmk1ZsdVvcSWiv9aX8-6zuA6-v2MyOk5ATED1TLIuo2nXaCWG6OCTjCnwpRwhzzJEq9Z4yfZd_pEmouSh6-uBNA0XAaGZbN5vsiA8SRg10LnRMDqJOT9Esc5nHrBzpEvYn26X-5ISIRvyPIbQw02dJFpo-X-Xx-q-Jizxwe8Fhf2OAiNgbzO2c88grPHJNjYPj5_zAfFW1j-lWXDghzjeljrrqjNOdkFSDjm0VA-ERI6wS71wYVmvkGS_FdQY0u6jMP2kyL6QJeZ3pg9u8op9zQd5no_AJ8CI4w9c4Gaktq4AIO2iftKUxjgtf-7j5wxqUncSPeo98KSy5v6HM-1zqpMeCg20UqxnAZUkDqXSY1-d33_LEBsB9ND0R6vkUJDUcBBgop5s6EjfQZ1MF-qI7GEte64Oun5yuyIv0C-0y1OVqMRxNxCuiYTxYnPetKetUX9qdoCdKiwfTiguYoULLyz4G1LRMSTGzUpv1KWQsLDzYzBHAnV414GyEGaajJ7F4ibEuzv5jM7iHNRsUwq4Gz20tRg4Vmh1Wd9wh-DgiPNfkL2bY835x2CnuA_GFCTodX5H_T3-fozJ9di7YDoZI-b8IcKWBh2OTaNmOIOTOhNlPAmdteCqVP7UjCSs9S7sIgpOBIGDtzRDojeTn2yaQBUNqq4FeXmQKqFyLfkMTBHFE1lsCjtKltKdLHZhmwTNlo3eHwU7nV64pqQ3YVMvxEOpFPzMlR7pntPCtlw7GHWeRM6JwybHN0hJlsCxhfUF3i6e8_Ae6HWF04ZsWaH1P7mDhK2V5dwK2lCk2LWYVAjyznCbrz_bMXNbwkUvtJ-C65m33a6SbblLl-fOjB64axQKizIdB23hmmJ8y8KO88ZTux7l_MRHRtI9uN88zSnW92JTU2kzsMLE4YLgsnS-PQ3LEstshDIqmSuMxq7ofUj3CtXazQ39nvbkJrS4scBxksEN-6AvTkqleuy9Chj64qO2fnZdVe0lDvenEgkMGlmBH-mplOXwXqrcUHSKgtjHwYndv-5N2UMyFqmGU97tgRKagDQpabgW_8bio0rQVCHM71Bhsp824K1RFEmcZ7a70ZUZoZUw5gXfUHVrmLmbC-4ekLfBkfDZM_0XYuaqFFVu3sVLTKpxD9qMRJ4CBq5SPgtRhDMKXacCKf103tayhqd_0N44y-kbJgbZxiocR0CJRQgH3heaJldB_daeG5q4xmAxvjj1IvY0Ptjf6D5vA20gWFvbC65qny1XnSu0azYtlFn3r6DUQv3VVQVCYPVx5GUz5rDxPYF8ypatQbAFu5kZ9LjCf1znz5JjMpqdolLXeF-_XIq3u1bhujF5jaf9ZZilzn1OV2Ab6C2t_Ckqjm1w3KSTtRpmuCJmgwXYG0AFaICq-OVQsUUQDUPpUOFli3QWtv2BfvNP8fPhsGrjSxz4IxQ6sclpr07mpxhmP1jctOg-5TJPcsPggR2GzaAY2DsOhCgRgTU-etJFvfVVf25e--CzCjeCLmJxi1B5F4xEX09Tj-FgZ3b-7zM9iZyT9c_fLJYbh75IfPcuq_UhGdCCa50WAox7Zj5MzjABmB1w2GwM4rjHnqRVdgde-gHW7Vd6o9w5UE5-xL0RuRzEF-AMFoNrLUd3GZZnGoXnKECB9x8Ib6GmNSluH-S2M9BGNRPqUgZpK1wuKYQ1DMroki8FL042qwckNDKbh_dPc8t98dlOaTJHLODVkECuirwuVGhfXhOcgU98l9AZq6b9H-9mQG_9VzdVpF0ZEtMdJEBwOrUQ1cyzi5z48Qy8Ekr6D0RjXcKfXytULRerLsf5uu8OC8-jnL4lGZy8uD7yhc8lwHY3kk9jou-Md-UAU8SPtP2xQcS3uIG4DivRAuJh4ivAjcKr_JWSWx09vRnRjvU7SfJ6nt0cJZ1eugBsind3BPinh9DU0xKMdLabd1ROFhtObobyK7IFQaP6wJwLtUjMBRiMa3aIrs4V9mBZw0DUMWTeX3wZQmITCqSPkdzdiw2pEGhap70vxSs1R6kbftbceYKwNU1VId-HEvb-dT-3BJoW-YAFKZJmAATgLdPh_PwT8h98KtyiE7XhpNwTEsyyD461vSAro5kAsCvahNcqB6hFZ_fa8C80yjF9iZHNxCEnsfxzak275V1ttLBVXeCxCk5P1g-4cT1q7r7s-jIhrgHzVOo5h9-fozGOEOGLP6sUNEsk-ocy77PuQhfPuNwMc0prfHtCMROhtncXXCy8NiqVAcO-C4fGN-xo9oHiearHlEReJeX8G5DsLJrhVCAMoJnuUkuXtPbfsYsJcKq8TRK_moBmuHzx-E8R_GoNyEIP1gAdY2uDCaMXPbUrmZ0Ri1AOMPuYw3vECdz0EoJvVXVilfJaV5Sg8JUjM5w8W6F0WxM64eQYwyjsYNA00TxhRmCK3gZHBdmfyAD3O6gbnEHp7a4JvRTSi9libABjiBpCH2Llw3rEAkuHJefsK01YliOpwZO1wPdli3BZrT2YeLlzTEVR6mb9V668ge0Jov7sj5_ZdjFFnG8RKBQP58jeHhvMxjZIKVfl7y9nW05_1JGSSAed7OZreRd_es2v5hI11aLirhWyQjrjQ5ROc8fsqwwhWmIm5UTKybFWKYWRX4KXv_CmwGuhNAPI2ci7s5aznCtYIFi23sqdtPYBCardLP-Ka9y2rNzbCXQ46TSqW1qZjML0metJ3_kcAYS8Q9B8QYYJ48JMr1TkHWtSfwMxdcgsNhvWejRq4WDYuneoPw_WOdiCY7l440BRpJBgaVRbZKi09eQfS2UbVA2PrjGsMdxZoW1ZZWZT3TreGt49Bj9VVsZgWMUBHp6jHJj0ezUZnKgMZxPjJj07qG9sHzqNiCgYlHP6VfO8TfwU1jKWQR2-UVdoccn-xVtwsCvC6QJLDH-0IWy89k4JshwIFTzTh0DfLjQYyDDE6VAujHjjqHaGd0CFi5SqpnIAdCkAKphKCjFE160OKWwspSWSSuBsthqn3VrEu0FyiD823TXKno1aq0FhDo-nuvBQUtuBXoD6XfcV4YsZ8uwuDjrFxx3x7ZHP3oykyLpx36R0Z2hnnWYsbBWOQNmIpcgtZrt_sm1CIuLxoJxYfob_2qa-Plk8rpTTX5jaP4oNQy24Yx-E5QBwZsSuUwZVdeOWL5uJqoCubbeQwMEdu4fK6cSyeoSpoXUinFpS35JvNcYZ8sxGyrYIgTKptHa-Tbjf2r4599fsxgFpJvbKJ-Nhec7BXF9OTCSZFABlnotVI-kilPNURpIeBmgbD61HtCJCI0NbLTOzq_dfE93PPvYYLYwrY3UnMjDw5x6A2YM1V2AB1Vy-fh-rJzPC_BJQlsQ0sYyNsAQW4_f1hCBF7proc-fIGsOVquqROWcMpIagJcsOVePsWjiD5fDwTHhV5FgsCm7J8GbW-hWg37kdRQts5_MoPzpUgtG-7CnWJFKWgD5V-GiUQFEqwHBvsOVJoV7soBQEMmSjcllhjGEauPYvNJ-Ocq8l4n0qDJN606mKmKMussC_e0YeGsfRJTc0JBNe0IO258_elOAayvwhZMETZOONCUgZXQQib41M8KG0Uc51rdEA4x5p373se1uvQpt85RBRUC1tZnv-3oyF-Sn1hWeNW0uYy7Of5cjLMIqSfbv-yqcuvqosbB6AZIyPQu9Avr-Gkjxe0xuT2D3c9dBEuoMhWJd-_3mYLL5P1VnO_AVLw_ifTbRtfjay6Tmk9Yd7T6MSi18FgKSCrLI-EDJU-HJy2snF8VIadCqXAVueGAGrulc0tYeqjA47TaLTGIJNfRCvZnC5w3uh1tH5bSDrbgPminznDQ3NwxntZ_3z86SORvQV1WLFIoLZ_2RBBmcjlkZnFw5IVLFsYcQuzaQRReI1vFbRFztRO7Z6ny5FMfOkquI4Cksda_RCHmhrvxv4XcPwyRU1i-DyBtpfcgBMWVXLwxEJoOJXTLhlPT9rddCyBofRoJJ0lblDTp808shWl67FRjhrFBiREMwBnj-SUyo8WK9I3b6YHUALqB5PuKVUnvxYmBWPRtdxpfyiTCeHULNxWKsUo9iuFmDcbLsmWbCL8kN6iMWnsiDzHJkJtVFIzxIUk2mTHfaLBZsWB_Ql88jlyRxhJ7OyuQSeun6aDMqxL9eyWTPh0NXfAL75P1GtWIiIIX9f4SqZnkIKQWJuVMFhbLkxQkeqcR_gX1B_sD2bJf_EKY3OSeOIVpzyEQQztCuNpsjEgOKtA8eIZ_vrHszGedTI50xe64Vf_lsrM48ztCyFRhAgSNMZR971YuPCHY60Hs0wdaNO0Y6S3qPur2E4dbFiJM6L_33NuVmNhHuwcZl5HkWxqeIVttOHEsKQ7Dc6fkuvTCsIBY4HaCu8F1UqNfaDAXR3psjTtOK_4WSLkSQJa_22Pie8KeKZU7D1DwRopRRwbI8ZNNytiGICHE-isL_UTxULWmHmI9sU9qNvOAKd03XNjpGZBiQ_ro9NFA9WzjOW8tWWvrREYRakymJbq1whKs67RDQYU3MWps5D2COpvyyGXIH1dxNgO1RWXWzuDsJg3RnkR0oPO8k2jKAyGXzjVp0SFW6RnrN2lvLEew23DvEaBVQ8ErVHOY8mX9e7hdw7aR8Nw3iBdXLBHbLYsRx6_QUo14mIy-V3O6Jrojgw_Gz5GJCR8SJDg_dke-nXUi9q7uxRz1mzPoczwJASAsNv188gzmpw2PCHbe2ddgbZo_Jvsp9Z2X1gEj2ujV9ZQjIZQYozC0mHaaAxj-YEvqEujwAJ9gUijlnlMKP1FTMPuJAxd6JilG6n_RFEd4KoeCxJA5yP4S8ysbqIG6smi0dY_BdhiY-GEDfPd0OntvcE7f-7pb9qgZ7ePA3wMUzZvOaR9e8eogcCsnDsc7IFO21REcNB2BwOSlOQKBLyIumDhdnGpuGy_96uikZetppFvlSeb-5yr6BUToQZ7zVGtlXzrQJP7Q4_HT6bgflrdY9cKQVI5Vr8FrVTAbKRpUm4i7oWsvvkwwrEcB6hmNDsoZl-dI-oYY6Eq38xjdqSuuIFHy62Me52fulCBp7eHjpjbQiM36JX8AZUlkS_Qa_J6N-2wVw9fk4sBJGT4aZJPXLLyLJgJIIFm8oHuxWfy5mDXJbKvJ1mak0l1P_kBCf9T3lq-3jyPsEKIt-6mTCNFW1tx0xUhoJBo-QBgFCD9ZVfI8hAc2pFVXUu_-8zQAKngC_LYUO7yCkjS64_qBnWG6pI0-CjxhOqfhGmLddxN0Criw256Oc6ji-FFsEnGoRNiCgJaSeP7RSQVWypuq4NKSoCZFX-5ICc2KPDZOUZeTD4nlkmscmV1OE1xA9nbjPmpu5YjBijAQejUk7unB_rkZwrUxbuS1oKH3OXX1pWmVCROkFUSiZh_a7S8GjQjSyyaBNs1uuDu7rRxIYv0NjTH16UaS9_BjKG6sw7DDOGFdghpue30IbBf55kwKeBV-o7UiddF5ka_54FwpDHXLKXBoGj-vzii0Th-RjePv2TNFOZV76ua_h87liIXES6DL8C07ZkvdhtHD0yOT0vuFFplQ7DIGS1EbeSuEG6O3rVEg2h0BwwyqqDDD6HFKhJwzwqcen49psRKqqedzRpugXasA3JxyfRnYxSBFm3M6puqqV-tXG7MLqjaq_EX3sHMkupiFmbXpHg8vMkCrHe8DjVsfeghB0U26W_YdrdV137hqtBG4nDi6lDhLi1PXHDxMIIJ3RSHPCymNJYH7_nl7W8mMrC2Xdq_drV84d1tCPmrK7zmp03c1wX6VBbeWaWItM1daQXzj4Gr0NPsRa6XKSZKUbvNQ2iPxOvNFh9TUQ7qzbp8BKlPgFb8SJJUrU3ZuADADpxkWClHCYqoNgMpgO2eJmMk9AsgalNgWURKigc79eXXkB6mBodjtu4F0qVARLdW1uhhEFJ6lsZNMuHPhrhZkPi1RwI0bA\"}"
+          },
+          {
+            "type": "text",
+            "text": "Creating your animated SVG — an anteater pedaling a unicycle and juggling three bottles with looping motion paths.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_1796794299977_s6xg5cr8cz\",\"phase\":\"commentary\"}"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_01a2594935cc73ebb63d9a334e04c7a6|fc_1796794299978_qsc8jzbw8qi",
+            "name": "write",
+            "arguments": {
+              "path": "anteater-unicycle.svg",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\" width=\"800\" height=\"600\" role=\"img\" aria-labelledby=\"title desc\">\n  <title id=\"title\">Anteater riding a unicycle while juggling bottles</title>\n  <desc id=\"desc\">A cartoon giant anteater with a long snout and bushy tail pedals a unicycle while juggling three colorful bottles.</desc>\n\n  <defs>\n    <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#8ed8ff\"/>\n      <stop offset=\".55\" stop-color=\"#c9f0ff\"/>\n      <stop offset=\"1\" stop-color=\"#fff4c9\"/>\n    </linearGradient>\n    <linearGradient id=\"bodyGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#b7a08a\"/>\n      <stop offset=\".55\" stop-color=\"#9c866d\"/>\n      <stop offset=\"1\" stop-color=\"#7d6852\"/>\n    </linearGradient>\n    <linearGradient id=\"tailGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#8a7460\"/>\n      <stop offset=\"1\" stop-color=\"#5f4c3a\"/>\n    </linearGradient>\n    <radialGradient id=\"wheelGrad\" cx=\".4\" cy=\".35\" r=\".8\">\n      <stop offset=\"0\" stop-color=\"#ffffff\"/>\n      <stop offset=\"1\" stop-color=\"#d9eef5\"/>\n    </radialGradient>\n\n    <!-- A bottle, centred on 0,0 so animateMotion carries it cleanly -->\n    <g id=\"bottle\">\n      <rect x=\"-5\" y=\"-27\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#334155\"/>\n      <path d=\"M-6,-20 L-6,-12 C-13,-7 -15,0 -15,9 L-15,20 C-15,27 -11,31 -5,31 L5,31 C11,31 15,27 15,20 L15,9 C15,0 13,-7 6,-12 L6,-20 Z\"\n            fill=\"#e8fbff\" fill-opacity=\".92\" stroke=\"#476173\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <path d=\"M-15,2 L15,2 L15,20 C15,27 11,31 5,31 L-5,31 C-11,31 -15,27 -15,20 Z\" fill=\"currentColor\"/>\n      <path d=\"M-15,2 L15,2 L15,7 L-15,7 Z\" fill=\"#ffffff\" fill-opacity=\".35\"/>\n      <rect x=\"-10\" y=\"-4\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#ffffff\" fill-opacity=\".88\"/>\n      <circle cx=\"0\" cy=\"2\" r=\"3.2\" fill=\"currentColor\"/>\n      <path d=\"M-10,-6 C-12,2 -12,10 -10,18\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".75\"/>\n    </g>\n\n    <style>\n      .bob        { animation: bob 1.2s ease-in-out infinite; }\n      .tail       { transform-box: view-box; transform-origin: 228px 305px; animation: sway 2.4s ease-in-out infinite; }\n      .head       { transform-box: view-box; transform-origin: 472px 292px; animation: headBob 1.2s ease-in-out infinite; }\n      .spokes     { transform-box: view-box; transform-origin: 390px 468px; animation: spin 1.2s linear infinite; }\n      .crank      { transform-box: view-box; transform-origin: 390px 468px; animation: spin 1.2s linear infinite; }\n      .legNear    { transform-box: view-box; transform-origin: 338px 352px; animation: pedal .6s ease-in-out infinite alternate; }\n      .legFar     { transform-box: view-box; transform-origin: 372px 352px; animation: pedalFar .6s ease-in-out infinite alternate; }\n      .armNear    { transform-box: view-box; transform-origin: 488px 332px; animation: tossNear 1.2s ease-in-out infinite; }\n      .armFar     { transform-box: view-box; transform-origin: 458px 322px; animation: tossFar 1.2s ease-in-out infinite; }\n      .scarfTail  { transform-box: view-box; transform-origin: 482px 322px; animation: flutter .7s ease-in-out infinite alternate; }\n      .shadow     { transform-box: view-box; transform-origin: 390px 540px; animation: shadowPulse 1.2s ease-in-out infinite; }\n      .cloud1     { animation: drift 26s linear infinite; }\n      .cloud2     { animation: drift 38s linear infinite; }\n      .sunRays    { transform-box: view-box; transform-origin: 92px 88px; animation: spin 24s linear infinite; }\n      .road       { stroke-dasharray: 46 34; animation: roadMove .55s linear infinite; }\n      .twinkle    { animation: twinkle 1.6s ease-in-out infinite; }\n      .twinkle2   { animation: twinkle 1.6s ease-in-out .8s infinite; }\n      .tumble     { animation: tumble 2.4s linear infinite; }\n      .tumble2    { animation: tumble 2.4s linear infinite -.8s; }\n      .tumble3    { animation: tumble 2.4s linear infinite -1.6s; }\n\n      @keyframes bob        { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }\n      @keyframes sway       { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(5deg)} }\n      @keyframes headBob    { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(3.5deg)} }\n      @keyframes spin       { to { transform: rotate(360deg); } }\n      @keyframes pedal      { from{transform:rotate(-17deg)} to{transform:rotate(19deg)} }\n      @keyframes pedalFar   { from{transform:rotate(19deg)} to{transform:rotate(-17deg)} }\n      @keyframes tossNear   { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-9deg)} }\n      @keyframes tossFar    { 0%,100%{transform:rotate(9deg)} 50%{transform:rotate(0deg)} }\n      @keyframes flutter    { from{transform:rotate(-4deg)} to{transform:rotate(9deg)} }\n      @keyframes shadowPulse{ 0%,100%{transform:scaleX(1); opacity:.28} 50%{transform:scaleX(.9); opacity:.18} }\n      @keyframes drift      { from{transform:translateX(-30px)} to{transform:translateX(70px)} }\n      @keyframes roadMove   { to { stroke-dashoffset: 80; } }\n      @keyframes twinkle    { 0%,100%{opacity:.15; transform:scale(.7)} 50%{opacity:1; transform:scale(1.15)} }\n      @keyframes tumble     { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }\n    </style>\n  </defs>\n\n  <!-- ===== Background ===== -->\n  <rect width=\"800\" height=\"600\" fill=\"url(#sky)\"/>\n  <g class=\"sunRays\" stroke=\"#ffd93b\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".85\">\n    <line x1=\"92\" y1=\"30\" x2=\"92\" y2=\"48\"/><line x1=\"92\" y1=\"128\" x2=\"92\" y2=\"146\"/>\n    <line x1=\"34\" y1=\"88\" x2=\"52\" y2=\"88\"/><line x1=\"132\" y1=\"88\" x2=\"150\" y2=\"88\"/>\n    <line x1=\"51\" y1=\"47\" x2=\"64\" y2=\"60\"/><line x1=\"120\" y1=\"116\" x2=\"133\" y2=\"129\"/>\n    <line x1=\"133\" y1=\"47\" x2=\"120\" y2=\"60\"/><line x1=\"64\" y1=\"116\" x2=\"51\" y2=\"129\"/>\n  </g>\n  <circle cx=\"92\" cy=\"88\" r=\"34\" fill=\"#ffdf4d\" stroke=\"#f5b921\" stroke-width=\"4\"/>\n  <circle cx=\"82\" cy=\"84\" r=\"3.5\" fill=\"#7a5510\"/><circle cx=\"103\" cy=\"84\" r=\"3.5\" fill=\"#7a5510\"/>\n  <path d=\"M82,96 Q92,104 102,96\" fill=\"none\" stroke=\"#7a5510\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n\n  <g class=\"cloud1\" fill=\"#ffffff\" opacity=\".92\">\n    <ellipse cx=\"610\" cy=\"78\" rx=\"62\" ry=\"22\"/><ellipse cx=\"650\" cy=\"62\" rx=\"42\" ry=\"20\"/><ellipse cx=\"572\" cy=\"64\" rx=\"34\" ry=\"16\"/>\n  </g>\n  <g class=\"cloud2\" fill=\"#ffffff\" opacity=\".75\">\n    <ellipse cx=\"250\" cy=\"62\" rx=\"48\" ry=\"17\"/><ellipse cx=\"282\" cy=\"50\" rx=\"30\" ry=\"14\"/>\n  </g>\n\n  <g fill=\"#ffffff\">\n    <path class=\"twinkle\"  d=\"M452,96 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4 Z\"/>\n    <path class=\"twinkle2\" d=\"M648,150 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 Z\"/>\n    <path class=\"twinkle\"  d=\"M390,58 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 Z\"/>\n  </g>\n\n  <!-- Distant hills + ground -->\n  <path d=\"M0,468 C140,410 260,492 420,452 C560,418 680,478 800,440 L800,600 L0,600 Z\" fill=\"#9ed98a\"/>\n  <path d=\"M0,512 C180,482 340,528 540,500 C660,484 740,506 800,496 L800,600 L0,600 Z\" fill=\"#6fbb57\"/>\n  <rect x=\"0\" y=\"530\" width=\"800\" height=\"70\" fill=\"#8a7a68\"/>\n  <line x1=\"0\" y1=\"532\" x2=\"800\" y2=\"532\" stroke=\"#6d5f4f\" stroke-width=\"5\"/>\n  <line class=\"road\" x1=\"-20\" y1=\"566\" x2=\"820\" y2=\"566\" stroke=\"#f7e8b0\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <g fill=\"#5d4f42\">\n    <circle cx=\"120\" cy=\"552\" r=\"3\"/><circle cx=\"420\" cy=\"556\" r=\"3\"/><circle cx=\"660\" cy=\"550\" r=\"3\"/>\n  </g>\n\n  <ellipse class=\"shadow\" cx=\"390\" cy=\"540\" rx=\"118\" ry=\"13\" fill=\"#1c2b16\"/>\n\n  <!-- ===== Unicycle wheel & frame (behind body) ===== -->\n  <g>\n    <circle cx=\"390\" cy=\"468\" r=\"64\" fill=\"url(#wheelGrad)\" stroke=\"#2f3742\" stroke-width=\"11\"/>\n    <circle cx=\"390\" cy=\"468\" r=\"53\" fill=\"none\" stroke=\"#9bb4c0\" stroke-width=\"3\"/>\n    <g class=\"spokes\" stroke=\"#7d94a6\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n      <line x1=\"390\" y1=\"414\" x2=\"390\" y2=\"522\"/>\n      <line x1=\"336\" y1=\"468\" x2=\"444\" y2=\"468\"/>\n      <line x1=\"352\" y1=\"430\" x2=\"428\" y2=\"506\"/>\n      <line x1=\"428\" y1=\"430\" x2=\"352\" y2=\"506\"/>\n    </g>\n    <!-- crank + pedals -->\n    <g class=\"crank\">\n      <line x1=\"390\" y1=\"468\" x2=\"390\" y2=\"434\" stroke=\"#475569\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n      <line x1=\"390\" y1=\"468\" x2=\"390\" y2=\"502\" stroke=\"#475569\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n      <rect x=\"374\" y=\"428\" width=\"34\" height=\"9\" rx=\"4\" fill=\"#e23b3b\" stroke=\"#8f1d1d\" stroke-width=\"2\"/>\n      <rect x=\"374\" y=\"499\" width=\"34\" height=\"9\" rx=\"4\" fill=\"#e23b3b\" stroke=\"#8f1d1d\" stroke-width=\"2\"/>\n    </g>\n    <circle cx=\"390\" cy=\"468\" r=\"11\" fill=\"#f4b942\" stroke=\"#8a5a10\" stroke-width=\"3\"/>\n    <!-- frame up to the saddle -->\n    <line x1=\"390\" y1=\"468\" x2=\"376\" y2=\"372\" stroke=\"#e2483d\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n    <line x1=\"390\" y1=\"468\" x2=\"404\" y2=\"380\" stroke=\"#c93a31\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <path d=\"M344,366 Q378,350 412,364 L404,378 Q378,368 352,378 Z\" fill=\"#6b4423\" stroke=\"#4a2d15\" stroke-width=\"3\"/>\n  </g>\n\n  <!-- ===== Anteater ===== -->\n  <g class=\"bob\">\n    <!-- bushy tail -->\n    <g class=\"tail\">\n      <path d=\"M232,292 C168,208 82,214 62,282 C46,336 84,392 150,392 C204,392 240,348 236,312 C234,298 234,294 232,292 Z\"\n            fill=\"url(#tailGrad)\"/>\n      <path d=\"M96,268 C130,244 178,250 206,282 M82,318 C118,344 168,348 204,330 M112,248 C142,284 146,324 132,360\"\n            fill=\"none\" stroke=\"#4c3a2b\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".55\"/>\n      <path d=\"M214,262 C238,282 240,316 222,342\" fill=\"none\" stroke=\"#d9c8ae\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\".8\"/>\n    </g>\n\n    <!-- far hind leg (pedalling, opposite phase) -->\n    <g class=\"legFar\">\n      <path d=\"M372,352 C364,400 366,438 382,472\" fill=\"none\" stroke=\"#6f5a45\" stroke-width=\"21\" stroke-linecap=\"round\"/>\n      <path d=\"M376,468 Q402,462 410,474 Q406,488 382,488 Q366,484 376,468 Z\" fill=\"#3b2d20\"/>\n    </g>\n\n    <!-- far juggling arm (behind body) -->\n    <g class=\"armFar\">\n      <path d=\"M458,322 C448,282 456,240 486,210\" fill=\"none\" stroke=\"#775f49\" stroke-width=\"19\" stroke-linecap=\"round\"/>\n      <circle cx=\"490\" cy=\"205\" r=\"14\" fill=\"#5d4836\"/>\n      <path d=\"M482,198 l-4,-8 M492,194 l0,-9 M502,198 l5,-7\" stroke=\"#5d4836\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- body -->\n    <path d=\"M212,288 C244,222 372,206 468,242 C534,266 546,330 474,366 C384,408 248,392 212,344 C194,320 196,304 212,288 Z\"\n         fill=\"url(#bodyGrad)\"/>\n    <!-- signature anteater back stripe -->\n    <path d=\"M226,300 C290,246 404,240 496,282 L486,314 C400,282 300,288 238,324 Z\" fill=\"#2e2a33\"/>\n    <path d=\"M226,300 C290,246 404,240 496,282\" fill=\"none\" stroke=\"#f2ead8\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M238,324 C300,288 400,282 486,314\" fill=\"none\" stroke=\"#f2ead8\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M240,352 C320,386 420,380 474,346 C420,398 300,400 240,352 Z\" fill=\"#e6d7bd\" opacity=\".65\"/>\n    <!-- chest fur tuft -->\n    <path d=\"M474,330 l26,10 -22,8 18,14 -30,2 -8,-22 Z\" fill=\"#e6d7bd\"/>\n\n    <!-- near hind leg (pedalling) -->\n    <g class=\"legNear\">\n      <path d=\"M338,352 C330,402 334,440 352,476\" fill=\"none\" stroke=\"#8a7158\" stroke-width=\"24\" stroke-linecap=\"round\"/>\n      <path d=\"M346,472 Q374,464 384,478 Q379,494 354,494 Q338,490 346,472 Z\" fill=\"#241a12\"/>\n      <rect x=\"350\" y=\"484\" width=\"30\" height=\"8\" rx=\"4\" fill=\"#111827\" opacity=\".85\"/>\n    </g>\n\n    <!-- head -->\n    <g class=\"head\">\n      <path d=\"M458,238 C516,222 560,246 584,282 L678,332 C686,337 682,347 672,346 C612,342 556,344 520,344 C478,344 452,318 456,278 C457,260 456,248 458,238 Z\"\n            fill=\"url(#bodyGrad)\"/>\n      <path d=\"M472,258 C516,244 552,260 578,290 L652,330 C600,326 540,324 512,322 C482,320 464,292 472,258 Z\" fill=\"#c9b294\"/>\n      <!-- ear -->\n      <path d=\"M498,238 C490,210 508,192 526,202 C542,211 540,236 524,246 C512,253 502,250 498,238 Z\" fill=\"#7d6852\"/>\n      <path d=\"M506,234 C502,218 512,206 522,212 C530,217 528,232 519,238 C513,242 508,241 506,234 Z\" fill=\"#e8b4a0\"/>\n      <!-- eye -->\n      <circle cx=\"548\" cy=\"278\" r=\"12\" fill=\"#ffffff\"/>\n      <circle cx=\"551\" cy=\"279\" r=\"6.5\" fill=\"#1f2937\"/>\n      <circle cx=\"553\" cy=\"276\" r=\"2.2\" fill=\"#ffffff\"/>\n      <path d=\"M534,264 Q548,256 562,265\" fill=\"none\" stroke=\"#4c3a2b\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      <!-- long snout details -->\n      <path d=\"M586,306 L668,338\" stroke=\"#6f5a45\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      <path d=\"M636,316 q10,8 22,6 M648,324 q8,6 18,4\" fill=\"none\" stroke=\"#5d4b38\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <circle cx=\"672\" cy=\"339\" r=\"5.5\" fill=\"#33261a\"/>\n      <path d=\"M660,346 q8,5 16,2\" fill=\"none\" stroke=\"#33261a\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <!-- tongue flick peeking out -->\n      <path d=\"M668,342 q22,10 30,0 q-4,12 -20,10 q-9,-2 -10,-10 Z\" fill=\"#ef6f8f\"/>\n    </g>\n\n    <!-- scarf -->\n    <g class=\"scarfTail\">\n      <path d=\"M484,318 C440,306 402,314 376,332 L388,346 C414,332 448,330 480,336 Z\" fill=\"#e2483d\"/>\n      <path d=\"M376,332 l-16,-4 4,12 -12,4 16,6 Z\" fill=\"#c93a31\"/>\n      <path d=\"M398,322 l4,18 M422,318 l4,16\" stroke=\"#ffd93b\" stroke-width=\"4\"/>\n    </g>\n    <path d=\"M466,306 Q496,326 492,344 Q478,356 458,340 Q450,318 466,306 Z\" fill=\"#e2483d\"/>\n    <path d=\"M462,320 Q478,330 490,330\" fill=\"none\" stroke=\"#ffd93b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- ===== Juggling bottles (3 bottles on one looping path, phase-shifted) ===== -->\n  <path id=\"jugglePath\" d=\"M498,208 C458,142 478,56 540,66 C602,76 618,160 576,216 C550,250 512,240 498,208 Z\"\n        fill=\"none\" stroke=\"none\"/>\n  <g color=\"#ff5d5d\">\n    <g>\n      <animateMotion dur=\"2.4s\" begin=\"0s\" repeatCount=\"indefinite\"><mpath href=\"#jugglePath\"/></animateMotion>\n      <g class=\"tumble\"><use href=\"#bottle\"/></g>\n    </g>\n  </g>\n  <g color=\"#3ba7ff\">\n    <g>\n      <animateMotion dur=\"2.4s\" begin=\"-0.8s\" repeatCount=\"indefinite\"><mpath href=\"#jugglePath\"/></animateMotion>\n      <g class=\"tumble2\"><use href=\"#bottle\"/></g>\n    </g>\n  </g>\n  <g color=\"#39c36b\">\n    <g>\n      <animateMotion dur=\"2.4s\" begin=\"-1.6s\" repeatCount=\"indefinite\"><mpath href=\"#jugglePath\"/></animateMotion>\n      <g class=\"tumble3\"><use href=\"#bottle\"/></g>\n    </g>\n  </g>\n\n  <!-- near juggling arm, over the bottles at the catch point -->\n  <g class=\"bob\">\n    <g class=\"armNear\">\n      <path d=\"M488,332 C516,292 548,252 578,222\" fill=\"none\" stroke=\"#9c866d\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n      <circle cx=\"582\" cy=\"217\" r=\"15\" fill=\"#7d6852\"/>\n      <path d=\"M574,208 l-5,-9 M585,204 l1,-10 M595,209 l6,-7\" stroke=\"#7d6852\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n    </g>\n  </g>\n\n  <!-- speed lines -->\n  <g stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".75\">\n    <line x1=\"52\" y1=\"286\" x2=\"118\" y2=\"286\">\n      <animate attributeName=\"x1\" values=\"30;10;30\" dur=\"0.7s\" repeatCount=\"indefinite\"/>\n      <animate attributeName=\"x2\" values=\"96;76;96\" dur=\"0.7s\" repeatCount=\"indefinite\"/>\n    </line>\n    <line x1=\"36\" y1=\"330\" x2=\"86\" y2=\"330\">\n      <animate attributeName=\"x1\" values=\"44;18;44\" dur=\"0.9s\" repeatCount=\"indefinite\"/>\n      <animate attributeName=\"x2\" values=\"94;68;94\" dur=\"0.9s\" repeatCount=\"indefinite\"/>\n    </line>\n    <line x1=\"150\" y1=\"452\" x2=\"214\" y2=\"452\">\n      <animate attributeName=\"x1\" values=\"160;138;160\" dur=\"0.6s\" repeatCount=\"indefinite\"/>\n      <animate attributeName=\"x2\" values=\"224;202;224\" dur=\"0.6s\" repeatCount=\"indefinite\"/>\n    </line>\n  </g>\n</svg>\n"
+            }
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "commandcode-goat",
+        "model": "meta/muse-ember-1.1",
+        "usage": {
+          "input": 1520,
+          "output": 8668,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 2729,
+          "totalTokens": 10188,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1796794284060,
+        "responseId": "gen_01M9CMJ2ANTTKNR5VZTWF8NQQZ",
+        "rawStopReason": "completed",
+        "durationMs": 30399,
+        "thinkingLevel": "low"
+      }
+    },
+    {
+      "type": "message",
+      "id": "bb574ca8",
+      "parentId": "c68136fd",
+      "timestamp": "2026-12-09T05:31:54.463Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_01a2594935cc73ebb63d9a334e04c7a6|fc_1796794299978_qsc8jzbw8qi",
+        "toolName": "write",
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully wrote to anteater-unicycle.svg"
+          }
+        ],
+        "isError": false,
+        "durationMs": 1,
+        "timestamp": 1796794314463
+      }
+    },
+    {
+      "type": "message",
+      "id": "b4d1d455",
+      "parentId": "bb574ca8",
+      "timestamp": "2026-12-09T05:32:01.206Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "\n\n",
+            "thinkingSignature": "{\"type\":\"reasoning\",\"id\":\"rs_6b18e7d0748054a90c074713:rs_01a259498532724b84e15e631096660e\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"\"}],\"encrypted_content\":\"Q-PaDgGBGXilaBTIORXeTzh8KV8Ko4Ok2VhlIKrErx0mR2rHK6Ii9BAt_KdlLInveQSDuo4se3L1qDPMVrGIzszsvtYbBlCQQBm_s6de8vcW4B7utUl2XVzT-RnMB46UMVzeIWkt1HIct_djVcjgRoZPg2htSbzYjPzN7EZz8mcAIF8NJPX5bbxSn2Pti676WLYVIGl5m5Ma3srbrrVJQ7_Hm6UQx6jptqVgt_t9jM-LtAzvwDbDMdFRk3fmKYS5qtLYumwj5BUCMyELJPu0d09l7MnxYB4vFRB7EHt4vuCzb-irUVzJv75rGqn6ehFn6VO4feIvu0XNEV3os7beXi3pfDXGMooERYTLK8MmZGgsVX644HoceLMcL1-iYNBWqoiIu-0LSqM6ECcy67IJKWGG6giSoOxzVIcEneZ3JrWTiG0z8sAHJgZLLn5qPe9e7JTH7DViXjzMnnMnlJ_oTtvOL9Hvv9EqBFZ02K68A_UehMez_-UUQXgUmwJswuyXV1TS4utJKnfZVGDf_XuTX-1TKwc-M3iwWeWs9z2vvkZSNFivOdzlE9IYbP_aRR01FEOKXOCQOGlxKlqDrLVyYLw8g_wDS4zl_-qzgK1VqouBt0E2PNKv4Y8_J5GfP4dl1v8LrBPCkDKF50khqHS_BfSvTPXLlxtt0mBIADJPu9p-8b7fPhdfbiE7AQ56SZjUC1DPfeA6JJ9SGPg-Rzw01diPKVhV2f4IZJVpEYl44ggoZMtqoG6_eN7KcqGcL5U64ncP6lDFqUuEdyW3qGXCeM6TSOtiWhRU3e7zT8VXhqK0MbLlMh9FSaFAfu_nKDgvDzDunrWYt4B-o8yQwPLlHdq1pBk36PQE0h39x2Fp6XxUIIM3vX1qFMF4fGaYZdVI6p4em-YLxEmt_SXTu-80Vey25uFLvtoitmFeyhrKcrOnRzkTVjGLKgKaC-0Vt_2-Rn-Qbw418zC0uVY3DPMK46k3l4Eq8VP_4p_fGbPdfEl0sUmmuQzJRHcof4Ex5PZPyv2cCFq_7LINV7dC0q8g4Z82LUnGeSCQLaVpbDhwaKYrF5VupTTjOunL2RBdQLpMV9BOytjp5vZxTq97k_TYJ_12fbSeSbK3b9HaTh9D1DQZVUftPffQBQnZN2Xz4lMQP4RUoZ12cY_Os2_NQ0i8ONdDH5_gne9mgMRpMtQw9HQI6pK0pCriJiok6PbU4wdiUfKKbUCgvvfBTN_KHWknpuUlVRjDQ_Ho3N1KIyV32JcaUAMX6keZwfcGES5X21aE2928TbvMASLbirXaqxhxPd7XOJre8rZOFtJMcxFUlccID7EqzgQ3afhAelra1ZpbYjEpB_Bs7L6FHkwlwoVAwA_G8gT2Z1bBgDIZlkos-GRwns2SZkXWh8ls3FrypYeW_4J7lFo-MTM_6Y1OGw\"}"
+          },
+          {
+            "type": "text",
+            "text": "Created **anteater-unicycle.svg** — a fully self-contained, animated SVG featuring:\n\n- 🐜 A giant anteater with its long tapered snout, blinking-eye expression, signature black back stripe, bushy swaying tail, fluttering scarf, and a tongue flick\n- 🚲 A red unicycle with spinning spokes, rotating crank/pedals, and pedaling hind legs animated in opposite phase, plus a bobbing body and pulsing shadow\n- 🍾 Three colorful bottles (red, blue, green) tumbling along a shared juggling loop via `animateMotion`, phase-shifted for a cascade effect, with both front arms tossing in rhythm\n- 🌤️ Ambient motion: drifting clouds, rotating sun rays, twinkling sparkles, streaming road dashes, and speed lines to sell the forward motion\n\nOpen `anteater-unicycle.svg` in any browser to see it in action — no external assets or JavaScript needed.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_1796794320302_e2v5oqg4ic\"}"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "commandcode-goat",
+        "model": "meta/muse-ember-1.1",
+        "usage": {
+          "input": 10108,
+          "output": 211,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 3,
+          "totalTokens": 10319,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1796794314465,
+        "responseId": "gen_01M9CMK0WJ6WJZFTS1SYEJFWDD",
+        "rawStopReason": "completed",
+        "durationMs": 6741,
+        "thinkingLevel": "low"
+      }
+    }
+  ],
+  "leafId": "b4d1d455",
+  "systemPrompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n- write: Create or overwrite files\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /Users/andie/.pi/agent/install/releases/1.8.0/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /Users/andie/.pi/agent/install/releases/1.8.0/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /Users/andie/.pi/agent/install/releases/1.8.0/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/Users/andie/.local/share/anteater/runs/muse-ember-1.1-commandcode-goat-20261209/muse-ember-1.1-responses/runs/low/attempt-01/work\n</cwd>",
+  "tools": [
+    {
+      "name": "read",
+      "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to read (relative or absolute)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Line number to start reading from (1-indexed)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of lines to read"
+          }
+        }
+      }
+    },
+    {
+      "name": "write",
+      "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to write (relative or absolute)"
+          },
+          "content": {
+            "type": "string",
+            "description": "Content to write to the file"
+          }
+        }
+      }
+    },
+    {
+      "name": "edit",
+      "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path",
+          "edits"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to edit (relative or absolute)"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "oldText",
+                "newText"
+              ],
+              "properties": {
+                "oldText": {
+                  "type": "string",
+                  "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                },
+                "newText": {
+                  "type": "string",
+                  "description": "Replacement text for this targeted edit."
+                }
+              }
+            },
+            "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+          }
+        }
+      }
+    }
+  ]
+}
