@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="title desc">
+<title id="title">The balancing act</title>
+<desc id="desc">A giant anteater in a fluttering red scarf pedals a golden unicycle while juggling three colorful bottles against a peach sun.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fff8e6"/><stop offset="1" stop-color="#ffeccd"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffcd89"/><stop offset="1" stop-color="#ffab79"/></linearGradient>
+  <linearGradient id="fur" x2="0.35" y2="1"><stop stop-color="#66868a"/><stop offset="1" stop-color="#345369"/></linearGradient>
+  <path id="star" d="M0-19Q2-2 14 0Q2 2 0 19Q-2 2-14 0Q-2-2 0-19Z"/>
+  <g id="bottle" stroke="#192f42" stroke-width="4.5" stroke-linejoin="round">
+    <path fill="currentColor" d="M-9-48H9V-26C9-15 19-18 19-3V38Q19 45 12 45H-12Q-19 45-19 38V-3C-19-18-9-15-9-26Z"/>
+    <path fill="#fff5d6" stroke-width="3" d="M-19 1Q0 5 19 1V29Q0 33-19 29Z"/>
+    <path fill="currentColor" stroke="none" d="M0 5L9 16 0 27-9 16Z"/>
+    <rect x="-12" y="-53" width="24" height="10" rx="3" fill="currentColor"/>
+    <path d="M-4-36V-24Q-4-17-10-12L-12-7M-11 37H2" stroke="#fff" opacity=".68" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- The two flights each take 1.5 seconds. Each catch travels inward for .3 seconds. -->
+  <g id="teal" color="#13ac9c">
+    <g>
+      <animateTransform attributeName="transform" type="translate" dur="3.6s" repeatCount="indefinite" calcMode="linear" values="335 312;347 270;359 232;371 199;383 169;395 144;407 124;419 108;431 96;443 89;455 87;467 89;479 96;491 108;503 124;515 144;527 169;539 199;551 232;563 270;575 312;561 324;530 330;499 324;485 312;473 270;461 232;449 199;437 169;425 144;413 124;401 108;389 96;377 89;365 87;353 89;341 96;329 108;317 124;305 144;293 169;281 199;269 232;257 270;245 312;259 324;290 330;321 324;335 312"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" dur="3.6s" repeatCount="indefinite" keyTimes="0;.4166667;.5;.9166667;1" values="12;348;348;12;12"/>
+        <use xlink:href="#bottle"/>
+      </g>
+    </g>
+  </g>
+  <path id="spoke" d="M0-109V109M-109 0H109"/>
+  <g id="shoe" stroke="#192f42" stroke-width="5" stroke-linejoin="round">
+    <path fill="#e94d3c" d="M-15-26L11-29 18-10Q24 6 13 9H-41Q-53 0-42-9L-19-16Z"/>
+    <path fill="#fff2cb" d="M-47 0Q-17 4 19-1V9L-44 11Q-49 10-47 0Z"/>
+    <path d="M-30-12L-25-6M-20-16L-15-10" stroke="#fff2cb" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-24" y="11" width="47" height="9" rx="4" fill="#f6ae35"/>
+  </g>
+  <g id="paw" stroke="#192f42" stroke-width="5" stroke-linejoin="round">
+    <path fill="#294758" d="M-28-17Q-35 7-13 15Q8 25 29 2L22-11Q-3-2-28-17Z"/>
+    <path fill="#fff0cf" stroke-width="3.5" d="M-26-4Q-39-15-28-31Q-25-19-17-14ZM-13 0Q-25-14-14-26Q-12-17-4-11ZM0 1Q-9-10 1-22Q2-13 10-9Z"/>
+  </g>
+</defs>
+<rect width="900" height="900" fill="url(#sky)"/>
+<circle cx="450" cy="436" r="362" fill="url(#sun)"/>
+<g fill="none" stroke="#fff6d9" stroke-linecap="round" opacity=".7">
+  <path d="M212 248Q221 195 260 164M596 130Q646 162 658 211M220 266L218 280M670 239L674 256" stroke-width="6"/>
+</g>
+<g fill="#fff7dc">
+  <use xlink:href="#star" transform="translate(170 365) scale(1.4)"/><use xlink:href="#star" transform="translate(691 346)"/><use xlink:href="#star" transform="translate(618 278) scale(.7)"/><use xlink:href="#star" transform="translate(241 598)"/>
+  <circle cx="196" cy="337" r="5"/><circle cx="651" cy="374" r="6"/><circle cx="274" cy="564" r="5"/>
+</g>
+<g fill="#e96a44"><use xlink:href="#star" transform="translate(136 198)"/><use xlink:href="#star" transform="translate(756 262) scale(1.3)"/><use xlink:href="#star" transform="translate(125 635) scale(.75)"/></g>
+<ellipse cx="438" cy="850" rx="223" ry="16" fill="#edb888" opacity=".55"><animate attributeName="rx" values="223;204;223" dur=".9s" repeatCount="indefinite"/></ellipse>
+<g stroke="#192f42" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Far leg -->
+  <path fill="none" stroke-width="47" d="M467 550L332 631 394 700">
+    <animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="M467 550L332 631 394 700;M467 550L350 650 407 731;M467 550L375 660 438 744;M467 550L393 655 469 731;M467 550L375 646 482 700;M467 550L360 610 469 669;M467 550L345 590 438 656;M467 550L331 604 407 669;M467 550L332 631 394 700"/>
+  </path>
+  <g><animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" values="394 712;407 743;438 756;469 743;482 712;469 681;438 668;407 681;394 712"/><use xlink:href="#shoe"/></g>
+  <!-- Wheel, fork and saddle -->
+  <g transform="translate(438 724)">
+    <circle r="117" fill="none" stroke-width="18"/>
+    <circle r="109" fill="none" stroke="#fbb13f" stroke-width="6"/>
+    <g fill="none">
+      <animateTransform attributeName="transform" type="rotate" values="0;-360" dur="1.8s" repeatCount="indefinite"/>
+      <g stroke="#496372" stroke-width="3"><use xlink:href="#spoke"/><use xlink:href="#spoke" transform="rotate(22.5)"/><use xlink:href="#spoke" transform="rotate(45)"/><use xlink:href="#spoke" transform="rotate(67.5)"/></g>
+      <path d="M-112-35A117 117 0 0 1-51-105M-33-112L-26-114M101 59A117 117 0 0 1 66 97" stroke="#587785" stroke-width="5"/>
+    </g>
+    <path d="M-10-150H10V0H-10Z" fill="#ffb72f" stroke-width="6"/>
+    <path d="M-3-117V-28" stroke="#fff1ae" stroke-width="4"/>
+    <circle r="19" fill="#f9ad30" stroke-width="6"/>
+    <g><animateTransform attributeName="transform" type="rotate" values="0;-360" dur="1.8s" repeatCount="indefinite"/><path d="M0 0H44" stroke-width="13"/><circle r="6" fill="#fff1c9"/></g>
+  </g>
+  <path fill="#a33235" stroke-width="7" d="M370 560Q436 573 506 554Q529 557 513 575Q468 602 387 582Q367 578 370 560Z"/>
+  <!-- Sweeping tail -->
+  <g stroke-width="6">
+    <animateTransform attributeName="transform" type="rotate" values="-3 535 510;3 535 510;-3 535 510" dur="1.8s" repeatCount="indefinite"/>
+    <path fill="#29485a" d="M508 507Q596 406 713 492Q806 557 851 722L813 698 823 734 777 710 781 733Q672 693 614 618Q566 555 512 557Z"/>
+    <path fill="url(#fur)" stroke="none" d="M537 494Q645 412 754 537L722 519Q790 577 823 671L777 627 795 665Q694 550 630 560L654 581Q587 540 539 540Z"/>
+    <path fill="#91a5a0" stroke="none" d="M563 484Q649 439 729 524L697 509 728 540Q647 480 563 506Z"/>
+    <path fill="#192f42" stroke="none" d="M561 550Q632 537 706 625L676 608Q722 665 767 693L739 688 766 714Q678 685 612 600Z"/>
+  </g>
+  <!-- Far arm follows the left catch -->
+  <path fill="none" stroke-width="36" d="M433 481Q303 552 315 351">
+    <animate attributeName="d" dur="1.2s" repeatCount="indefinite" keyTimes="0;.45;.75;.8125;.875;.9375;1" values="M433 481Q303 552 335 351;M433 481Q305 574 289 374;M433 481Q290 548 245 351;M433 481Q290 552 259 363;M433 481Q292 559 290 369;M433 481Q297 556 321 363;M433 481Q303 552 335 351"/>
+  </path>
+  <g stroke-width="6">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".9s" repeatCount="indefinite"/>
+    <path fill="url(#fur)" d="M410 425Q470 388 535 448Q600 510 539 554Q481 591 405 555Q367 530 410 425Z"/>
+    <path fill="#fff0ca" stroke="none" d="M394 463Q433 490 546 465Q483 488 470 563Q430 563 403 545Q380 530 394 463Z"/>
+    <path fill="#192f42" stroke="none" d="M401 476Q453 505 514 481Q465 504 448 559L410 546Q388 519 401 476Z"/>
+    <!-- Scarf -->
+    <path fill="#e84438" stroke-width="5" d="M451 439Q498 402 554 428T674 411L655 439 681 449Q624 480 556 453T456 463Z">
+      <animate attributeName="d" dur=".9s" repeatCount="indefinite" values="M451 439Q498 402 554 428T674 411L655 439 681 449Q624 480 556 453T456 463Z;M451 439Q498 420 554 437T674 393L655 423 681 429Q624 477 556 462T456 463Z;M451 439Q498 402 554 428T674 411L655 439 681 449Q624 480 556 453T456 463Z"/>
+    </path>
+    <path fill="#f6543e" d="M390 433Q441 451 458 413Q476 423 470 441Q449 480 394 463Z"/>
+    <!-- Head and long tapered muzzle -->
+    <path fill="url(#fur)" d="M178 475Q284 452 340 390Q379 345 424 367Q473 388 440 426Q417 459 362 449Q270 464 194 499Q177 499 178 475Z"/>
+    <path stroke="none" fill="#ffefce" d="M192 487Q298 448 354 426Q391 414 424 437Q401 451 362 445Q270 460 194 495Z"/>
+    <path fill="#456376" d="M415 387C423 352 465 357 457 388Q454 401 439 404"/>
+    <path fill="#ed967b" stroke="none" d="M429 385Q444 364 448 382Q447 393 435 394Z"/>
+    <ellipse cx="182" cy="487" rx="19" ry="15" transform="rotate(-22 182 487)" fill="#192f42"/>
+    <path d="M172 484L179 481" stroke="#9cb2ae" stroke-width="4"/>
+    <ellipse cx="372" cy="402" rx="7" ry="10" fill="#192f42" stroke="none"/><circle cx="374" cy="398" r="2.7" stroke="none" fill="white"/>
+    <path d="M357 389Q364 381 375 382M306 455Q328 450 332 437" fill="none" stroke-width="4"/>
+    <ellipse cx="394" cy="423" rx="13" ry="7" stroke="none" fill="#ed9075"/>
+  </g>
+  <!-- Near leg -->
+  <path id="leg" fill="none" stroke-width="54" d="M476 541L375 646 482 700">
+    <animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="M476 541L375 646 482 700;M476 541L360 610 469 669;M476 541L345 590 438 656;M476 541L331 604 407 669;M476 541L332 631 394 700;M476 541L350 650 407 731;M476 541L375 660 438 744;M476 541L393 655 469 731;M476 541L375 646 482 700"/>
+  </path>
+  <use xlink:href="#leg" transform="translate(0 -5)" stroke="#39586a" style="stroke-width:40px"/>
+  <g><animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" values="482 712;469 681;438 668;407 681;394 712;407 743;438 756;469 743;482 712"/><use xlink:href="#shoe"/></g>
+  <g fill="none">
+    <path id="arm" stroke-width="45" d="M455 487Q569 527 530 375">
+      <animate attributeName="d" dur="1.2s" begin="-.6s" repeatCount="indefinite" keyTimes="0;.45;.75;.8125;.875;.9375;1" values="M455 487Q567 525 485 351;M455 487Q583 548 531 374;M455 487Q587 525 575 351;M455 487Q584 530 561 363;M455 487Q582 536 530 369;M455 487Q575 530 499 363;M455 487Q567 525 485 351"/>
+    </path>
+    <use xlink:href="#arm" stroke="#446578" transform="translate(0 -5)"/>
+  </g>
+</g>
+<!-- Three phase-shifted copies of the same throw -->
+<use xlink:href="#teal"/>
+<g color="#f3503c">
+  <animateTransform attributeName="transform" type="translate" begin="-1.2s" dur="3.6s" repeatCount="indefinite" values="335 312;347 270;359 232;371 199;383 169;395 144;407 124;419 108;431 96;443 89;455 87;467 89;479 96;491 108;503 124;515 144;527 169;539 199;551 232;563 270;575 312;561 324;530 330;499 324;485 312;473 270;461 232;449 199;437 169;425 144;413 124;401 108;389 96;377 89;365 87;353 89;341 96;329 108;317 124;305 144;293 169;281 199;269 232;257 270;245 312;259 324;290 330;321 324;335 312"/>
+  <g><animateTransform attributeName="transform" type="rotate" begin="-1.2s" dur="3.6s" repeatCount="indefinite" keyTimes="0;.4166667;.5;.9166667;1" values="12;348;348;12;12"/><use xlink:href="#bottle"/></g>
+</g>
+<g color="#fcb52f">
+  <animateTransform attributeName="transform" type="translate" begin="-2.4s" dur="3.6s" repeatCount="indefinite" values="335 312;347 270;359 232;371 199;383 169;395 144;407 124;419 108;431 96;443 89;455 87;467 89;479 96;491 108;503 124;515 144;527 169;539 199;551 232;563 270;575 312;561 324;530 330;499 324;485 312;473 270;461 232;449 199;437 169;425 144;413 124;401 108;389 96;377 89;365 87;353 89;341 96;329 108;317 124;305 144;293 169;281 199;269 232;257 270;245 312;259 324;290 330;321 324;335 312"/>
+  <g><animateTransform attributeName="transform" type="rotate" begin="-2.4s" dur="3.6s" repeatCount="indefinite" keyTimes="0;.4166667;.5;.9166667;1" values="12;348;348;12;12"/><use xlink:href="#bottle"/></g>
+</g>
+<g>
+  <animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" keyTimes="0;.45;.75;.8125;.875;.9375;1" values="335 351;289 374;245 351;259 363;290 369;321 363;335 351"/>
+  <use xlink:href="#paw"/>
+</g>
+<g>
+  <animateTransform attributeName="transform" type="translate" dur="1.2s" begin="-.6s" repeatCount="indefinite" keyTimes="0;.45;.75;.8125;.875;.9375;1" values="485 351;531 374;575 351;561 363;530 369;499 363;485 351"/>
+  <use xlink:href="#paw" transform="scale(-1 1)"/>
+</g>
+</svg>

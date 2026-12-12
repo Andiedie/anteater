@@ -9,6 +9,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import pricing
 
 
+def check_per_request_threshold(run, snapshot):
+    source = {'kind': 'local', 'session_id': 'session-fixture',
+              'session_sha256': 'a' * 64, 'export_sha256': 'b' * 64}
+    totals = {'input': 280000, 'output': 300, 'cacheRead': 2000, 'cacheWrite': 0}
+    first = {'response_id': 'resp-first', 'input': 140000, 'output': 100, 'cacheRead': 1000, 'cacheWrite': 0}
+    second = {'response_id': 'resp-second', 'input': 140000, 'output': 200, 'cacheRead': 1000, 'cacheWrite': 0}
+    candidate = {**run, 'source': source, 'metrics': {'tokens': totals, 'assistant_turns': 2}}
+    assert pricing.display_price(candidate, snapshot)['reason'] == 'per_request_usage'
+    reviewed = deepcopy(snapshot)
+    reviewed['runs'][run['slug']] = {'source': source.copy(), 'request_usage': [first, second]}
+    price = pricing.display_price(candidate, reviewed)
+    assert price['basis'] == 'official' and price['amount_usd'] == .5632, price
+
+    for requests in ([first], [first, {**second, 'response_id': first['response_id']}],
+                     [first, {**second, 'output': 201}], [first, {**second, 'cacheWrite': False}],
+                     [{**first, 'input': 271000, 'cacheRead': 2000}, {**second, 'input': 9000, 'cacheRead': 0}]):
+        reviewed['runs'][run['slug']]['request_usage'] = requests
+        assert pricing.display_price(candidate, reviewed)['amount_usd'] is None
+    reviewed['runs'][run['slug']]['request_usage'] = [first, second]
+    assert pricing.display_price({**candidate, 'source': {**source, 'export_sha256': 'c' * 64}}, reviewed)['reason'] == 'source_changed'
+    reviewed['runs'][run['slug']]['source'].pop('export_sha256')
+    assert pricing.display_price(candidate, reviewed)['amount_usd'] is None
+
+
 def check():
     tokens = {'input': 1000, 'output': 200, 'cacheRead': 300, 'cacheWrite': 0, 'reasoning': 100}
     profile = {'vendor': 'OpenAI', 'source_kind': 'official', 'source': 'OpenAI',
@@ -42,6 +66,7 @@ def check():
         assert pricing.estimate({**tokens, 'input': value}, profile)[1] == 'missing_usage'
     assert pricing.estimate({**tokens, 'input': 272001}, profile)[1] == 'per_request_usage'
     assert pricing.estimate({**tokens, 'input': 271700}, profile)[0] is not None
+    check_per_request_threshold(run, snapshot)
     assert pricing.estimate({**tokens, 'cacheWrite': 100}, profile)[1] == 'cache_write_duration'
     assert pricing.estimate({**tokens, 'cacheWrite': 100}, profile, 1800) == (.00428, None)
     assert pricing.estimate({**tokens, 'cacheWrite': 100}, profile, 43200)[1] == 'cache_write_duration'

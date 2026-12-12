@@ -1453,6 +1453,29 @@
           ]
         }
       ]
+    },
+    "gpt-6.3-astra": {
+      "vendor": "OpenAI",
+      "source_kind": "official",
+      "source": "OpenAI",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "source_checked_at": "2026-12-12",
+      "aliases": [
+        "magpie-dmit/codex/gpt-6.3-astra"
+      ],
+      "rates_per_million": {
+        "input": 8.0,
+        "output": 40.0,
+        "cacheRead": 0.4,
+        "cacheWrite": 10.0,
+        "reasoning": null
+      },
+      "input_threshold": 272000,
+      "cache_write_ttl_seconds": 1800,
+      "rate_note": {
+        "en": "Standard global rates, prompts ≤272K. The cache-write rate applies to 30-minute retention. Output includes reasoning.",
+        "zh": "全球标准费率，单次输入不超过 272K。缓存写入采用 30 分钟费率。输出包含思考 token。"
+      }
     }
   },
   "runs": {
@@ -2800,6 +2823,187 @@
         "native_finish_reason": "MAX_TOKENS",
         "note": "Native usage was hidden from the SDK error result; preserve its original zero placeholders. Charges are recorded separately from official manufacturer estimates."
       }
+    },
+    "gpt-6.3-astra-xhigh": {
+      "source": {
+        "kind": "local",
+        "session_id": "01a26892-b6f7-742b-b177-1485322cc0b0",
+        "session_sha256": "2183f0d897938c48596da8acccf5b656b54afc48171d800e8d95cedcbb9be385",
+        "export_sha256": "577d00a5e4f79a1297dd487e4df5063b7d2f41133ee24f15d31bd5c8503d5018"
+      },
+      "request_usage": [
+        {
+          "response_id": "resp_07a4755d3660794f016b1cd19839a087d2a554425a53439b9b",
+          "input": 4424,
+          "output": 98,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd19bb9dc87d29cb0a5a1a79f9b1a",
+          "input": 247,
+          "output": 13451,
+          "cacheRead": 4352,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd30707b487d2ad00057fd50b8270",
+          "input": 146,
+          "output": 5454,
+          "cacheRead": 17920,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd39ae64887d2bb5f4ed7ecd3cf70",
+          "input": 118,
+          "output": 5000,
+          "cacheRead": 23424,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd404081487d2a46d527a2894f7a6",
+          "input": 148,
+          "output": 73,
+          "cacheRead": 28416,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd40e5a1087d281d0022956b96f55",
+          "input": 10048,
+          "output": 142,
+          "cacheRead": 28544,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd41a157087d2891dae8d54b537ad",
+          "input": 1074,
+          "output": 3954,
+          "cacheRead": 38528,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd492bd4487d28cb2d9a676b9c88a",
+          "input": 186,
+          "output": 205,
+          "cacheRead": 43392,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd499178c87d2a71e443b78de30ad",
+          "input": 157,
+          "output": 42,
+          "cacheRead": 43648,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd49ea2e887d2848d13de810f3714",
+          "input": 2229,
+          "output": 1978,
+          "cacheRead": 43648,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd4cf7aec87d29e3e673792e27b3b",
+          "input": 133,
+          "output": 39,
+          "cacheRead": 47744,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0f1d56bc6bea9bdb016b1cd4d365a087d2bbf5fc4c0bcdaf27",
+          "input": 838,
+          "output": 175,
+          "cacheRead": 47744,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    "gpt-6.3-astra-max": {
+      "source": {
+        "kind": "local",
+        "session_id": "01a26892-b6fa-77e2-8000-10d71ce02a3c",
+        "session_sha256": "5d28537ef730e846412067198916c0d8bc340fcd697d71cd44701f3b56b57941",
+        "export_sha256": "3bb8034ef8a4befa43005c6b07d091eabae4d5eaa984a88fff25ccce5cd716fd"
+      },
+      "request_usage": [
+        {
+          "response_id": "resp_0ccef7b8992bb570016b1cd19831d487d2b4ba739ebf3f017b",
+          "input": 4423,
+          "output": 224,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd1a3b40887d2ad7a86aa63effe5c",
+          "input": 298,
+          "output": 13460,
+          "cacheRead": 4480,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd34b903087d2b4f5d2a8f0e384ee",
+          "input": 206,
+          "output": 4484,
+          "cacheRead": 18048,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd3b88c5c87d2a5ddcf4dd9c1aa19",
+          "input": 4712,
+          "output": 4072,
+          "cacheRead": 18048,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd423029087d2a6c881c4e6ae0e4e",
+          "input": 230,
+          "output": 5131,
+          "cacheRead": 26624,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd48e173087d28e4de848d6c144eb",
+          "input": 135,
+          "output": 1973,
+          "cacheRead": 31872,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd4b98d8087d280081b902eb95985",
+          "input": 210,
+          "output": 37,
+          "cacheRead": 33792,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd4bfa04087d29985f8dc676536b9",
+          "input": 12725,
+          "output": 4023,
+          "cacheRead": 33920,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_03238f89ec0a9129016b1cd52ffc8087d2bf861101feafd9d8",
+          "input": 4226,
+          "output": 129,
+          "cacheRead": 46464,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0b0eba026514bc08016b1cd5359e0087d28c8c58aca26d65d3",
+          "input": 4548,
+          "output": 39,
+          "cacheRead": 50688,
+          "cacheWrite": 0
+        },
+        {
+          "response_id": "resp_0b0eba026514bc08016b1cd53b9d1087d29e54d71d785cf0ec",
+          "input": 637,
+          "output": 284,
+          "cacheRead": 55168,
+          "cacheWrite": 0
+        }
+      ]
     }
   }
 }

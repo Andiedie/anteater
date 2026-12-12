@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "slug": "gpt-6.3-astra-high",
+  "name": "GPT-6.3 Astra",
+  "vendor": "OpenAI",
+  "date": "2026-12-12T04:46:15.298Z",
+  "model_ids": [
+    "magpie-dmit/codex/gpt-6.3-astra"
+  ],
+  "providers": [
+    "magpie"
+  ],
+  "reasoning": [
+    "high"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 500.556,
+    "request_seconds": 500.385,
+    "average_tps": 37.64,
+    "tool_calls": 8,
+    "tool_breakdown": {
+      "edit": 4,
+      "read": 3,
+      "write": 1
+    },
+    "assistant_turns": 9,
+    "errors": 0,
+    "tool_errors": 1,
+    "tokens": {
+      "input": 18066,
+      "output": 18834,
+      "cacheRead": 168960,
+      "cacheWrite": 0,
+      "reasoning": 5766,
+      "totalTokens": 205860
+    },
+    "recorded_cost_usd": 0.965472,
+    "cost_usd": 0.965472
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/gpt-6.3-astra-high.html",
+    "snapshot_url": "./sessions/gpt-6.3-astra-high.json",
+    "session_sha256": "a7b2011c3a7de252d0b9d821895a5bf6321fdfe0211272bfb7398b6711665bd4",
+    "export_sha256": "61c1e4a57607ae160767d1c6b2faeb207dfd6a4a2f2ae1b0a293915f51b4e2f9",
+    "session_id": "01a26892-b6f9-755d-bc6b-d39fb5fa08ba",
+    "imported_at": "2026-12-12T04:56:13.800359+00:00",
+    "artwork_sha256": "2237b12fa7e548bd2baa1be6f2360b9fb759a392ffbf38d2e5c42b048500478b"
+  },
+  "response_model_ids": [
+    "magpie-dmit/codex/gpt-6.3-astra"
+  ]
+}

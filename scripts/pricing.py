@@ -4,6 +4,9 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 
 
+BILLING_FIELDS = ('input', 'output', 'cacheRead', 'cacheWrite')
+
+
 def rate(value):
     try:
         amount = Decimal(str(value))
@@ -53,24 +56,27 @@ def find_price(run, snapshot):
     return None
 
 
-def estimate(tokens, profile, cache_write_ttl_seconds=None):
+def estimate(tokens, profile, cache_write_ttl_seconds=None, *, max_request_input=None):
     if profile.get('unavailable'):
         return None, 'not_found'
-    fields = ('input', 'output', 'cacheRead', 'cacheWrite')
-    amounts = {key: rate(tokens.get(key)) for key in fields}
-    if any(value is None for value in amounts.values()):
-        return None, 'missing_usage'
+    amounts = {}
+    for key in BILLING_FIELDS:
+        quantity = rate(tokens.get(key))
+        if quantity is None:
+            return None, 'missing_usage'
+        amounts[key] = quantity
     ttl = profile.get('cache_write_ttl_seconds')
     if amounts['cacheWrite'] and ttl and cache_write_ttl_seconds != ttl:
         return None, 'cache_write_duration'
-    input_total = amounts['input'] + amounts['cacheRead'] + amounts['cacheWrite']
-    # shortcut: aggregate usage cannot select per-request tiers; retain per-turn usage when needed.
-    if profile.get('input_threshold') is not None and input_total > profile['input_threshold']:
+    # A run total is an upper bound when no per-request breakdown has been reviewed.
+    input_bound = (amounts['input'] + amounts['cacheRead'] + amounts['cacheWrite']
+                   if max_request_input is None else max_request_input)
+    if profile.get('input_threshold') is not None and input_bound > profile['input_threshold']:
         return None, 'per_request_usage'
     rates = profile['rates_per_million']
-    if any(amounts[key] and rate(rates.get(key)) is None for key in fields):
+    if any(amounts[key] and rate(rates.get(key)) is None for key in BILLING_FIELDS):
         return None, 'missing_cache_price'
-    amount = sum(amounts[key] * (rate(rates.get(key)) or Decimal(0)) for key in fields)
+    amount = sum(amounts[key] * (rate(rates.get(key)) or Decimal(0)) for key in BILLING_FIELDS)
     reasoning_rate = rate(rates.get('reasoning'))
     if reasoning_rate is not None and reasoning_rate != rate(rates['output']):
         reasoning = rate(tokens.get('reasoning'))
@@ -150,7 +156,36 @@ def reviewed_cache_profile(tokens, profile, reviewed):
                            {**condition, 'alternatives': [{**alternative, 'rates_per_million': options['explicit']}]}]}
 
 
-def conditional_estimates(tokens, profile, cache_write_ttl_seconds=None):
+def reviewed_request_input(run, tokens, review):
+    """Find the largest input on a complete, source-bound request breakdown."""
+    source = review['source']
+    pins = ('session_id', 'session_sha256', 'export_sha256')
+    if source.get('kind') != 'local' or any(not isinstance(source.get(key), str) or not source[key] for key in pins):
+        return None
+    requests = review['request_usage']
+    if not isinstance(requests, list) or not requests or len(requests) != run.get('metrics', {}).get('assistant_turns'):
+        return None
+    seen = set()
+    totals = dict.fromkeys(BILLING_FIELDS, 0)
+    largest = 0
+    for request in requests:
+        if not isinstance(request, dict):
+            return None
+        response_id = request.get('response_id')
+        if not isinstance(response_id, str) or not response_id.strip() or response_id in seen:
+            return None
+        if any(type(request.get(key)) is not int or request[key] < 0 for key in BILLING_FIELDS):
+            return None
+        seen.add(response_id)
+        for key in BILLING_FIELDS:
+            totals[key] += request[key]
+        largest = max(largest, request['input'] + request['cacheRead'] + request['cacheWrite'])
+    if any(type(tokens.get(key)) is not int or tokens[key] != total for key, total in totals.items()):
+        return None
+    return largest
+
+
+def conditional_estimates(tokens, profile, cache_write_ttl_seconds=None, *, max_request_input=None):
     """Reprice the same recorded usage using explicitly reviewed alternative rates."""
     conditions = []
     for condition in profile.get('conditions', []):
@@ -162,7 +197,8 @@ def conditional_estimates(tokens, profile, cache_write_ttl_seconds=None):
         for alternative in condition.get('alternatives', []):
             rates = alternative.get('rates_per_million')
             amount, reason = (None, 'not_announced') if rates is None else estimate(
-                tokens, {**profile, 'rates_per_million': rates}, cache_write_ttl_seconds)
+                tokens, {**profile, 'rates_per_million': rates}, cache_write_ttl_seconds,
+                max_request_input=max_request_input)
             alternatives.append({**alternative, 'amount_usd': amount, 'reason': reason})
         conditions.append({**condition, 'alternatives': alternatives})
     return conditions
@@ -197,10 +233,17 @@ def display_price(run, snapshot):
                           if key in profile}
     if not reason and profile.get('off_peak_only') and not off_peak(run, profile.get('off_peak_weekdays_only', True)):
         reason = 'conditional_price'
+    max_request_input = None
+    if not reason and reviewed and 'request_usage' in reviewed:
+        max_request_input = reviewed_request_input(run, tokens, reviewed)
+        if max_request_input is None:
+            reason = 'per_request_usage'
     amount = None
+    ttl = (reviewed or {}).get('cache_write_ttl_seconds')
     if not reason:
-        amount, reason = estimate(tokens, profile, (reviewed or {}).get('cache_write_ttl_seconds'))
-    conditions = conditional_estimates(tokens, profile, (reviewed or {}).get('cache_write_ttl_seconds')) if amount is not None else []
+        amount, reason = estimate(tokens, profile, ttl, max_request_input=max_request_input)
+    conditions = (conditional_estimates(tokens, profile, ttl, max_request_input=max_request_input)
+                  if amount is not None else [])
     return {**public, **(assumption if amount is not None else {}), 'amount_usd': amount, 'basis': 'official' if amount is not None else 'unknown', 'reason': reason, 'conditions': conditions}
 
 
