@@ -170,6 +170,22 @@
       },
       "follow_up_count": 1,
       "xml_feedback_count": 1
+    },
+    "deepseek-v4.1-flash-1214-max": {
+      "source": {
+        "kind": "local",
+        "session_id": "01a274b5-1d3b-71da-a2a2-549d05e45e93",
+        "session_sha256": "83fc1b83c32621e12226d4a8069e2594c1d86f172d28b7cac8f4c6d1463053f1",
+        "export_sha256": "70d053ef6e92139ebfbff38784e252027fd5f1e46ece9c84831b401309373a46"
+      },
+      "follow_up_count": 0,
+      "xml_feedback_count": 0,
+      "notes": [
+        {
+          "en": "The first response ended after 131,072 output tokens, including 116,840 reasoning tokens. The upstream reported “length” and OpenRouter returned “tool_calls”. Pi rejected the incomplete write arguments. The model then wrote and edited the SVG in the same session without another user prompt.",
+          "zh": "首轮输出 131,072 个 token，其中思考占 116,840 个。上游结束原因为 length，OpenRouter 返回 tool_calls。首次写入的参数不完整，Pi 拒绝执行。模型随后在同一会话中自行写入并修改了 SVG，期间没有追加用户提示。"
+        }
+      ]
     }
   }
 }

@@ -1476,6 +1476,57 @@
         "en": "Standard global rates, prompts ≤272K. The cache-write rate applies to 30-minute retention. Output includes reasoning.",
         "zh": "全球标准费率，单次输入不超过 272K。缓存写入采用 30 分钟费率。输出包含思考 token。"
       }
+    },
+    "deepseek-v4.1-flash-1214": {
+      "vendor": "DeepSeek",
+      "source_kind": "official",
+      "source": "DeepSeek",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "aliases": [
+        "deepseek/deepseek-v4.1-flash-1214",
+        "deepseek/deepseek-v4.1-flash-20261214"
+      ],
+      "rates_per_million": {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "reasoning": null
+      },
+      "off_peak_only": true,
+      "rate_note": {
+        "en": "DeepSeek V4.1 Flash 1214 off-peak rates apply to the entire recorded run. Output includes reasoning.",
+        "zh": "本次运行全程处于谷时，采用 DeepSeek V4.1 Flash 1214 谷时价。输出已含思考用量。"
+      },
+      "conditions": [
+        {
+          "kind": "off_peak",
+          "label": {
+            "en": "Off-peak price",
+            "zh": "谷时价"
+          },
+          "description": {
+            "en": "The recorded interval is entirely off-peak. Peak hours are weekdays UTC 01:00–04:00 and 06:00–10:00, excluding Chinese public holidays. The alternative applies peak rates to the same usage.",
+            "zh": "本次记录区间均属谷时。峰时为工作日 UTC 01:00–04:00、06:00–10:00，中国公共假日除外；另一金额按峰时费率重算同一用量。"
+          },
+          "alternatives": [
+            {
+              "label": {
+                "en": "At peak-hour rates",
+                "zh": "按峰时价"
+              },
+              "rates_per_million": {
+                "input": 0.3,
+                "output": 1.2,
+                "cacheRead": 0.006,
+                "cacheWrite": null,
+                "reasoning": null
+              }
+            }
+          ]
+        }
+      ],
+      "source_checked_at": "2026-12-14"
     }
   },
   "runs": {

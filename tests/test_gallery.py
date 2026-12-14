@@ -267,6 +267,7 @@ def check():
             'DeepSeek V4 Flash 0731': {'deepseek-v4-flash-0731-max'},
             'DeepSeek V4.1 Flash 0910': {f'deepseek-v4.1-flash-{level}' for level in ('off', 'low', 'high', 'max')},
             'DeepSeek V4.1 Flash 1017': {f'deepseek-v4.1-flash-1017-{level}' for level in ('off', 'low', 'high', 'max')},
+            'DeepSeek V4.1 Flash 1214': {f'deepseek-v4.1-flash-1214-{level}' for level in ('off', 'low', 'high', 'max')},
         }
         assert 'DeepSeek V4.1 Flash 0910</a>' in page
         minimax = [run for run in catalog if run['name'] == 'MiniMax M3.1 Flash']
@@ -321,8 +322,14 @@ def check():
             if run.get('response_model_ids'):
                 original_run = next(item for item in catalog if item['slug'] == run['slug'])
                 assert run['response_model_ids'] == original_run['response_model_ids']
-                if run['vendor'] == 'DeepSeek':
+                if run['vendor'] == 'DeepSeek' and run['name'] != 'DeepSeek V4.1 Flash 1214':
                     assert run['response_model_ids'] == ['deepseek-v4-flash']
+            if run['name'] == 'DeepSeek V4.1 Flash 1214':
+                assert run['model_ids'] == ['deepseek/deepseek-v4.1-flash-1214']
+                assert run['response_model_ids'] == ['deepseek/deepseek-v4.1-flash-20261214']
+                assert run['model_release_date'] == '2026-12-14'
+                assert run['price']['basis'] == 'official'
+                assert run['price']['conditions'][0]['kind'] == 'off_peak'
         for run in public:
             assert 'providers' not in run
             affected = run.get('outcome') == 'no_artwork' or run.get('follow_up_count') or run.get('metrics', {}).get('errors') or run.get('metrics', {}).get('tool_errors')

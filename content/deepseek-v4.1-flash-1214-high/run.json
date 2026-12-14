@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "slug": "deepseek-v4.1-flash-1214-high",
+  "name": "DeepSeek V4.1 Flash 1214",
+  "vendor": "DeepSeek",
+  "date": "2026-12-14T13:19:16.336Z",
+  "model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214"
+  ],
+  "providers": [
+    "openrouter"
+  ],
+  "reasoning": [
+    "high"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 339.393,
+    "request_seconds": 339.043,
+    "average_tps": 271.28,
+    "tool_calls": 7,
+    "tool_breakdown": {
+      "edit": 1,
+      "read": 5,
+      "write": 1
+    },
+    "assistant_turns": 8,
+    "errors": 0,
+    "tool_errors": 1,
+    "tokens": {
+      "input": 18818,
+      "output": 91975,
+      "cacheRead": 539136,
+      "cacheWrite": 0,
+      "reasoning": 76004,
+      "totalTokens": 649929
+    },
+    "recorded_cost_usd": 0.059625108,
+    "cost_usd": 0.059625108
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/deepseek-v4.1-flash-1214-high.html",
+    "snapshot_url": "./sessions/deepseek-v4.1-flash-1214-high.json",
+    "session_sha256": "ce6fff17c8b7b845cbb6e205a4bbe624e445a945fe0d0a71309db8798fdca0f6",
+    "export_sha256": "1413748a6d379c72240af1b31f788c19d23b2ca973ef51d01fde6f029dcbefd3",
+    "session_id": "01a274b5-1d5c-71e7-a797-505cc3f68901",
+    "imported_at": "2026-12-14T13:25:37.938925+00:00",
+    "artwork_sha256": "2d6135b1cfc6e0ecd9dd6876ac1e7897d52902f0d5fa397cca8e6a5322794c38"
+  },
+  "response_model_ids": [
+    "deepseek/deepseek-v4.1-flash-20261214"
+  ]
+}
