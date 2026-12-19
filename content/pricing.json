@@ -1527,6 +1527,30 @@
         }
       ],
       "source_checked_at": "2026-12-14"
+    },
+    "gemini-helium": {
+      "vendor": "Google",
+      "source_kind": "official",
+      "source": "Google",
+      "source_url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+      "aliases": [
+        "google/gemini-helium"
+      ],
+      "rates_per_million": {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "cacheWrite": null,
+        "reasoning": null
+      },
+      "input_threshold": null,
+      "cache_write_ttl_seconds": null,
+      "rate_note": {
+        "en": "Standard paid-tier Gemini API token rates for gemini-helium, flat across the full 1M unified context window; no introductory-price period is published in the reviewed sources. Output includes thinking. Cache reads use implicit caching only (4,096-token minimum, 95% discount); explicit caching is unsupported, so no explicit cache-write rate or TTL applies. Implicit-cache retention TTL is not published. Search, tool and storage charges are excluded.",
+        "zh": "Gemini API Standard 付费层 gemini-helium token 费率，整个 1M 统一上下文窗口不按长度分档；已核验来源未列首发优惠期。输出包含思考。缓存读取仅适用隐式缓存（最低 4,096 token，按原价 5% 计费，即 95% 折扣）；不支持显式缓存，显式缓存写入费率及 TTL 不适用；未公布隐式缓存保留 TTL。不含搜索、工具及存储费用。"
+      },
+      "conditions": [],
+      "source_checked_at": "2026-12-19"
     }
   },
   "runs": {

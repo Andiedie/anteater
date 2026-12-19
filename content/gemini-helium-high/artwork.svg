@@ -1,0 +1,661 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Animated anteater riding a unicycle while juggling three bottles">
+  <title>Anteater Riding a Unicycle While Juggling Bottles</title>
+  <defs>
+    <!-- Sky and warm afternoon sun -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69b8dc"/>
+      <stop offset="52%" stop-color="#bfe4f2"/>
+      <stop offset="100%" stop-color="#fff0d4"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffe7a3" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Landscape gradients -->
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cc09a"/>
+      <stop offset="100%" stop-color="#7ca47c"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ca768"/>
+      <stop offset="100%" stop-color="#5d864c"/>
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2c7a2"/>
+      <stop offset="22%" stop-color="#d7b890"/>
+      <stop offset="100%" stop-color="#be9b72"/>
+    </linearGradient>
+
+    <!-- Unicycle metal & rubber -->
+    <linearGradient id="chromeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b96a3"/>
+      <stop offset="35%" stop-color="#f2f6f9"/>
+      <stop offset="65%" stop-color="#c3cdd7"/>
+      <stop offset="100%" stop-color="#6d7782"/>
+    </linearGradient>
+    <linearGradient id="frameRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8f2424"/>
+      <stop offset="40%" stop-color="#dc4444"/>
+      <stop offset="75%" stop-color="#b82f2f"/>
+      <stop offset="100%" stop-color="#751c1c"/>
+    </linearGradient>
+    <linearGradient id="saddleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7d4329"/>
+      <stop offset="100%" stop-color="#452214"/>
+    </linearGradient>
+
+    <!-- Anteater fur -->
+    <linearGradient id="furBody" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#8b7765"/>
+      <stop offset="55%" stop-color="#6e5c4d"/>
+      <stop offset="100%" stop-color="#4f4136"/>
+    </linearGradient>
+    <linearGradient id="furTail" x1="1" y1="0.2" x2="0" y2="0.8">
+      <stop offset="0%" stop-color="#6a5849"/>
+      <stop offset="45%" stop-color="#4c3e33"/>
+      <stop offset="100%" stop-color="#332922"/>
+    </linearGradient>
+    <linearGradient id="furForearm" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#e5d7c4"/>
+      <stop offset="100%" stop-color="#c9b69c"/>
+    </linearGradient>
+    <linearGradient id="snoutGrad" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#847160"/>
+      <stop offset="65%" stop-color="#615043"/>
+      <stop offset="100%" stop-color="#3c3129"/>
+    </linearGradient>
+
+    <!-- Bottle glass gradients -->
+    <linearGradient id="emeraldGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#175938"/>
+      <stop offset="28%" stop-color="#39b879"/>
+      <stop offset="58%" stop-color="#278c5b"/>
+      <stop offset="100%" stop-color="#12472d"/>
+    </linearGradient>
+    <linearGradient id="rubyGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#781d25"/>
+      <stop offset="28%" stop-color="#e85864"/>
+      <stop offset="58%" stop-color="#c03642"/>
+      <stop offset="100%" stop-color="#61151c"/>
+    </linearGradient>
+    <linearGradient id="cobaltGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1b3c70"/>
+      <stop offset="28%" stop-color="#4f94ea"/>
+      <stop offset="58%" stop-color="#2d66b8"/>
+      <stop offset="100%" stop-color="#142d57"/>
+    </linearGradient>
+
+    <!-- Reusable cloud -->
+    <g id="cloud">
+      <path d="M-46,12 C-58,12 -66,3 -66,-6 C-66,-16 -56,-24 -44,-22 C-38,-34 -24,-40 -10,-36 C0,-46 20,-44 28,-30 C44,-32 58,-20 56,-6 C64,-2 68,6 64,12 Z" fill="#ffffff" fill-opacity="0.88"/>
+    </g>
+
+    <!-- Reusable vintage bottle bodies (centered around 0,0) -->
+    <g id="bottleEmerald">
+      <path d="M-4.5,-22 L4.5,-22 L4.5,-19 L3.5,-18 L4,-9 C7,-6 9.5,-2 9.5,3 L9.5,14 C9.5,18 6.5,20 0,20 C-6.5,20 -9.5,18 -9.5,14 L-9.5,3 C-9.5,-2 -7,-6 -4,-9 L-3.5,-18 L-4.5,-19 Z" fill="url(#emeraldGlass)" stroke="#123d28" stroke-width="1.3"/>
+      <rect x="-4" y="-23.5" width="8" height="3" rx="1.2" fill="#e6b84c" stroke="#7d5d18" stroke-width="0.9"/>
+      <rect x="-8.6" y="3" width="17.2" height="9.5" rx="1.5" fill="#fbf3df" stroke="#184d32" stroke-width="0.8"/>
+      <rect x="-8.6" y="5.2" width="17.2" height="2" fill="#e6b84c"/>
+      <circle cx="0" cy="9.6" r="1.8" fill="#278c5b"/>
+      <path d="M-5.5,-3 C-5.5,1 -5.8,8 -5.2,15" stroke="#b9f5d7" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65" fill="none"/>
+      <path d="M-2,-17 L-2,-10" stroke="#c8fae1" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.6"/>
+    </g>
+
+    <g id="bottleRuby">
+      <path d="M-4.5,-22 L4.5,-22 L4.5,-19 L3.5,-18 L4,-9 C7,-6 9.5,-2 9.5,3 L9.5,14 C9.5,18 6.5,20 0,20 C-6.5,20 -9.5,18 -9.5,14 L-9.5,3 C-9.5,-2 -7,-6 -4,-9 L-3.5,-18 L-4.5,-19 Z" fill="url(#rubyGlass)" stroke="#5c171e" stroke-width="1.3"/>
+      <rect x="-4" y="-23.5" width="8" height="3" rx="1.2" fill="#f0d48a" stroke="#8a6d28" stroke-width="0.9"/>
+      <rect x="-8.6" y="3" width="17.2" height="9.5" rx="1.5" fill="#fff4e6" stroke="#6d1b23" stroke-width="0.8"/>
+      <path d="M-8.6,6.8 L8.6,6.8" stroke="#c03642" stroke-width="2.2"/>
+      <polygon points="0,4.6 2.2,6.8 0,9 -2.2,6.8" fill="#f0d48a"/>
+      <path d="M-5.5,-3 C-5.5,1 -5.8,8 -5.2,15" stroke="#ffc2c7" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65" fill="none"/>
+      <path d="M-2,-17 L-2,-10" stroke="#ffd4d8" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.6"/>
+    </g>
+
+    <g id="bottleCobalt">
+      <path d="M-4.5,-22 L4.5,-22 L4.5,-19 L3.5,-18 L4,-9 C7,-6 9.5,-2 9.5,3 L9.5,14 C9.5,18 6.5,20 0,20 C-6.5,20 -9.5,18 -9.5,14 L-9.5,3 C-9.5,-2 -7,-6 -4,-9 L-3.5,-18 L-4.5,-19 Z" fill="url(#cobaltGlass)" stroke="#132e59" stroke-width="1.3"/>
+      <rect x="-4" y="-23.5" width="8" height="3" rx="1.2" fill="#d97b4c" stroke="#75381b" stroke-width="0.9"/>
+      <rect x="-8.6" y="3" width="17.2" height="9.5" rx="1.5" fill="#f5f0e2" stroke="#183869" stroke-width="0.8"/>
+      <rect x="-8.6" y="9" width="17.2" height="1.8" fill="#2d66b8"/>
+      <circle cx="-3.5" cy="6.2" r="1.1" fill="#d97b4c"/>
+      <circle cx="0" cy="6.2" r="1.1" fill="#2d66b8"/>
+      <circle cx="3.5" cy="6.2" r="1.1" fill="#d97b4c"/>
+      <path d="M-5.5,-3 C-5.5,1 -5.8,8 -5.2,15" stroke="#b9d8ff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65" fill="none"/>
+      <path d="M-2,-17 L-2,-10" stroke="#cde3ff" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.6"/>
+    </g>
+
+    <!-- Clip for ground road details -->
+    <clipPath id="roadClip">
+      <rect x="0" y="486" width="800" height="114"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. SKY & SUN -->
+  <rect width="800" height="600" fill="url(#skyGrad)"/>
+  <circle cx="670" cy="118" r="95" fill="url(#sunGlow)"/>
+  <circle cx="670" cy="118" r="36" fill="#fff7d4" fill-opacity="0.92"/>
+
+  <!-- 2. DRIFTING CLOUDS -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="900 105" to="-120 105" dur="36s" repeatCount="indefinite"/>
+    <use href="#cloud" transform="scale(0.85)"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="260 135" to="-220 135" dur="28s" repeatCount="indefinite"/>
+    <use href="#cloud" transform="scale(0.68)"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="640 170" to="140 170" dur="44s" repeatCount="indefinite"/>
+    <use href="#cloud" transform="scale(0.55)" opacity="0.72"/>
+  </g>
+
+  <!-- 3. FESTIVE BUNTING GARLAND -->
+  <g opacity="0.88">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,3; 0,0" dur="4.2s" repeatCount="indefinite"/>
+    <path d="M-10,18 Q210,82 440,36 Q630,-2 820,44" fill="none" stroke="#6c5240" stroke-width="1.6"/>
+    <!-- Left segment pennants -->
+    <polygon points="18,26 44,34 28,60" fill="#dc524d"/>
+    <polygon points="56,37 84,44 68,70" fill="#f0b643"/>
+    <polygon points="96,47 124,52 108,79" fill="#3a989b"/>
+    <polygon points="136,54 164,57 150,85" fill="#fff4df"/>
+    <polygon points="178,58 206,59 193,87" fill="#dc524d"/>
+    <polygon points="220,59 248,57 236,86" fill="#f0b643"/>
+    <polygon points="262,56 290,53 279,82" fill="#3a989b"/>
+    <polygon points="304,52 332,48 322,77" fill="#fff4df"/>
+    <polygon points="346,46 374,42 365,71" fill="#dc524d"/>
+    <polygon points="388,40 416,36 408,65" fill="#f0b643"/>
+    <!-- Right segment pennants -->
+    <polygon points="602,16 630,17 617,45" fill="#3a989b"/>
+    <polygon points="644,18 672,20 658,48" fill="#dc524d"/>
+    <polygon points="686,21 714,25 699,52" fill="#fff4df"/>
+    <polygon points="728,27 756,32 740,59" fill="#f0b643"/>
+    <polygon points="770,35 798,40 781,66" fill="#3a989b"/>
+  </g>
+
+  <!-- 4. ROLLING HILLS (subtle parallax scroll) -->
+  <g>
+    <path d="M-40,486 Q120,390 290,425 T610,415 T840,440 L840,500 L-40,500 Z" fill="url(#hillFar)"/>
+    <path d="M-40,486 Q160,428 340,454 T700,444 T860,468 L860,500 L-40,500 Z" fill="url(#hillNear)"/>
+  </g>
+
+  <!-- Scrolling distant park bushes -->
+  <g opacity="0.92">
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-800 0" dur="14s" repeatCount="indefinite"/>
+      <!-- Tile 1 -->
+      <g fill="#557d44">
+        <circle cx="95" cy="472" r="22"/><circle cx="116" cy="466" r="26"/><circle cx="140" cy="474" r="20"/>
+        <circle cx="515" cy="476" r="18"/><circle cx="534" cy="470" r="23"/><circle cx="556" cy="477" r="16"/>
+        <circle cx="710" cy="473" r="20"/><circle cx="732" cy="467" r="24"/><circle cx="756" cy="475" r="18"/>
+      </g>
+      <g fill="#6b9655">
+        <circle cx="105" cy="464" r="11"/><circle cx="526" cy="466" r="10"/><circle cx="722" cy="463" r="10"/>
+      </g>
+      <!-- Tile 2 (exact repeat +800) -->
+      <g fill="#557d44" transform="translate(800,0)">
+        <circle cx="95" cy="472" r="22"/><circle cx="116" cy="466" r="26"/><circle cx="140" cy="474" r="20"/>
+        <circle cx="515" cy="476" r="18"/><circle cx="534" cy="470" r="23"/><circle cx="556" cy="477" r="16"/>
+        <circle cx="710" cy="473" r="20"/><circle cx="732" cy="467" r="24"/><circle cx="756" cy="475" r="18"/>
+      </g>
+      <g fill="#6b9655" transform="translate(800,0)">
+        <circle cx="105" cy="464" r="11"/><circle cx="526" cy="466" r="10"/><circle cx="722" cy="463" r="10"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 5. PROMENADE ROAD -->
+  <rect x="0" y="486" width="800" height="114" fill="url(#roadGrad)"/>
+  <line x1="0" y1="486" x2="800" y2="486" stroke="#a6845c" stroke-width="3"/>
+  <rect x="0" y="489" width="800" height="4" fill="#ecd5b4" opacity="0.6"/>
+
+  <!-- Scrolling road dashes & pebbles -->
+  <g clip-path="url(#roadClip)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-400 0" dur="2.0s" repeatCount="indefinite"/>
+      <!-- 3 repeating 400px strips -->
+      <g fill="#fff0d4" opacity="0.45">
+        <rect x="10" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="145" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="280" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="410" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="545" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="680" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="810" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="945" y="534" width="66" height="5" rx="2.5"/>
+        <rect x="1080" y="534" width="66" height="5" rx="2.5"/>
+      </g>
+      <g fill="#9a7750" opacity="0.42">
+        <ellipse cx="48" cy="508" rx="6" ry="2.2"/><ellipse cx="192" cy="566" rx="8" ry="2.8"/>
+        <ellipse cx="322" cy="516" rx="5" ry="1.8"/><ellipse cx="110" cy="580" rx="6" ry="2.2"/>
+        <ellipse cx="448" cy="508" rx="6" ry="2.2"/><ellipse cx="592" cy="566" rx="8" ry="2.8"/>
+        <ellipse cx="722" cy="516" rx="5" ry="1.8"/><ellipse cx="510" cy="580" rx="6" ry="2.2"/>
+        <ellipse cx="848" cy="508" rx="6" ry="2.2"/><ellipse cx="992" cy="566" rx="8" ry="2.8"/>
+        <ellipse cx="1122" cy="516" rx="5" ry="1.8"/><ellipse cx="910" cy="580" rx="6" ry="2.2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 6. GROUND CONTACT SHADOW -->
+  <ellipse cx="360" cy="504" rx="78" ry="11" fill="#6b5034" fill-opacity="0.34">
+    <animate attributeName="rx" values="78;71;78;73;78" dur="0.8s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.34;0.27;0.34;0.29;0.34" dur="0.8s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Speed lines behind tire -->
+  <g stroke="#fff8e8" stroke-width="2.4" stroke-linecap="round" opacity="0.58">
+    <line x1="252" y1="448" x2="218" y2="448">
+      <animate attributeName="opacity" values="0;0.65;0" dur="1.2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="12 0" to="-24 0" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="244" y1="472" x2="196" y2="472">
+      <animate attributeName="opacity" values="0;0.6;0" dur="1.2s" begin="0.4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="12 0" to="-28 0" dur="1.2s" begin="0.4s" repeatCount="indefinite"/>
+    </line>
+    <line x1="256" y1="490" x2="216" y2="490">
+      <animate attributeName="opacity" values="0;0.55;0" dur="1.2s" begin="0.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="12 0" to="-24 0" dur="1.2s" begin="0.8s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- 7. SUBTLE JUGGLING ARC GUIDES -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="5 9" opacity="0.45">
+    <path d="M474,240 Q506,-142 538,226"/>
+    <path d="M504,216 Q472,-109 440,250"/>
+  </g>
+
+  <!-- 8. FAR LEG (back leg, exact 2-bone IK, shifted 180 deg) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" stroke="#362c25" stroke-width="19">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+        values="M354,300 L397.1,376.7 L326,425;
+                M354,300 L407.6,369.8 L330.6,408;
+                M354,300 L420.3,357.9 L343,395.6;
+                M354,300 L431,342.5 L360,391;
+                M354,300 L435.7,332.7 L377,395.6;
+                M354,300 L434.8,334.9 L389.4,408;
+                M354,300 L428.8,346.4 L394,425;
+                M354,300 L417.6,360.8 L389.4,442;
+                M354,300 L403.7,372.6 L377,454.4;
+                M354,300 L392.2,379.3 L360,459;
+                M354,300 L388,381.1 L343,454.4;
+                M354,300 L390.3,380.1 L330.6,442;
+                M354,300 L397.1,376.7 L326,425"/>
+    </path>
+    <!-- Inner subtle fur highlight on far leg -->
+    <path fill="none" stroke="#4d3f35" stroke-width="13">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+        values="M354,300 L397.1,376.7 L326,425;
+                M354,300 L407.6,369.8 L330.6,408;
+                M354,300 L420.3,357.9 L343,395.6;
+                M354,300 L431,342.5 L360,391;
+                M354,300 L435.7,332.7 L377,395.6;
+                M354,300 L434.8,334.9 L389.4,408;
+                M354,300 L428.8,346.4 L394,425;
+                M354,300 L417.6,360.8 L389.4,442;
+                M354,300 L403.7,372.6 L377,454.4;
+                M354,300 L392.2,379.3 L360,459;
+                M354,300 L388,381.1 L343,454.4;
+                M354,300 L390.3,380.1 L330.6,442;
+                M354,300 L397.1,376.7 L326,425"/>
+    </path>
+  </g>
+
+  <!-- 9. FAR PEDAL & FOOT (180 deg phase) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite"
+      values="326,425; 330.6,408; 343,395.6; 360,391; 377,395.6; 389.4,408; 394,425; 389.4,442; 377,454.4; 360,459; 343,454.4; 330.6,442; 326,425"/>
+    <rect x="-15" y="-2" width="32" height="7" rx="3" fill="#2c3038" stroke="#181b20" stroke-width="1"/>
+    <!-- Dark hind foot -->
+    <path d="M-8,-6 C-6,-13 10,-12 16,-4 L16,-1 L-9,-1 Z" fill="#322821" stroke="#1f1813" stroke-width="1.2"/>
+    <circle cx="0" cy="1.5" r="2.6" fill="#bcc5ce"/>
+  </g>
+
+  <!-- 10. FAR ARM & PAW (juggling far hand, behind snout) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" stroke="#a6937c" stroke-width="17">
+      <animate attributeName="d" dur="0.8s" repeatCount="indefinite"
+        values="M406,224 L458,242 L504,228;
+                M406,224 L462,238 L514,222;
+                M406,224 L466,236 L526,220;
+                M406,224 L468,238 L534,226;
+                M406,224 L468,244 L538,238;
+                M406,224 L465,250 L534,252;
+                M406,224 L459,254 L522,260;
+                M406,224 L456,248 L510,248;
+                M406,224 L458,242 L504,228"/>
+    </path>
+    <path fill="none" stroke="#d9cab5" stroke-width="12">
+      <animate attributeName="d" dur="0.8s" repeatCount="indefinite"
+        values="M406,224 L458,242 L504,228;
+                M406,224 L462,238 L514,222;
+                M406,224 L466,236 L526,220;
+                M406,224 L468,238 L534,226;
+                M406,224 L468,244 L538,238;
+                M406,224 L465,250 L534,252;
+                M406,224 L459,254 L522,260;
+                M406,224 L456,248 L510,248;
+                M406,224 L458,242 L504,228"/>
+    </path>
+    <!-- Far paw cupping bottles -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" dur="0.8s" repeatCount="indefinite"
+        values="504,228; 514,222; 526,220; 534,226; 538,238; 534,252; 522,260; 510,248; 504,228"/>
+      <!-- dark wrist band -->
+      <rect x="-10" y="-5" width="8" height="11" rx="3" fill="#2d241e" transform="rotate(-14)"/>
+      <!-- pale paw pad -->
+      <ellipse cx="4" cy="0" rx="10" ry="6.5" fill="#d9cab5" stroke="#4f4136" stroke-width="1.3" transform="rotate(-18)"/>
+      <!-- curved anteater claws -->
+      <path d="M9,-4 C15,-8 18,-14 14,-16" fill="none" stroke="#f5eedf" stroke-width="3" stroke-linecap="round"/>
+      <path d="M11,0 C17,-3 21,-9 18,-12" fill="none" stroke="#f5eedf" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 11. BUSHY SWEEPING TAIL -->
+  <g transform="translate(342,286)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0; -5; 1; -4; 0" dur="1.6s" repeatCount="indefinite"/>
+      <!-- Main plume -->
+      <path d="M4,8 C-28,6 -52,20 -82,12 C-122,0 -158,-26 -196,-14 C-180,2 -172,18 -182,36 C-152,32 -128,48 -144,68 C-110,58 -86,70 -96,88 C-68,70 -36,78 -10,48 C0,36 8,24 4,8 Z" fill="url(#furTail)" stroke="#261e18" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Feathery creamy-gray highlight tufts -->
+      <path d="M-8,18 C-40,14 -72,22 -110,12 C-138,4 -162,-4 -180,-4 C-146,12 -110,22 -70,28 C-44,32 -22,30 -8,18 Z" fill="#9a8876" opacity="0.45"/>
+      <path d="M-44,38 C-78,34 -116,44 -146,56 C-112,50 -84,48 -56,52 Z" fill="#b7a796" opacity="0.32"/>
+      <path d="M-24,46 C-52,48 -78,60 -90,74 C-70,62 -46,58 -24,54 Z" fill="#2c241e" opacity="0.65"/>
+      <!-- Extra dark base shading -->
+      <path d="M-12,10 C-36,12 -64,26 -96,24" fill="none" stroke="#261e18" stroke-width="2" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- 12. UNICYCLE WHEEL, SPOKES, FORK -->
+  <g transform="translate(360,425)">
+    <!-- Rotating wheel & crank arms -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.4s" repeatCount="indefinite"/>
+      <!-- Spokes (12 metallic spokes) -->
+      <g stroke="#d5dde6" stroke-width="2">
+        <line x1="-60" y1="0" x2="60" y2="0"/>
+        <line x1="0" y1="-60" x2="0" y2="60"/>
+        <line x1="-52" y1="-30" x2="52" y2="30"/>
+        <line x1="-30" y1="-52" x2="30" y2="52"/>
+        <line x1="-52" y1="30" x2="52" y2="-30"/>
+        <line x1="-30" y1="52" x2="30" y2="-52"/>
+      </g>
+      <!-- Outer tire -->
+      <circle r="70.5" fill="none" stroke="#242830" stroke-width="15"/>
+      <!-- Vintage red/cream sidewall stripe -->
+      <circle r="66" fill="none" stroke="#f5e9cf" stroke-width="3.2"/>
+      <circle r="63" fill="none" stroke="#cf3d3d" stroke-width="3"/>
+      <!-- Chrome rim -->
+      <circle r="59.5" fill="none" stroke="#cfd8e2" stroke-width="4.5"/>
+      <!-- Subtle tire highlight arcs -->
+      <path d="M-50,-50 A70,70 0 0 1 20,-67" fill="none" stroke="#4c5461" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <!-- Brass valve stem -->
+      <rect x="-2" y="-58" width="4" height="7" rx="1" fill="#e6b84c"/>
+
+      <!-- Far crank arm (-34) -->
+      <line x1="0" y1="0" x2="-34" y2="0" stroke="#78838f" stroke-width="8.5" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="-34" y2="0" stroke="#bdc6d0" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Near crank arm (+34) -->
+      <line x1="0" y1="0" x2="34" y2="0" stroke="#646f7a" stroke-width="9" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="34" y2="0" stroke="#edf2f7" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Center hub -->
+      <circle r="11" fill="#b7c2cc" stroke="#4b545e" stroke-width="2"/>
+      <circle r="5" fill="#e65050"/>
+    </g>
+
+    <!-- Stationary front fork blade -->
+    <path d="M-4,-90 L-2,0 L6,0 L4,-90 Z" fill="url(#frameRed)" stroke="#5c1717" stroke-width="1.3"/>
+    <!-- Fork bearing cap -->
+    <rect x="-9" y="-9" width="18" height="18" rx="5" fill="url(#chromeGrad)" stroke="#4c5560" stroke-width="1.4"/>
+    <circle r="4" fill="#d94444"/>
+    <!-- Seatpost tube -->
+    <rect x="-5" y="-122" width="10" height="33" rx="2" fill="url(#chromeGrad)" stroke="#525b66" stroke-width="1.2"/>
+    <!-- Red quick-release clamp -->
+    <rect x="-9" y="-96" width="18" height="9" rx="3" fill="url(#frameRed)" stroke="#591515" stroke-width="1.2"/>
+  </g>
+
+  <!-- 13. UNICYCLE SADDLE -->
+  <g transform="translate(360,304)">
+    <path d="M-32,-2 C-30,10 -12,12 10,12 C28,12 38,6 40,-4 C30,-2 18,0 2,0 C-14,0 -24,-2 -32,-2 Z" fill="url(#saddleGrad)" stroke="#2e160c" stroke-width="1.5"/>
+    <!-- Saddle stitched highlight -->
+    <path d="M-24,3 C-10,6 10,7 30,3" fill="none" stroke="#a66444" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+    <!-- Bumper nose & rear guard -->
+    <path d="M-34,-2 C-34,4 -28,7 -22,6" fill="none" stroke="#1f2329" stroke-width="4" stroke-linecap="round"/>
+    <path d="M32,-2 C38,-2 42,-6 40,-10" fill="none" stroke="#1f2329" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 14. ANTEATER TORSO & HEAD (subtle rhythmic balance sway) -->
+  <g transform="translate(356,296)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0; -1.8; 0.6; -1.2; 0" dur="0.8s" repeatCount="indefinite"/>
+
+      <!-- Main rounded torso rising up-right from saddle -->
+      <path d="M-20,6 C-28,-28 -10,-72 18,-96 C30,-106 48,-108 54,-92 C60,-76 58,-54 50,-32 C42,-12 22,8 0,10 C-10,11 -17,10 -20,6 Z" fill="url(#furBody)" stroke="#2b221c" stroke-width="2"/>
+
+      <!-- Fluffy chest cream highlight -->
+      <path d="M34,-94 C48,-84 52,-62 46,-40 C40,-20 26,-10 18,-6 C28,-24 34,-50 30,-78 Z" fill="#dfd0bc" opacity="0.45"/>
+
+      <!-- ICONIC GIANT ANTEATER DIAGONAL BLACK & WHITE SHOULDER STRIPE -->
+      <!-- Outer cream borders -->
+      <path d="M40,-90 C32,-70 16,-44 -14,-18 L-10,2 C22,-22 44,-52 50,-78 Z" fill="#efe3cf"/>
+      <!-- Bold charcoal inner wedge -->
+      <path d="M42,-86 C34,-68 18,-44 -12,-14 L-11,-4 C18,-28 40,-54 48,-76 Z" fill="#1e1b18"/>
+
+      <!-- Subtle fur tuft detail along lower back -->
+      <path d="M-19,-18 L-27,-22 M-16,-36 L-24,-40 M-9,-54 L-17,-58" stroke="#362b23" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Cute festive red circus bow tie under chin -->
+      <g transform="translate(46,-96) rotate(-14)">
+        <path d="M-2,0 L-13,-7 L-13,7 Z" fill="#d93e3e" stroke="#751d1d" stroke-width="1.2"/>
+        <path d="M2,0 L13,-6 L13,6 Z" fill="#d93e3e" stroke="#751d1d" stroke-width="1.2"/>
+        <circle r="4" fill="#f05a5a" stroke="#751d1d" stroke-width="1.1"/>
+      </g>
+
+      <!-- HEAD & ICONIC LONG TAPERING SNOUT -->
+      <g transform="translate(34,-120)">
+        <!-- Back ear -->
+        <ellipse cx="4" cy="-18" rx="6.5" ry="9" fill="#504136" stroke="#28201a" stroke-width="1.6" transform="rotate(-10 4 -18)"/>
+        <ellipse cx="5" cy="-18" rx="3" ry="5" fill="#9c7e6a" transform="rotate(-10 5 -18)"/>
+
+        <!-- Playful quick-flicking pink tongue (anchored at snout tip) -->
+        <g transform="translate(102,8)">
+          <g>
+            <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.76;0.80;0.89;0.93;1" dur="4.4s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="scale" values="0.2 1;0.2 1;1.05 1;0.9 1;0.2 1;0.2 1" keyTimes="0;0.76;0.81;0.89;0.93;1" dur="4.4s" repeatCount="indefinite"/>
+            <path d="M0,-2 Q13,-1 21,-5 Q16,5 0,2 Z" fill="#e86f8c" stroke="#9e3b53" stroke-width="0.9"/>
+          </g>
+        </g>
+
+        <!-- Head cranium & long gently curved snout -->
+        <path d="M-12,18 C-16,-4 -2,-20 18,-18 C34,-16 44,-9 58,-5 C74,0 90,2 103,4 C107,5 108,10 103,12 C88,15 70,16 52,16 C34,16 20,17 10,20 C-2,23 -10,23 -12,18 Z" fill="url(#snoutGrad)" stroke="#261e18" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <!-- Darker fur stripe through eye & cheek -->
+        <path d="M2,-2 C18,-8 36,-5 52,-1 C34,4 16,6 2,2 Z" fill="#2c231c" opacity="0.5"/>
+        <!-- Subtle pale cream cheek highlight -->
+        <path d="M14,8 C26,10 38,9 46,10 C34,14 20,15 10,14 Z" fill="#d9cab5" opacity="0.55"/>
+
+        <!-- Front ear -->
+        <ellipse cx="-6" cy="-14" rx="7" ry="10" fill="#6b594a" stroke="#28201a" stroke-width="1.6" transform="rotate(-24 -6 -14)"/>
+        <ellipse cx="-5" cy="-14" rx="3.4" ry="5.5" fill="#b3927d" transform="rotate(-24 -5 -14)"/>
+
+        <!-- Dark glossy tip of snout & nostril -->
+        <path d="M98,3 C103,3 107,5 107,8 C107,11 103,12 98,12 C99,9 99,6 98,3 Z" fill="#1e1916"/>
+        <ellipse cx="102.5" cy="6.5" rx="1.6" ry="1" fill="#4f433c"/>
+        <circle cx="101.5" cy="5.2" r="0.9" fill="#ffffff" opacity="0.65"/>
+        <!-- Smiling mouth line -->
+        <path d="M85,11 Q95,13 103,10" fill="none" stroke="#181310" stroke-width="1.2" stroke-linecap="round"/>
+
+        <!-- Focused happy eye looking UP toward juggling bottles! -->
+        <g transform="translate(22,-6)">
+          <circle r="4.6" fill="#221c18"/>
+          <circle cx="1.8" cy="-1.6" r="1.7" fill="#ffffff"/>
+          <circle cx="-1.3" cy="1.5" r="0.7" fill="#ffffff" opacity="0.7"/>
+          <!-- Quick friendly blink lid -->
+          <ellipse rx="5.2" ry="5.2" fill="#615043" opacity="0">
+            <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.88;0.90;0.94;0.96;1" dur="4s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+        <!-- Raised happy brow -->
+        <path d="M16,-14 Q23,-17 29,-13" fill="none" stroke="#2c221b" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 15. NEAR LEG (front leg, exact 2-bone IK, 0 deg phase) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" stroke="#261e18" stroke-width="21">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+        values="M354,300 L428.8,346.4 L394,425;
+                M354,300 L417.6,360.8 L389.4,442;
+                M354,300 L403.7,372.6 L377,454.4;
+                M354,300 L392.2,379.3 L360,459;
+                M354,300 L388,381.1 L343,454.4;
+                M354,300 L390.3,380.1 L330.6,442;
+                M354,300 L397.1,376.7 L326,425;
+                M354,300 L407.6,369.8 L330.6,408;
+                M354,300 L420.3,357.9 L343,395.6;
+                M354,300 L431,342.5 L360,391;
+                M354,300 L435.7,332.7 L377,395.6;
+                M354,300 L434.8,334.9 L389.4,408;
+                M354,300 L428.8,346.4 L394,425"/>
+    </path>
+    <path fill="none" stroke="#5b4a3d" stroke-width="15">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+        values="M354,300 L428.8,346.4 L394,425;
+                M354,300 L417.6,360.8 L389.4,442;
+                M354,300 L403.7,372.6 L377,454.4;
+                M354,300 L392.2,379.3 L360,459;
+                M354,300 L388,381.1 L343,454.4;
+                M354,300 L390.3,380.1 L330.6,442;
+                M354,300 L397.1,376.7 L326,425;
+                M354,300 L407.6,369.8 L330.6,408;
+                M354,300 L420.3,357.9 L343,395.6;
+                M354,300 L431,342.5 L360,391;
+                M354,300 L435.7,332.7 L377,395.6;
+                M354,300 L434.8,334.9 L389.4,408;
+                M354,300 L428.8,346.4 L394,425"/>
+    </path>
+    <!-- Cute pale fur highlight along front knee/shin -->
+    <path fill="none" stroke="#7d6958" stroke-width="6" stroke-dasharray="18 200" stroke-dashoffset="-14">
+      <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+        values="M354,300 L428.8,346.4 L394,425;
+                M354,300 L417.6,360.8 L389.4,442;
+                M354,300 L403.7,372.6 L377,454.4;
+                M354,300 L392.2,379.3 L360,459;
+                M354,300 L388,381.1 L343,454.4;
+                M354,300 L390.3,380.1 L330.6,442;
+                M354,300 L397.1,376.7 L326,425;
+                M354,300 L407.6,369.8 L330.6,408;
+                M354,300 L420.3,357.9 L343,395.6;
+                M354,300 L431,342.5 L360,391;
+                M354,300 L435.7,332.7 L377,395.6;
+                M354,300 L434.8,334.9 L389.4,408;
+                M354,300 L428.8,346.4 L394,425"/>
+    </path>
+  </g>
+
+  <!-- 16. NEAR PEDAL & FOOT (0 deg phase) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite"
+      values="394,425; 389.4,442; 377,454.4; 360,459; 343,454.4; 330.6,442; 326,425; 330.6,408; 343,395.6; 360,391; 377,395.6; 389.4,408; 394,425"/>
+    <rect x="-16" y="-2" width="34" height="7.5" rx="3.2" fill="#2c3038" stroke="#181b20" stroke-width="1"/>
+    <rect x="-12" y="-1" width="6" height="4" rx="1" fill="#e6b84c"/>
+    <rect x="8" y="-1" width="6" height="4" rx="1" fill="#e6b84c"/>
+    <!-- Anteater hind foot resting on pedal -->
+    <path d="M-9,-7 C-6,-15 11,-14 19,-4 L19,-1 L-10,-1 Z" fill="#3a2f26" stroke="#1f1813" stroke-width="1.3"/>
+    <path d="M16,-4 L22,-2" stroke="#f0e7d5" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="0" cy="1.5" r="3" fill="#e1e7ee" stroke="#535c66" stroke-width="1"/>
+  </g>
+
+  <!-- 17. THREE SPINNING JUGGLING BOTTLES (exact true-gravity 3-object cascade) -->
+  <!-- Bottle 1: Emerald (starts caught at Near hand) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite"
+      values="440,250; 444,266; 454,274; 468,262; 474,240; 482,157; 490,98; 498,61; 506,48; 514,58; 522,91; 530,147; 538,226; 534,240; 522,248; 510,236; 504,216; 496,145; 488,96; 480,68; 472,62; 464,77; 456,113; 448,171; 440,250"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" dur="2.4s" repeatCount="indefinite"
+        values="-18; -8; 4; 16; 26; 71; 116; 161; 206; 251; 296; 341; 386; 375; 360; 346; 334; 290; 246; 202; 158; 114; 70; 26; -18"/>
+      <use href="#bottleEmerald"/>
+    </g>
+  </g>
+
+  <!-- Bottle 2: Ruby (offset +8/24 = +0.8s, starts at high Arc 1 apex!) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite"
+      values="506,48; 514,58; 522,91; 530,147; 538,226; 534,240; 522,248; 510,236; 504,216; 496,145; 488,96; 480,68; 472,62; 464,77; 456,113; 448,171; 440,250; 444,266; 454,274; 468,262; 474,240; 482,157; 490,98; 498,61; 506,48"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" dur="2.4s" repeatCount="indefinite"
+        values="206; 251; 296; 341; 386; 375; 360; 346; 334; 290; 246; 202; 158; 114; 70; 26; -18; -8; 4; 16; 26; 71; 116; 161; 206"/>
+      <use href="#bottleRuby"/>
+    </g>
+  </g>
+
+  <!-- Bottle 3: Cobalt (offset +16/24 = +1.6s, starts launching from Far hand!) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite"
+      values="504,216; 496,145; 488,96; 480,68; 472,62; 464,77; 456,113; 448,171; 440,250; 444,266; 454,274; 468,262; 474,240; 482,157; 490,98; 498,61; 506,48; 514,58; 522,91; 530,147; 538,226; 534,240; 522,248; 510,236; 504,216"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" dur="2.4s" repeatCount="indefinite"
+        values="334; 290; 246; 202; 158; 114; 70; 26; -18; -8; 4; 16; 26; 71; 116; 161; 206; 251; 296; 341; 386; 375; 360; 346; 334"/>
+      <use href="#bottleCobalt"/>
+    </g>
+  </g>
+
+  <!-- Tiny twinkle sparkles near the juggling apexes -->
+  <g fill="#fffce0">
+    <g transform="translate(542,45)">
+      <path d="M0,-9 L2,-2 L9,0 L2,2 L0,9 L-2,2 L-9,0 L-2,-2 Z">
+        <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.15;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="0.6;1.1;0.6;0.6" keyTimes="0;0.15;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g transform="translate(446,56)">
+      <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z">
+        <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.45;0.65;0.9" dur="2.4s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="0.6;0.6;1.05;0.6" keyTimes="0;0.45;0.65;0.9" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- 18. NEAR ARM & PAW (foreground arm cradling near bottles!) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" stroke="#45372d" stroke-width="19">
+      <animate attributeName="d" dur="0.8s" repeatCount="indefinite"
+        values="M392,234 L416,272 L440,262;
+                M392,234 L418,280 L444,278;
+                M392,234 L424,284 L454,286;
+                M392,234 L430,278 L468,274;
+                M392,234 L432,268 L474,254;
+                M392,234 L426,264 L464,248;
+                M392,234 L420,264 L452,246;
+                M392,234 L416,268 L444,252;
+                M392,234 L416,272 L440,262"/>
+    </path>
+    <path fill="none" stroke="url(#furForearm)" stroke-width="14">
+      <animate attributeName="d" dur="0.8s" repeatCount="indefinite"
+        values="M392,234 L416,272 L440,262;
+                M392,234 L418,280 L444,278;
+                M392,234 L424,284 L454,286;
+                M392,234 L430,278 L468,274;
+                M392,234 L432,268 L474,254;
+                M392,234 L426,264 L464,248;
+                M392,234 L420,264 L452,246;
+                M392,234 L416,268 L444,252;
+                M392,234 L416,272 L440,262"/>
+    </path>
+    <!-- Near paw with signature dark wrist band & curved ivory claws -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" dur="0.8s" repeatCount="indefinite"
+        values="440,262; 444,278; 454,286; 468,274; 474,254; 464,248; 452,246; 444,252; 440,262"/>
+      <!-- Dark anteater wrist band -->
+      <rect x="-12" y="-5.5" width="9" height="12.5" rx="3.2" fill="#251e19" transform="rotate(-14)"/>
+      <!-- Pale rounded paw -->
+      <ellipse cx="3" cy="1" rx="11" ry="7" fill="#e5d7c4" stroke="#45372d" stroke-width="1.4" transform="rotate(-12)"/>
+      <!-- Distinct curved ivory foreclaws -->
+      <path d="M8,-4 C14,-9 18,-15 14,-18" fill="none" stroke="#fbf4e6" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M11,0 C18,-4 22,-10 19,-13" fill="none" stroke="#fbf4e6" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M11,4 C17,2 21,-3 19,-6" fill="none" stroke="#fbf4e6" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

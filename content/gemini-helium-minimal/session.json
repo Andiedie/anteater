@@ -1,0 +1,384 @@
+{
+  "header": {
+    "type": "session",
+    "version": 3,
+    "id": "01a28c28-3187-7379-9a35-8b8fcf670ff2",
+    "timestamp": "2026-12-19T02:36:14.087Z",
+    "cwd": "/Users/andie/.local/share/anteater/runs/gemini-helium-commandcode-goat-20261219/gemini-helium-responses/runs/minimal/attempt-01/work"
+  },
+  "entries": [
+    {
+      "type": "model_change",
+      "id": "2a210243",
+      "parentId": null,
+      "timestamp": "2026-12-19T02:36:14.089Z",
+      "provider": "commandcode-goat",
+      "modelId": "google/gemini-helium"
+    },
+    {
+      "type": "thinking_level_change",
+      "id": "ec47f416",
+      "parentId": "2a210243",
+      "timestamp": "2026-12-19T02:36:14.089Z",
+      "thinkingLevel": "minimal"
+    },
+    {
+      "type": "custom",
+      "customType": "anteater-benchmark-policy",
+      "data": {
+        "model": "google/gemini-helium",
+        "level": "minimal",
+        "outputBudgetPolicy": "Omit tester-selected output and thinking ceilings from serialized requests.",
+        "tools": [
+          "read",
+          "write",
+          "edit"
+        ],
+        "retries": false,
+        "providerRetries": 0,
+        "compaction": false,
+        "cacheWarming": false,
+        "publicationApproved": true,
+        "invocation": "Pi 1.10.0 SDK; original prompt; isolated agent and session directories"
+      },
+      "id": "1cb00e80",
+      "parentId": "ec47f416",
+      "timestamp": "2026-12-19T02:36:14.091Z"
+    },
+    {
+      "type": "message",
+      "id": "09d14a60",
+      "parentId": "1cb00e80",
+      "timestamp": "2026-12-19T02:36:14.093Z",
+      "message": {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "model": "<model>\nYou are powered by the model Gemini Helium (id: google/gemini-helium, provider: commandcode-goat).\n</model>",
+          "cwd": "<cwd>\n/Users/andie/.local/share/anteater/runs/gemini-helium-commandcode-goat-20261219/gemini-helium-responses/runs/minimal/attempt-01/work\n</cwd>"
+        },
+        "timestamp": 1797647774093,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          },
+          {
+            "name": "write",
+            "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path",
+                "content"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to write (relative or absolute)"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Content to write to the file"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          },
+          {
+            "name": "edit",
+            "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path",
+                "edits"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to edit (relative or absolute)"
+                },
+                "edits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "oldText",
+                      "newText"
+                    ],
+                    "properties": {
+                      "oldText": {
+                        "type": "string",
+                        "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                      },
+                      "newText": {
+                        "type": "string",
+                        "description": "Replacement text for this targeted edit."
+                      }
+                    }
+                  },
+                  "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "id": "83522a8a",
+      "parentId": "09d14a60",
+      "timestamp": "2026-12-19T02:36:14.093Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Generate an animated SVG of an anteater riding a unicycle while juggling bottles."
+          }
+        ],
+        "timestamp": 1797647774092
+      }
+    },
+    {
+      "type": "message",
+      "id": "a40cb0cd",
+      "parentId": "83522a8a",
+      "timestamp": "2026-12-19T02:36:37.194Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "**Designing Anteater SVG Scene**\n\nI am conceptualizing the animated SVG, setting the viewBox to 800x600 pixels. My focus now is structuring the core elements for the anteater riding a unicycle and juggling bottles, ensuring a solid visual foundation before diving into the precise coordinate mapping and animation keyframes.\n\n**Assembling Anteater and Unicycle Components**\n\nI am constructing the detailed vector assets, positioning the unicycle wheel at the center base and mapping out the anteater's anatomical features, including its iconic snout and stripe. I am also calculating the precise motion paths for the three colorful juggling bottles to ensure smooth, staggered animation loops.\n\n",
+            "thinkingSignature": "{\"type\":\"reasoning\",\"id\":\"rs_1797647779455_r4rkhtc3wng\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"**Designing Anteater SVG Scene**\\n\\nI am conceptualizing the animated SVG, setting the viewBox to 800x600 pixels. My focus now is structuring the core elements for the anteater riding a unicycle and juggling bottles, ensuring a solid visual foundation before diving into the precise coordinate mapping and animation keyframes.\\n\\n**Assembling Anteater and Unicycle Components**\\n\\nI am constructing the detailed vector assets, positioning the unicycle wheel at the center base and mapping out the anteater's anatomical features, including its iconic snout and stripe. I am also calculating the precise motion paths for the three colorful juggling bottles to ensure smooth, staggered animation loops.\\n\\n\"}]}"
+          },
+          {
+            "type": "thinking",
+            "thinking": "",
+            "thinkingSignature": "{\"type\":\"reasoning\",\"id\":\"rs_1797647796643_lxjntlpsmfk\",\"summary\":[],\"encrypted_content\":\"gwenc1.eyJvIjp7ImNvbnRlbnQiOiJFdVVQQ3VJUEFWalZCM3ZlOVUwU0NPZHRESVJWaDdSWmJEbDlNRk9nYVhLb3A1SU1ROXIrSWliWXYzdkdVTUk5YXlrb01NV1pEQzFFa0tQbXVSRjNRS0Y2bWp3WmZMV2E5RjZ6R0ZjcEhGeHl3WHNjcjU2Q0c1VkFwb0tFdklhOWRIN1FvKzJIL2N3TkFCaDV4eDBSVTRqcERZMWVIakxDNFZhcHlxZkdvcU9JeGNnazZXNENURjZuMkR5b2l4ZFZsamR4b2JjRHFGQ1E5MXdMbGUyWnBoTU9LYUVHUmg2Zm5ERlFXa3F3bFRoTUIvT1RTZ09YSVEvbmxaS2oxbkovSXlJdmlhRCtyR0hhYTRndFBqRksxUWJXZTlSN2dESG5ZUDBmR1U2NUxndmQvS08veE4zL1Yrb2xHVktyNUJCWFo3MVpVOWhYdjlTOVpqMjI4M1ZBbnlqcDhZY1dELzZBbFRIY25kUGdDVlVJZ3RmWDZISWVYUXdBYUN6bkRJcUk3SkcwbzM2bzRXZFZxZHJydGdGSUVHMkkvczJOV2c4WjJGOFBjN1hIY1dVbEFBRnRHVWxHblVZdTgyb0ovcnpKajQ0Q1BiQXdjMzcrTkNEZTBvbjI3VVhVQXI5QzFnUXVqT01iMkJSN1o5MHBQNE5XTzNIYjhzbkY2UmdLanJURGpqUGRkWWF6RFlyc2hSNm1rOUFYbGxIb0NTclBVRzlFU2s3dnBxR0xmcDJwSEFhSUQyakV6T3lmUURBeXlnUVF1enlpTWpTVlAyRXVKK1kxVGlkSWhvaEtnZ0NQaWV3WEpQZGxHbmRZVGNYNmdnbWdXc3E3NklEVmhVdi8vT3BJMGxCckhSaEo1RWlBWTI2dlEvaW1nQ05nVjNlTHBlR2orTGoxcVJwWHM0Wk50SE1MdlJxSVhyK1VsbWptV1JnQjB2OUE5RFMrYkdCcGlIWnhOZ0MrTE5MSWJGNzdZNWVXQ29CTktxaEN6YVVvaG81a29tZEtEcW1ndVFOMmVoRk53OE5GK1VCdXZLMzJhQTVKejZGVEk5MFFXVS9TS0hNWWNVTU9QeitXdjVjWGQxMytLaEo4NHpRUFRzQ09UTHpmMElsZ3VIZHhrcEo0K3FEcEtCTjQ3TkI0a25wTDkvc3EwaXAxNWR5YUZkRThpcjRwWnkxcW5YbFYxZ2hDMFpUTnhGZjBpSitPUmVZODRyTHUrQUZFZTNJQVpsbEgvUktRc2VUUUxRRkJmVXRORmFGQStHUGZGRm1qaUtoblpvRmhXMnV2eEhHdWtBNVBFMHB5MDk1ZkNHR0ZMV1JTUnJDaThiVGxNc2FOaHJuQk5pM0FiU2lYaWFLemVtZ1dibVNvUGRMR0krTDRGR0xTMTdDcHR5b2txUUFraDRNYzBXU1VXNXBnQUdxemFhZHZyRjZ1VDdodEd5emVqNmVLYzZvNjB4QVB3b1FXVmNIQUoxeExPVlNpSmF2T0FRRFRkblJjQnFDQ2MvZ0dxSzQvcGlkQTNVRWhBeitsNHZRYkVNT3J0VFlnQ3R0OGdZWFlGTldFckRQN3JpL3g2dS9nL1Jkck5FQmlKZ0p1V0VHTGdDa2tZVi9PUjRCT3NLQ2lIdVdreENCcy9KcVc3L3lOK2p5cWhDR3A1LzZsUTArVDU3MHdkOUxtQklWZnN2d0FhaDJNNnBXRFRQWHFmM1dEdTcwRDluNkp5bkhZYzNKa3JSWGlkQTV5MUdMOTBBblBONWtaUk9uY1VObnc5bFJZT2l1SjVNQnp4Nm5HU0xYMndNdGlBZGZiMGdobE9wRnBTcFAyeU03VGlvMzhkaWRXeTVmdnk5UlJZTDVMZmVWbUpYVzBxWW53a2ozZEVpK25SNmFUVXZNUDdOaGNEQmVXWXN5R2xqbGxIQXpQTGwvYTFUVGVyYTJlOTVtUlQxa3F2N3hPb1lzWHFsbEQrQmtJeG96NEtIZzRGQnlkWUlTV2xZanVuM2J4Y0pFZlBVa29heW5xVXJzMUkyZHZWN2d0Snp0OERtUmtDanBMNjFpelIrY2NGelRyVU4za1huU0tuMXNzTm84K1dFb01uNlNUZG5lWkdQaHZWdFlTSU52dnpOemRTUVdMcEhDRGJIWmFNdG9TWTVRQi9ENldpUGRueTk5b1FaTDQza2RxOENPZXdkWm14N01iK053NDYvVEdSR1gwQisrZ1VuQXZUaXdMeE5vbTJ1QS9vazBXSUU0WENiclQzaDdLQjd5dGJqUEdnOFlXYzJJVmF3LzArU2p2RHMvbHhCYUhVb2ZVQ0U0QzlzTVZNekV0azZKYktKU05scVIwb3c0WHd3MGZmcm5RdmF6d3ZFQXlyN0ZVS0N2ekg1MFBDd3QvVmpXL2xQdjBGc0NlWlU4L0RWZkJjS0NhQkVvUmJRQmVwMzlOZnBGZFU4U0dBUzRnMW0vRmVDVi9UR3BhZE5MbUkwSERoTmd4OU9iVWo1RmsySlh2RzRDZGpYZ0JFcDdSM3hTWitxSXFXd2x0ZmtiNVZISTlZalUxNVY4aHZLdXY3b3FaV2NIenBQdThwVmlLbDEycDB3VHA3L1pGNGxSM3ZhcmRYSXMwell6czZueEd2bEhLeVNRYnBoTVcvVy93QXM0Tkg3ckdleElIM3d3dGN5YlZtMjdMby9xdUswZVFZSWpVNXhaUEltVHY3MForOTNvOTdkTllseUNteGx3Vnp6ZWN6ZGloUFh6dktWSXNHdUE1b0RCR0VzU0pldVlYRitkTDlnaDd2T2VYZnh1K1NnbmxDNEtIcGlHenErd0FVeEt3a3VPbWV5ZW1qaW5xNXh2UWpkTGZNRStGOURIQlVDSlpGVU5iS1RHcUdCNkRBN2plTU8rc0UzRGtkYVB3d0tVWEY2Vnp0bVhtYmVocVFuYWJCcVJ0cklyS1loOEVFaUZqNVJPelBUeXdjcC92QURTQU15UE1LRkltTGxwVDFVS0Q2cmVmcy9za09jWklSQXlZWWFuT1dJZDZSVEdldUxlR0pldTNPZGl5SHNlRVhDWVlwVXBBaDRnWm51NVFIMmpESjBFMHN6ZVRGK1NtMVFJbjBZN0hHZzQ3UjlMbEJrT1NyM1R6N01WSGxPMWk5aFhHNk9hK3VTaXh1MlZ0RlcrejgyNFB1NUZHQ2ZwU3lyUHJKSGxibEk4OVh0NC9JbVJoQlZ6K2hlK3JTV1gxY05oSzd2c0ovUlBiNU1aVWQ5UTdEdHl5K0hLWDBUUm94QTZLMXh0aEM4SGhJdlRnaTkxM096VVd0akJRb3QyZnlTV3ZnT3MxUStCN2JPTU1jdkJFcFZmaVZMVUQ1cnA1Y3pNVTJBdE5OazNSZGk2Ui9xbmNabHgwMHhCZ012THIzQW5vd0VJU09nc01KUENQU3FUM2hXMkw1VnBPTVJwRGlndXd3OFFwU0ZtbG5xbFYyREpwZ05uNkoybTFvQ1hxRHBPTFRYUlBCcHBJZDlQT3E1MzFUVUZ4YThLQUFzeVVVT243TXhrTTBreXNJTEtuM3Q2UDJzK3hkMHJjUHpLSUxCcmY0YnNaVUQrbFRIdVlqM2drZ3UvRHlqWUgxOVBBczV5czNFTT0iLCJvcmlnaW4iOiJnb29nbGUifX0\"}"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_9170040029851669051|fc_1797647796643_ndkphiw2yjn",
+            "name": "write",
+            "arguments": {
+              "path": "anteater-unicycle-juggling.svg",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\" width=\"800\" height=\"600\">\n  <defs>\n    <!-- Sky gradient -->\n    <linearGradient id=\"skyGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#87CEEB\"/>\n      <stop offset=\"70%\" stop-color=\"#E0F4FF\"/>\n      <stop offset=\"100%\" stop-color=\"#FFF5E1\"/>\n    </linearGradient>\n\n    <!-- Ground gradient -->\n    <linearGradient id=\"groundGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#7EC850\"/>\n      <stop offset=\"25%\" stop-color=\"#65B03A\"/>\n      <stop offset=\"100%\" stop-color=\"#4A8B28\"/>\n    </linearGradient>\n\n    <!-- Road gradient -->\n    <linearGradient id=\"roadGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#C8B89A\"/>\n      <stop offset=\"100%\" stop-color=\"#A89678\"/>\n    </linearGradient>\n\n    <!-- Bottle gradients -->\n    <linearGradient id=\"bottleGreen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#2ECC71\"/>\n      <stop offset=\"40%\" stop-color=\"#58D68D\"/>\n      <stop offset=\"100%\" stop-color=\"#1E8449\"/>\n    </linearGradient>\n    <linearGradient id=\"bottleAmber\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#E67E22\"/>\n      <stop offset=\"40%\" stop-color=\"#F5B041\"/>\n      <stop offset=\"100%\" stop-color=\"#A04000\"/>\n    </linearGradient>\n    <linearGradient id=\"bottleBlue\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#3498DB\"/>\n      <stop offset=\"40%\" stop-color=\"#85C1E9\"/>\n      <stop offset=\"100%\" stop-color=\"#1B4F72\"/>\n    </linearGradient>\n\n    <!-- Reusable Bottle Shape -->\n    <g id=\"bottleShape\">\n      <!-- Body -->\n      <path d=\"M-9,18 L-9,-2 C-9,-8 -4,-11 -4,-17 L-4,-24 L4,-24 L4,-17 C4,-11 9,-8 9,-2 L9,18 C9,21 6,22 0,22 C-6,22 -9,21 -9,18 Z\" stroke=\"#1a1a1a\" stroke-width=\"1.5\"/>\n      <!-- Cap -->\n      <rect x=\"-5\" y=\"-27\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#D4AC0D\" stroke=\"#1a1a1a\" stroke-width=\"1\"/>\n      <!-- Label -->\n      <rect x=\"-8\" y=\"0\" width=\"16\" height=\"11\" rx=\"1\" fill=\"#FFFDF5\" opacity=\"0.9\"/>\n      <line x1=\"-5\" y1=\"4\" x2=\"5\" y2=\"4\" stroke=\"#888\" stroke-width=\"1.2\"/>\n      <line x1=\"-5\" y1=\"7\" x2=\"3\" y2=\"7\" stroke=\"#aaa\" stroke-width=\"1\"/>\n      <!-- Highlight -->\n      <path d=\"M-5,15 L-5,1 C-5,-4 -2,-7 -2,-15\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n    </g>\n\n    <!-- Juggling motion path (figure-eight / cascade arc between left and right hands) -->\n    <path id=\"jugglePath\" d=\"M 325,215 C 325,40 475,40 475,215 C 475,255 325,255 325,215 Z\" fill=\"none\"/>\n  </defs>\n\n  <!-- Background Sky -->\n  <rect width=\"800\" height=\"600\" fill=\"url(#skyGrad)\"/>\n\n  <!-- Drifting Clouds -->\n  <g fill=\"#FFFFFF\" opacity=\"0.85\">\n    <g transform=\"translate(120,90)\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" from=\"850,90\" to=\"-160,90\" dur=\"28s\" repeatCount=\"indefinite\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"50\" ry=\"20\"/>\n      <ellipse cx=\"-25\" cy=\"5\" rx=\"30\" ry=\"15\"/>\n      <ellipse cx=\"30\" cy=\"5\" rx=\"32\" ry=\"16\"/>\n      <ellipse cx=\"5\" cy=\"-14\" rx=\"28\" ry=\"18\"/>\n    </g>\n    <g transform=\"translate(520,140)\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" from=\"880,140\" to=\"-160,140\" dur=\"36s\" begin=\"-14s\" repeatCount=\"indefinite\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"42\" ry=\"16\"/>\n      <ellipse cx=\"-22\" cy=\"4\" rx=\"24\" ry=\"12\"/>\n      <ellipse cx=\"22\" cy=\"4\" rx=\"26\" ry=\"12\"/>\n      <ellipse cx=\"0\" cy=\"-10\" rx=\"22\" ry=\"13\"/>\n    </g>\n  </g>\n\n  <!-- Ground -->\n  <rect x=\"0\" y=\"475\" width=\"800\" height=\"125\" fill=\"url(#groundGrad)\"/>\n  <rect x=\"0\" y=\"490\" width=\"800\" height=\"58\" fill=\"url(#roadGrad)\"/>\n\n  <!-- Moving road dashes for forward motion feel -->\n  <g stroke=\"#E6DAC3\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.75\">\n    <line x1=\"0\" y1=\"519\" x2=\"800\" y2=\"519\" stroke-dasharray=\"30 45\">\n      <animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"75\" dur=\"0.9s\" repeatCount=\"indefinite\"/>\n    </line>\n  </g>\n\n  <!-- Ground shadow under unicycle -->\n  <ellipse cx=\"400\" cy=\"516\" rx=\"58\" ry=\"10\" fill=\"#000000\" opacity=\"0.22\">\n    <animate attributeName=\"rx\" values=\"58;64;58;52;58\" dur=\"1.2s\" repeatCount=\"indefinite\"/>\n    <animate attributeName=\"opacity\" values=\"0.22;0.18;0.22;0.26;0.22\" dur=\"1.2s\" repeatCount=\"indefinite\"/>\n  </ellipse>\n\n  <!-- Main Performer Group (gentle balance sway) -->\n  <g>\n    <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-1.5 400 510; 1.5 400 510; -1.5 400 510\" dur=\"1.8s\" repeatCount=\"indefinite\"/>\n\n    <!-- UNICYCLE WHEEL -->\n    <g transform=\"translate(400,440)\">\n      <!-- Rotating spokes & rim -->\n      <g>\n        <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"360\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n        <!-- Spokes -->\n        <g stroke=\"#BFC9CA\" stroke-width=\"2.5\">\n          <line x1=\"0\" y1=\"-64\" x2=\"0\" y2=\"64\"/>\n          <line x1=\"-64\" y1=\"0\" x2=\"64\" y2=\"0\"/>\n          <line x1=\"-45\" y1=\"-45\" x2=\"45\" y2=\"45\"/>\n          <line x1=\"-45\" y1=\"45\" x2=\"45\" y2=\"-45\"/>\n          <line x1=\"-24\" y1=\"-59\" x2=\"24\" y2=\"59\"/>\n          <line x1=\"-59\" y1=\"-24\" x2=\"59\" y2=\"24\"/>\n          <line x1=\"-59\" y1=\"24\" x2=\"59\" y2=\"-24\"/>\n          <line x1=\"-24\" y1=\"59\" x2=\"24\" y2=\"-59\"/>\n        </g>\n        <!-- Outer tire -->\n        <circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"none\" stroke=\"#2C3E50\" stroke-width=\"11\"/>\n        <!-- Tire tread highlight -->\n        <circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"none\" stroke=\"#34495E\" stroke-width=\"11\" stroke-dasharray=\"10 12\"/>\n        <!-- Inner rim -->\n        <circle cx=\"0\" cy=\"0\" r=\"60\" fill=\"none\" stroke=\"#E5E8E8\" stroke-width=\"4\"/>\n      </g>\n\n      <!-- Hub -->\n      <circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"#7F8C8D\" stroke=\"#2C3E50\" stroke-width=\"2\"/>\n\n      <!-- Back Pedal & Crank -->\n      <g>\n        <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"180\" to=\"540\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n        <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"34\" stroke=\"#566573\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <g transform=\"translate(0,34)\">\n          <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"-180\" to=\"-540\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          <rect x=\"-12\" y=\"-4\" width=\"24\" height=\"8\" rx=\"3\" fill=\"#2C3E50\"/>\n        </g>\n      </g>\n\n      <!-- Fork & Seat Post -->\n      <path d=\"M0,0 L0,-80 M-8,-68 Q0,-76 8,-68\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n      <line x1=\"0\" y1=\"-80\" x2=\"0\" y2=\"-112\" stroke=\"#BDC3C7\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n      <!-- Seat Saddle -->\n      <path d=\"M-28,-112 C-24,-126 24,-126 28,-112 C28,-106 -28,-106 -28,-112 Z\" fill=\"#2C3E50\" stroke=\"#1B2631\" stroke-width=\"2\"/>\n    </g>\n\n    <!-- ANTEATER -->\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"translate\" values=\"0,0; 0,-4; 0,0\" dur=\"0.8s\" repeatCount=\"indefinite\"/>\n\n      <!-- Bushy Tail (behind body, gently waving) -->\n      <g transform=\"translate(362,300)\">\n        <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-5 0 0; 6 0 0; -5 0 0\" dur=\"2.2s\" repeatCount=\"indefinite\"/>\n        <path d=\"M0,0 C-35,-20 -85,-10 -125,25 C-110,30 -95,28 -88,36 C-102,42 -118,48 -120,55 C-90,55 -55,48 -20,30 C-8,22 0,12 0,0 Z\" fill=\"#4A4238\" stroke=\"#2D2822\" stroke-width=\"2\"/>\n        <!-- Tail fur streaks -->\n        <path d=\"M-25,8 C-55,2 -85,12 -105,28\" fill=\"none\" stroke=\"#7A6F62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <path d=\"M-20,20 C-50,18 -78,28 -98,42\" fill=\"none\" stroke=\"#363029\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      </g>\n\n      <!-- Back Leg (reaching toward back pedal) -->\n      <path d=\"M386,320 Q368,365 380,415\" fill=\"none\" stroke=\"#5C5248\" stroke-width=\"18\" stroke-linecap=\"round\"/>\n      <path d=\"M380,415 L395,418\" fill=\"none\" stroke=\"#2D2822\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n\n      <!-- Front Leg (reaching toward front pedal) -->\n      <path d=\"M408,320 Q435,368 416,445\" fill=\"none\" stroke=\"#7A6E61\" stroke-width=\"19\" stroke-linecap=\"round\"/>\n      <path d=\"M416,445 L432,448\" fill=\"none\" stroke=\"#2D2822\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n\n      <!-- Left Arm (back/juggling side) -->\n      <g transform=\"translate(366,245)\">\n        <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"10 0 0; -8 0 0; 10 0 0\" dur=\"0.8s\" repeatCount=\"indefinite\"/>\n        <path d=\"M0,0 Q-28,-5 -40,-28\" fill=\"none\" stroke=\"#6E6256\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n        <circle cx=\"-40\" cy=\"-28\" r=\"8\" fill=\"#E8E1D5\" stroke=\"#2D2822\" stroke-width=\"1.5\"/>\n        <!-- Claws -->\n        <path d=\"M-45,-34 L-49,-40 M-40,-36 L-41,-42 M-35,-34 L-33,-40\" stroke=\"#2D2822\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      </g>\n\n      <!-- Torso / Body -->\n      <ellipse cx=\"398\" cy=\"285\" rx=\"40\" ry=\"50\" fill=\"#7D7063\" stroke=\"#2D2822\" stroke-width=\"2\"/>\n\n      <!-- Classic Giant Anteater White-Edged Black Shoulder Stripe -->\n      <path d=\"M362,258 C382,255 415,275 432,302 L422,315 C405,288 378,272 358,275 Z\" fill=\"#231F1C\"/>\n      <path d=\"M361,255 C382,252 418,273 435,300\" fill=\"none\" stroke=\"#F0EAE1\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n      <path d=\"M358,277 C378,274 405,290 421,317\" fill=\"none\" stroke=\"#F0EAE1\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n\n      <!-- Fluffy chest tuft -->\n      <ellipse cx=\"406\" cy=\"250\" rx=\"22\" ry=\"18\" fill=\"#8C7E70\"/>\n\n      <!-- Right Arm (front/juggling side) -->\n      <g transform=\"translate(428,248)\">\n        <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-10 0 0; 10 0 0; -10 0 0\" dur=\"0.8s\" begin=\"-0.4s\" repeatCount=\"indefinite\"/>\n        <path d=\"M0,0 Q30,-5 44,-30\" fill=\"none\" stroke=\"#8C7E70\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n        <circle cx=\"44\" cy=\"-30\" r=\"8\" fill=\"#E8E1D5\" stroke=\"#2D2822\" stroke-width=\"1.5\"/>\n        <!-- Claws -->\n        <path d=\"M39,-36 L36,-42 M44,-38 L44,-44 M49,-36 L52,-42\" stroke=\"#2D2822\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      </g>\n\n      <!-- Head & Long Snout -->\n      <g transform=\"translate(402,226)\">\n        <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-3 0 0; 3 0 0; -3 0 0\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n        <!-- Ear -->\n        <ellipse cx=\"-14\" cy=\"-16\" rx=\"7\" ry=\"10\" transform=\"rotate(-25 -14 -16)\" fill=\"#5C5248\" stroke=\"#2D2822\" stroke-width=\"1.5\"/>\n        <!-- Head base -->\n        <ellipse cx=\"0\" cy=\"-4\" rx=\"20\" ry=\"16\" fill=\"#7D7063\" stroke=\"#2D2822\" stroke-width=\"2\"/>\n        <!-- Long curved snout -->\n        <path d=\"M12,-14 C35,-12 68,-4 86,2 C88,3 88,8 85,9 C65,12 32,12 10,8 Z\" fill=\"#6E6256\" stroke=\"#2D2822\" stroke-width=\"2\"/>\n        <!-- Nose tip -->\n        <ellipse cx=\"86\" cy=\"5.5\" rx=\"3\" ry=\"4\" fill=\"#1F1A17\"/>\n        <!-- Flickering pink tongue -->\n        <path d=\"M88,6 Q102,4 112,10 Q100,9 88,8 Z\" fill=\"#FF6F91\">\n          <animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" dur=\"2.6s\" repeatCount=\"indefinite\"/>\n        </path>\n        <!-- Eye -->\n        <circle cx=\"14\" cy=\"-7\" r=\"3.5\" fill=\"#1A1A1A\"/>\n        <circle cx=\"15\" cy=\"-8\" r=\"1.1\" fill=\"#FFFFFF\"/>\n        <!-- Subtle blush/smile mark -->\n        <circle cx=\"6\" cy=\"2\" r=\"3\" fill=\"#E89A8E\" opacity=\"0.4\"/>\n      </g>\n    </g>\n\n    <!-- Front Pedal & Crank (rendered on top of wheel hub) -->\n    <g transform=\"translate(400,440)\">\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"360\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"34\" stroke=\"#7F8C8D\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n      <g transform=\"translate(0,34)\">\n        <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"-360\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n        <rect x=\"-13\" y=\"-4.5\" width=\"26\" height=\"9\" rx=\"3\" fill=\"#2C3E50\" stroke=\"#1B2631\" stroke-width=\"1\"/>\n      </g>\n    </g>\n  </g>\n\n  <!-- JUGGLING BOTTLES -->\n  <!-- Bottle 1 (Green) -->\n  <g>\n    <animateMotion dur=\"2.4s\" repeatCount=\"indefinite\" begin=\"0s\">\n      <mpath href=\"#jugglePath\"/>\n    </animateMotion>\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"360\" dur=\"1.2s\" repeatCount=\"indefinite\"/>\n      <use href=\"#bottleShape\" fill=\"url(#bottleGreen)\"/>\n    </g>\n  </g>\n\n  <!-- Bottle 2 (Amber) -->\n  <g>\n    <animateMotion dur=\"2.4s\" repeatCount=\"indefinite\" begin=\"-0.8s\">\n      <mpath href=\"#jugglePath\"/>\n    </animateMotion>\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"360\" dur=\"1.2s\" repeatCount=\"indefinite\"/>\n      <use href=\"#bottleShape\" fill=\"url(#bottleAmber)\"/>\n    </g>\n  </g>\n\n  <!-- Bottle 3 (Blue) -->\n  <g>\n    <animateMotion dur=\"2.4s\" repeatCount=\"indefinite\" begin=\"-1.6s\">\n      <mpath href=\"#jugglePath\"/>\n    </animateMotion>\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"360\" dur=\"1.2s\" repeatCount=\"indefinite\"/>\n      <use href=\"#bottleShape\" fill=\"url(#bottleBlue)\"/>\n    </g>\n  </g>\n</svg>\n"
+            }
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "commandcode-goat",
+        "model": "google/gemini-helium",
+        "usage": {
+          "input": 1232,
+          "output": 5866,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 422,
+          "totalTokens": 7098,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1797647774195,
+        "responseId": "gen_01MA62GGBEYP1Q09XHCYNT9WPM",
+        "rawStopReason": "completed",
+        "durationMs": 22997,
+        "thinkingLevel": "minimal"
+      }
+    },
+    {
+      "type": "message",
+      "id": "04e3a525",
+      "parentId": "a40cb0cd",
+      "timestamp": "2026-12-19T02:36:37.201Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_9170040029851669051|fc_1797647796643_ndkphiw2yjn",
+        "toolName": "write",
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully wrote to anteater-unicycle-juggling.svg"
+          }
+        ],
+        "isError": false,
+        "durationMs": 2,
+        "timestamp": 1797647797200
+      }
+    },
+    {
+      "type": "message",
+      "id": "3a914dc2",
+      "parentId": "04e3a525",
+      "timestamp": "2026-12-19T02:36:43.391Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Created `anteater-unicycle-juggling.svg` (800×600 animated SVG) featuring:\n\n- **Anteater**: Long curved snout with an occasional flickering tongue, white-edged black giant anteater shoulder stripe, waving bushy tail, balancing body sway, and bobbing arms.\n- **Unicycle**: Rotating spoked wheel, tire, and counter-rotated level pedals with a gently pulsing ground shadow.\n- **Juggling bottles**: Three glass bottles (green, amber, blue) spinning along a staggered `<animateMotion>` cascade arc above the anteater's hands.\n- **Scene**: Gradient sky with drifting clouds and a moving dashed road to suggest forward motion.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_1797647802572_m8vof81t5n8\"}"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "commandcode-goat",
+        "model": "google/gemini-helium",
+        "usage": {
+          "input": 7135,
+          "output": 159,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 14,
+          "totalTokens": 7294,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0,
+            "totalFromProvider": false
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1797647797203,
+        "responseId": "gen_01MA62H7AKF5REH9RF55KRDRKG",
+        "rawStopReason": "completed",
+        "durationMs": 6188,
+        "thinkingLevel": "minimal"
+      }
+    }
+  ],
+  "leafId": "3a914dc2",
+  "systemPrompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n- write: Create or overwrite files\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<model>\nYou are powered by the model Gemini Helium (id: google/gemini-helium, provider: commandcode-goat).\n</model>\n\n<cwd>\n/Users/andie/.local/share/anteater/runs/gemini-helium-commandcode-goat-20261219/gemini-helium-responses/runs/minimal/attempt-01/work\n</cwd>",
+  "tools": [
+    {
+      "name": "read",
+      "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to read (relative or absolute)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Line number to start reading from (1-indexed)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of lines to read"
+          }
+        }
+      }
+    },
+    {
+      "name": "write",
+      "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to write (relative or absolute)"
+          },
+          "content": {
+            "type": "string",
+            "description": "Content to write to the file"
+          }
+        }
+      }
+    },
+    {
+      "name": "edit",
+      "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path",
+          "edits"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to edit (relative or absolute)"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "oldText",
+                "newText"
+              ],
+              "properties": {
+                "oldText": {
+                  "type": "string",
+                  "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                },
+                "newText": {
+                  "type": "string",
+                  "description": "Replacement text for this targeted edit."
+                }
+              }
+            },
+            "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+          }
+        }
+      }
+    }
+  ]
+}

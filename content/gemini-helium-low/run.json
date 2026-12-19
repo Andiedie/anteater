@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "slug": "gemini-helium-low",
+  "name": "Gemini Helium",
+  "vendor": "Google",
+  "date": "2026-12-19T02:36:14.090Z",
+  "model_ids": [
+    "google/gemini-helium"
+  ],
+  "providers": [
+    "commandcode-goat"
+  ],
+  "reasoning": [
+    "low"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 29.232,
+    "request_seconds": 29.117,
+    "average_tps": 210.08,
+    "tool_calls": 1,
+    "tool_breakdown": {
+      "write": 1
+    },
+    "assistant_turns": 2,
+    "errors": 0,
+    "tool_errors": 0,
+    "tokens": {
+      "input": 8439,
+      "output": 6117,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 379,
+      "totalTokens": 14556
+    },
+    "recorded_cost_usd": 0,
+    "cost_usd": null
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/gemini-helium-low.html",
+    "snapshot_url": "./sessions/gemini-helium-low.json",
+    "session_sha256": "6f27d4182eaff9fd08e3b03a05ddde7bdf8ad7c61ec408955cfe002caee2a975",
+    "export_sha256": "b2f783f92234300a15e230aac1bbfdd108f84846dae3bd5bb263cf6a7148498e",
+    "session_id": "01a28c28-3183-7609-b0d7-fdd0c08c5bf3",
+    "imported_at": "2026-12-19T02:43:54.029753+00:00",
+    "artwork_sha256": "cb186ac5eb032ef82056a422a78a3736ebe89904005d792623a54acd3807b16b"
+  },
+  "response_model_ids": [
+    "google/gemini-helium"
+  ]
+}

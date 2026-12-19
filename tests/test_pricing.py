@@ -225,6 +225,24 @@ def check():
         candidate = deepcopy(recorded)
         candidate['metrics'].update(cost_usd=999, recorded_cost_usd=999)
         assert pricing.display_price(candidate, actual)['amount_usd'] == expected
+    helium = actual['models'].get('gemini-helium')
+    assert helium is not None, 'Gemini Helium needs an official price profile'
+    assert helium['vendor'] == 'Google' and helium['source_url'] == 'https://aistudio.google.com/docs/pricing#gemini-helium'
+    assert helium['rates_per_million'] == {'input': 1.5, 'output': 7.5, 'cacheRead': .075, 'cacheWrite': None, 'reasoning': None}
+    assert helium['input_threshold'] is None and helium['conditions'] == []
+    assert helium['source_checked_at'] == '2026-12-19'
+    for level, expected in [('minimal', .057738), ('low', .058536), ('medium', .172173075),
+                            ('high', .4452333), ('xhigh', .59507385)]:
+        recorded = json.loads((content / f'gemini-helium-{level}' / 'run.json').read_text())
+        quoted = pricing.display_price(recorded, actual)
+        assert quoted['basis'] == 'official' and quoted['checked_at'] == '2026-12-19'
+        assert quoted['amount_usd'] == expected and not quoted['conditions']
+        candidate = deepcopy(recorded)
+        candidate['metrics'].update(cost_usd=999, recorded_cost_usd=999)
+        assert pricing.display_price(candidate, actual)['amount_usd'] == expected
+    for identifier in ('gemini-helium', 'google/gemini-helium'):
+        assert pricing.find_price({'model_ids': [identifier], 'vendor': 'Google'}, actual)['model_id'] == 'gemini-helium'
+    assert pricing.find_price({'model_ids': ['google/gemini-helium-preview'], 'vendor': 'Google'}, actual) is None
     truncated = json.loads((content / 'gemini-4-hydrogen-xhigh' / 'run.json').read_text())
     assert 'metrics' not in truncated and 'output_budget_per_request' not in truncated
     assert truncated['failure']['status'] == 'Output truncated'

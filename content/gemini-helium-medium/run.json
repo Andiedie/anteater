@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "slug": "gemini-helium-medium",
+  "name": "Gemini Helium",
+  "vendor": "Google",
+  "date": "2026-12-19T02:36:14.091Z",
+  "model_ids": [
+    "google/gemini-helium"
+  ],
+  "providers": [
+    "commandcode-goat"
+  ],
+  "reasoning": [
+    "medium"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 72.959,
+    "request_seconds": 72.844,
+    "average_tps": 251.04,
+    "tool_calls": 2,
+    "tool_breakdown": {
+      "edit": 1,
+      "write": 1
+    },
+    "assistant_turns": 3,
+    "errors": 0,
+    "tool_errors": 0,
+    "tokens": {
+      "input": 22534,
+      "output": 18287,
+      "cacheRead": 16261,
+      "cacheWrite": 0,
+      "reasoning": 5758,
+      "totalTokens": 57082
+    },
+    "recorded_cost_usd": 0,
+    "cost_usd": null
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/gemini-helium-medium.html",
+    "snapshot_url": "./sessions/gemini-helium-medium.json",
+    "session_sha256": "323f272191fa257f26b29a758eb4a257308753016fe71af56fdff8edb96505f3",
+    "export_sha256": "09db9dabfe1035830f7d817b5a0961f26d65441c77caec7f8108bd95f99a6edd",
+    "session_id": "01a28c28-3183-700c-a0ac-509e28136640",
+    "imported_at": "2026-12-19T02:43:54.036830+00:00",
+    "artwork_sha256": "54ca85b10898c593e24634fc76cf7aeed60ab423c4db1fc4b56a91432751384f"
+  },
+  "response_model_ids": [
+    "google/gemini-helium"
+  ]
+}

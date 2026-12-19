@@ -270,6 +270,12 @@ def check():
             'DeepSeek V4.1 Flash 1214': {f'deepseek-v4.1-flash-1214-{level}' for level in ('off', 'low', 'high', 'max')},
         }
         assert 'DeepSeek V4.1 Flash 0910</a>' in page
+        helium = [run for run in catalog if run['name'] == 'Gemini Helium']
+        assert {run['slug'] for run in helium} == {f'gemini-helium-{level}' for level in ('minimal', 'low', 'medium', 'high', 'xhigh')}
+        for run in helium:
+            assert run['vendor'] == 'Google' and run['model_ids'] == ['google/gemini-helium']
+            assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
+            assert not run.get('output_budget_per_request')
         minimax = [run for run in catalog if run['name'] == 'MiniMax M3.1 Flash']
         assert {run['slug'] for run in minimax} == {f'minimax-m3.1-flash-{level}' for level in ('low', 'medium', 'high', 'xhigh', 'max')}
         for run in minimax:
@@ -330,6 +336,11 @@ def check():
                 assert run['model_release_date'] == '2026-12-14'
                 assert run['price']['basis'] == 'official'
                 assert run['price']['conditions'][0]['kind'] == 'off_peak'
+            if run['name'] == 'Gemini Helium':
+                assert run['model_ids'] == ['google/gemini-helium']
+                assert run['response_model_ids'] == ['google/gemini-helium']
+                assert run['model_release_date'] == '2026-12-18'
+                assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-19'
         for run in public:
             assert 'providers' not in run
             affected = run.get('outcome') == 'no_artwork' or run.get('follow_up_count') or run.get('metrics', {}).get('errors') or run.get('metrics', {}).get('tool_errors')
