@@ -276,6 +276,15 @@ def check():
             assert run['vendor'] == 'Google' and run['model_ids'] == ['google/gemini-helium']
             assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
             assert not run.get('output_budget_per_request')
+        for name, prefix, model_id in (('Claude Opus 5.6', 'claude-opus-5.6', 'magpie-dmit/claude/claude-opus-5-6'),
+                                       ('Claude Sonnet 5.6', 'claude-sonnet-5.6', 'magpie-dmit/claude/claude-sonnet-5-6')):
+            runs56 = [run for run in catalog if run['name'] == name]
+            assert {run['slug'] for run in runs56} == {f'{prefix}-{level}' for level in ('low', 'medium', 'high', 'xhigh', 'max')}
+            for run in runs56:
+                assert run['vendor'] == 'Anthropic' and run['model_ids'] == [model_id]
+                assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
+                assert not run.get('output_budget_per_request')
+        assert next(run for run in catalog if run['slug'] == 'claude-opus-5.6-max').get('outcome') == 'no_artwork'
         minimax = [run for run in catalog if run['name'] == 'MiniMax M3.1 Flash']
         assert {run['slug'] for run in minimax} == {f'minimax-m3.1-flash-{level}' for level in ('low', 'medium', 'high', 'xhigh', 'max')}
         for run in minimax:
@@ -341,6 +350,13 @@ def check():
                 assert run['response_model_ids'] == ['google/gemini-helium']
                 assert run['model_release_date'] == '2026-12-18'
                 assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-19'
+            if run['name'] in ('Claude Opus 5.6', 'Claude Sonnet 5.6'):
+                expected_id = 'magpie-dmit/claude/claude-opus-5-6' if run['name'] == 'Claude Opus 5.6' else 'magpie-dmit/claude/claude-sonnet-5-6'
+                assert run['model_ids'] == [expected_id]
+                if run.get('outcome') != 'no_artwork':
+                    assert run['response_model_ids'] == [expected_id]
+                assert run['model_release_date'] == '2026-12-21'
+                assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-22'
         for run in public:
             assert 'providers' not in run
             affected = run.get('outcome') == 'no_artwork' or run.get('follow_up_count') or run.get('metrics', {}).get('errors') or run.get('metrics', {}).get('tool_errors')

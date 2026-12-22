@@ -1551,6 +1551,52 @@
       },
       "conditions": [],
       "source_checked_at": "2026-12-19"
+    },
+    "claude-opus-5-6": {
+      "vendor": "Anthropic",
+      "source_kind": "official",
+      "source": "Anthropic",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "aliases": [
+        "magpie-dmit/claude/claude-opus-5-6"
+      ],
+      "rates_per_million": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 8.0,
+        "reasoning": null
+      },
+      "cache_write_ttl_seconds": 3600,
+      "input_threshold": null,
+      "rate_note": {
+        "en": "Standard global Claude API rates; cache-write quote is for 1 hour (the reviewed runs recorded 1-hour cache creation). Output includes reasoning. Prompts are within the flat 1M context window.",
+        "zh": "Claude API 标准全球价格；缓存写入单价对应 1 小时（所核验测试均报告 1 小时缓存创建）。输出包含思考。整个 1M 上下文窗口按同一费率计费。"
+      },
+      "source_checked_at": "2026-12-22"
+    },
+    "claude-sonnet-5-6": {
+      "vendor": "Anthropic",
+      "source_kind": "official",
+      "source": "Anthropic",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "aliases": [
+        "magpie-dmit/claude/claude-sonnet-5-6"
+      ],
+      "rates_per_million": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 4.0,
+        "reasoning": null
+      },
+      "cache_write_ttl_seconds": 3600,
+      "input_threshold": null,
+      "rate_note": {
+        "en": "Standard global Claude API rates; cache-write quote is for 1 hour (the reviewed runs recorded 1-hour cache creation). Output includes reasoning. Prompts are within the flat 1M context window.",
+        "zh": "Claude API 标准全球价格；缓存写入单价对应 1 小时（所核验测试均报告 1 小时缓存创建）。输出包含思考。整个 1M 上下文窗口按同一费率计费。"
+      },
+      "source_checked_at": "2026-12-22"
     }
   },
   "runs": {
@@ -3079,6 +3125,102 @@
           "cacheWrite": 0
         }
       ]
+    },
+    "claude-opus-5.6-low": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "02eea10094b2037dfc245805217511ee404b9560122db571d232a74ba7d37519",
+        "export_sha256": "f9347a0d1e702fb2db40db42968e2adfb37c832549133d421391808242ba0016"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-opus-5.6-medium": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "e161865c2da4707e5394135d061321c91f1e774e03f20741ee051228cc690f06",
+        "export_sha256": "60170d45feb0b3e30cbcb686f5dc0ddb0cb0a4c2d885888b6cff9776f985eabb"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-opus-5.6-high": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "3bd16abfd9976cc0844fca441e4cb0d4fff092f0959643f10d0dbbf63f350e08",
+        "export_sha256": "4b2cd077e709e5a84a3079b0ae69dde5a5afdb41d988f18dd9af4239b7165b0f"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-opus-5.6-xhigh": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "6fa951f2afd02ff87544c10cde120e565d87161c36639bcd38523fa12022e17c",
+        "export_sha256": "65055a3c267fdbbb3bd93df7f857e308f67d092b6d2a10e5184b00a87a892d43"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-opus-5.6-max": {
+      "source": {
+        "kind": "local",
+        "session_id": "01a29b58-2888-77ee-9428-cdca882be080",
+        "session_sha256": "f2006decc3159ec5dd87c0434a3f30bc9317678ad90f7e8a861cc0e6aab6af79",
+        "export_sha256": "994f26a44461df8c2346db189b790e7992f7603c07eb95135d041dec4edfc658"
+      },
+      "cache_write_ttl_seconds": 3600,
+      "tokens": {
+        "input": 2,
+        "output": 128000,
+        "cacheRead": 2976,
+        "cacheWrite": 3101,
+        "reasoning": 128000,
+        "totalTokens": 134079
+      },
+      "usage_evidence": {
+        "kind": "native_anthropic_messages_stream",
+        "response_id": "msg_011CiFtYaWWitwKxaN65oQMg",
+        "stop_reason": "max_tokens",
+        "response_sha256": "0ab29795cf8523330b255b237b1c39d50fe25414030292aaaf817daf31dc3394",
+        "note": "Native stream reports output_tokens 128000 with thinking_tokens 128000 and cache_creation ephemeral_1h 3101; Pi usage matches. No tester-selected ceiling was sent."
+      }
+    },
+    "claude-sonnet-5.6-low": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "a5cd66cbdc3c02d564653199eeb7b636c4a98f1aa095db6b8b82af90cf08c3bc",
+        "export_sha256": "21db58fbffdcf36ef1f34a0cb12936e88ed2d926f3c3e1b8f5d6bc358a2ee8b8"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-sonnet-5.6-medium": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "3780cf3507e631651f4532ca0875df16972f5db0751cc4b7565587812d808d1e",
+        "export_sha256": "27e5ef1900e384c51d448efb84d5fd1adaa6eac5376141bd0a158c211d763b59"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-sonnet-5.6-high": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "4af35c9107a7ff9cd23266c1b05997e6b77d7433680bae73f79e34301133653d",
+        "export_sha256": "9ff9efb885dd4159edf14836c1cb434b556cf3a0a450d1c895da922090c18dcc"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-sonnet-5.6-xhigh": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "a91ee5b276e3f207220ec5ae088a82656e0cd9056f0456f60590a22425c87794",
+        "export_sha256": "4695b06f197ea6a464e87288c1d05281d17d2612388f775f438649459e6baa89"
+      },
+      "cache_write_ttl_seconds": 3600
+    },
+    "claude-sonnet-5.6-max": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "f4ad0f79e21457c4e4f706c47b0722de544e6af9f3a3421f11691f52c2f185b9",
+        "export_sha256": "a023588d9a663285d4b70255613bf1ca2b829d490447143852bd4424b2981201"
+      },
+      "cache_write_ttl_seconds": 3600
     }
   }
 }

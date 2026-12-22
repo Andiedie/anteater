@@ -1,0 +1,385 @@
+{
+  "header": {
+    "type": "session",
+    "version": 3,
+    "id": "01a29b58-2845-770e-84ae-b37707a15019",
+    "timestamp": "2026-12-22T01:22:55.686Z",
+    "cwd": "/Users/andie/.local/share/anteater/runs/claude56-magpie-20261222/claude-opus-5.6/runs/high/attempt-01/work"
+  },
+  "entries": [
+    {
+      "type": "model_change",
+      "id": "49d6eecf",
+      "parentId": null,
+      "timestamp": "2026-12-22T01:22:55.687Z",
+      "provider": "magpie",
+      "modelId": "magpie-dmit/claude/claude-opus-5-6"
+    },
+    {
+      "type": "thinking_level_change",
+      "id": "69843bae",
+      "parentId": "49d6eecf",
+      "timestamp": "2026-12-22T01:22:55.687Z",
+      "thinkingLevel": "high"
+    },
+    {
+      "type": "custom",
+      "customType": "anteater-benchmark-policy",
+      "data": {
+        "model": "magpie-dmit/claude/claude-opus-5-6",
+        "level": "high",
+        "outputBudgetPolicy": "No tester-selected output or reasoning token budget; omit all ceiling fields from serialized requests.",
+        "tools": [
+          "read",
+          "write",
+          "edit"
+        ],
+        "retries": false,
+        "providerRetries": 0,
+        "compaction": false,
+        "cacheWarming": false,
+        "publicationApproved": true,
+        "invocation": "Pi 1.10.0 SDK; original prompt; isolated agent and session directories"
+      },
+      "id": "f6661ef6",
+      "parentId": "69843bae",
+      "timestamp": "2026-12-22T01:22:55.702Z"
+    },
+    {
+      "type": "message",
+      "id": "fa4e3aa7",
+      "parentId": "f6661ef6",
+      "timestamp": "2026-12-22T01:22:55.707Z",
+      "message": {
+        "role": "system",
+        "content": "",
+        "sections": {
+          "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+          "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n\nAdditional tools may be available.\n</tools>",
+          "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+          "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+          "model": "<model>\nYou are powered by the model Claude Opus 5.6 · Claude Code · magpie@dmit (id: magpie-dmit/claude/claude-opus-5-6, provider: magpie).\n</model>",
+          "cwd": "<cwd>\n/Users/andie/.local/share/anteater/runs/claude56-magpie-20261222/claude-opus-5.6/runs/high/attempt-01/work\n</cwd>"
+        },
+        "timestamp": 1797902575706,
+        "toolsAdded": [
+          {
+            "name": "read",
+            "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to read (relative or absolute)"
+                },
+                "offset": {
+                  "type": "number",
+                  "description": "Line number to start reading from (1-indexed)"
+                },
+                "limit": {
+                  "type": "number",
+                  "description": "Maximum number of lines to read"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          },
+          {
+            "name": "write",
+            "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path",
+                "content"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to write (relative or absolute)"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Content to write to the file"
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          },
+          {
+            "name": "edit",
+            "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "path",
+                "edits"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to the file to edit (relative or absolute)"
+                },
+                "edits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "oldText",
+                      "newText"
+                    ],
+                    "properties": {
+                      "oldText": {
+                        "type": "string",
+                        "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                      },
+                      "newText": {
+                        "type": "string",
+                        "description": "Replacement text for this targeted edit."
+                      }
+                    }
+                  },
+                  "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+                }
+              }
+            },
+            "constrainedSampling": {
+              "type": "json_schema",
+              "strict": "prefer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "id": "9541e445",
+      "parentId": "fa4e3aa7",
+      "timestamp": "2026-12-22T01:22:55.707Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Generate an animated SVG of an anteater riding a unicycle while juggling bottles."
+          }
+        ],
+        "timestamp": 1797902575706
+      }
+    },
+    {
+      "type": "message",
+      "id": "b0f720df",
+      "parentId": "9541e445",
+      "timestamp": "2026-12-22T01:25:36.419Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm going to write the animated SVG as a file in the working directory, and I've noticed the system prompt gives two different directories, so I'll use a relative path, \"anteater.svg\", to avoid that conflict. Now I'm starting to design the canvas at 800x800 and working out where the ground line goes.\n\nStill working out the SVG geometry and motion: the ground sits at y=700, the wheel is centered at (400,600) with radius 90, and the seat and fork line up above it. I'm planning the scrolling ground and rotating wheel, with the pedal legs following a simple inverse-kinematics setup from the hip to the crank.\n\nStill working out the leg keyframes, positioning each pedal on the crank circle and the ankle just offset from it.\n\nStill computing the leg keyframes, working through the knee positions at each pedal angle from the hip to the ankle.\n\nStill computing the knee positions, working through the remaining pedal angles from 120 degrees onward.\n\nStill computing the knee positions, working through the remaining pedal angles from 150 degrees up to 180.\n\nStill computing the knee positions, now for the pedal angles from 210 through 270 degrees.\n\nStill computing the knee positions for the last pedal angles, working through the leg keyframes from 300 to 330 degrees.\n\nStill writing the SVG code...\n\nStill sketching the figure: the rider's arms need to clear the snout, so I'm weighing whether the hands should sit out to either side with the bottles arcing overhead.\n\nWorking out where the juggling bottles can arc without hitting the snout, I'm checking the parabola's height near the right hand and keeping the snout tip short enough to leave clearance.\n\nI'm adjusting the arm positions so the hands sit wide on either side at (235,340) and (625,340), which keeps the juggling arc clear of the snout tip near (550,230).\n\nStill working out the juggling pattern, planning a three-ball cascade where each bottle is thrown from inside and caught outside, with both hands moving symmetrically.\n\nStill working out the juggling: I'm deciding whether to use three bottles in a cascade, with the hands moving symmetrically and the throws crossing above the head.\n\nI'm settling on the juggling geometry now: the bottles will be thrown from just inside each hand and caught just outside, which keeps the arc mostly above the head. I'm checking the clearance again and nudging the snout tip slightly so the bottles pass in front of it without a real collision.\n\nStill working out the juggling timing: I'm using a three-bottle cascade with a one-second-ish hand period, and I'm splitting each bottle's motion into separate horizontal and vertical tracks so the arc can follow a parabola.\n\nStill working out the juggling timing: I'm setting each bottle to carry from the outside back to the inside over 0.6 seconds, with a small dip of about 45 pixels so the catch absorbs the speed, and the hand moves down then back up while the other half of the period runs empty.\n\nStill working out the hand motion for the juggling: the right hand dips down to about y=385 while carrying a bottle inward, then rises back up on the return, and the left hand does the same half a cycle later.\n\nNow I'm settling the hand path for the juggling: the right hand cycles from its start point out to the far side and back, dipping down while it carries a bottle inward.\n\nI'm sketching the arm paths as simple quadratic curves from the shoulder to each hand, which should look fine for a cartoon. The bottle and hand tracks use nested groups so their positions stay exact, and the arm curve only drifts a few pixels, hidden under the hand.\n\nNow I'm placing the near arm so it swings back to the left across the body, in front of the torso, with the far arm reaching forward behind it. The arm lengths work out to about 180 pixels from the near shoulder and 200 from the far one, and the pale forelegs with a dark wrist band should stand out against the stripes.\n\nStill writing the SVG body path, shaping the tail and torso outlines.\n\nStill writing the SVG body path, now the head and the stripe along the torso.\n\nStill writing the SVG body details, now the shaggy back and mane, and I'm weighing a small red fez on the head, sitting just above the ear.\n\nStill working out the rider's layering: the far leg and wheel go down first, then the seat and body, with the near leg and head over them, and the bottles and hands drawn last so they sit in front.\n\nStill laying out the rider's group: the bottles and hands go in front of the head, and the whole upper body will rock gently about the hub, with the legs and cranks moving along with it.\n\nStill writing the SVG background: a warm dusk sky gradient, a sun, slow-scrolling hills, clouds, and a ground strip with dashes and tufts.\n\nStill writing the SVG background, and I'm checking the hill path's end so it joins cleanly when the copies repeat.\n\nStill writing the SVG code...\n\nStill writing the SVG code...\n\nStill writing the SVG animation code...\n\nStill writing the SVG animation code...\n\nStill writing the SVG code...\n\nI can't render the SVG here, since the read tool only opens PNGs, so I'll note that it's unverified.\n\n",
+            "thinkingSignature": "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"
+          },
+          {
+            "type": "toolCall",
+            "id": "toolu_013k2GaL27HEB73APtSq3VCC",
+            "name": "write",
+            "arguments": {
+              "path": "anteater.svg",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 800 760\" role=\"img\" aria-labelledby=\"t d\">\n  <title id=\"t\">Anteater juggling bottles on a unicycle</title>\n  <desc id=\"d\">A giant anteater in a red fez pedals a unicycle along a savanna road while juggling three glass bottles.</desc>\n\n  <defs>\n    <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7cc6e8\"/>\n      <stop offset=\".55\" stop-color=\"#fde3b0\"/>\n      <stop offset=\"1\" stop-color=\"#fbc38a\"/>\n    </linearGradient>\n    <linearGradient id=\"fur\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#8d7767\"/>\n      <stop offset=\"1\" stop-color=\"#6a574b\"/>\n    </linearGradient>\n    <linearGradient id=\"tailFur\" x1=\"1\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#735f52\"/>\n      <stop offset=\"1\" stop-color=\"#43352d\"/>\n    </linearGradient>\n\n    <clipPath id=\"bodyClip\">\n      <path d=\"M345 430C332 370 345 300 380 250L455 262C474 320 462 392 437 434C412 452 365 452 345 430Z\"/>\n    </clipPath>\n\n    <!-- Bottle: origin is the grip / spin centre; glass colour comes from currentColor -->\n    <g id=\"bottle\">\n      <path d=\"M-5 -34V-20C-5 -13 -12 -11 -12 -2V29Q-12 34 -7 34H7Q12 34 12 29V-2C12 -11 5 -13 5 -20V-34Z\" fill=\"currentColor\" stroke=\"#2b2320\" stroke-opacity=\".55\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n      <rect x=\"-6.500\" y=\"-40\" width=\"13\" height=\"8\" rx=\"2\" fill=\"#d9a066\" stroke=\"#7a4f27\" stroke-width=\"1.500\"/>\n      <rect x=\"-11\" y=\"5\" width=\"22\" height=\"17\" fill=\"#fff6df\"/>\n      <path d=\"M-6 11H6M-4 16H4\" stroke=\"#b5523b\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      <path d=\"M-7.500 0V3M-7.500 25V29M-2 -29V-20\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"2.500\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g id=\"hand\">\n      <circle r=\"14\" fill=\"#e6d5b8\" stroke=\"#4a3a31\" stroke-width=\"2.500\"/>\n      <path d=\"M-8 -7Q1 -12 10 -7M-9 0Q1 -4 12 0M-8 7Q1 4 10 7\" fill=\"none\" stroke=\"#3a2d26\" stroke-width=\"3.500\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g id=\"foot\">\n      <rect x=\"-9\" y=\"13\" width=\"30\" height=\"7\" rx=\"3\" fill=\"#2f3440\"/>\n      <path d=\"M-15 -6C-17 6 -15 13 -8 13H25C32 13 31 3 22 1C14 -1 12 -8 8 -12Z\" stroke=\"#33271f\" stroke-width=\"2.500\" stroke-linejoin=\"round\"/>\n      <path d=\"M24 4L35 11M19 6L29 13\" stroke=\"#f3e8d2\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n\n    <path id=\"hillA\" d=\"M0 560C100 500 200 500 300 555S700 620 801 560V700H0Z\"/>\n    <path id=\"hillB\" d=\"M0 620C90 580 180 585 280 615S690 660 801 620V700H0Z\"/>\n\n    <g id=\"acacia\">\n      <path d=\"M0 0C2 -30 -4 -45 -18 -62M0 -30C4 -46 12 -54 24 -62\" fill=\"none\" stroke=\"#5b4030\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n      <path d=\"M-58 -60C-50 -84 -15 -88 2 -84C28 -92 60 -80 64 -60C40 -54 -30 -54 -58 -60Z\" fill=\"#5f7f3c\"/>\n    </g>\n\n    <!-- Ground tile is half a wheel circumference wide, so the wheel does not slip -->\n    <g id=\"road\">\n      <rect x=\"20\" y=\"722\" width=\"110\" height=\"7\" rx=\"3.500\" fill=\"#f6dfae\"/>\n      <ellipse cx=\"180\" cy=\"706\" rx=\"7\" ry=\"3\" fill=\"#9a6b43\"/>\n      <ellipse cx=\"225\" cy=\"744\" rx=\"10\" ry=\"4\" fill=\"#9a6b43\"/>\n      <ellipse cx=\"60\" cy=\"745\" rx=\"5\" ry=\"2.500\" fill=\"#9a6b43\"/>\n      <path d=\"M240 692Q236 678 228 672M243 692Q243 674 244 666M246 692Q250 680 259 674\" fill=\"none\" stroke=\"#77893b\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    </g>\n  </defs>\n\n  <!-- ===== Background ===== -->\n  <rect width=\"800\" height=\"760\" fill=\"url(#sky)\"/>\n  <circle cx=\"650\" cy=\"470\" r=\"80\" fill=\"#fff1c4\" opacity=\".45\"/>\n  <circle cx=\"650\" cy=\"470\" r=\"58\" fill=\"#ffe08a\"/>\n\n  <g fill=\"#fff\" opacity=\".8\">\n    <g>\n      <path d=\"M60 130a24 24 0 0 1 40 -18a32 32 0 0 1 58 6a20 20 0 0 1 12 38H70a18 18 0 0 1 -10 -26Z\"/>\n      <path d=\"M660 90a18 18 0 0 1 30 -14a26 26 0 0 1 46 5a16 16 0 0 1 8 30H668a14 14 0 0 1 -8 -21Z\"/>\n      <path d=\"M860 130a24 24 0 0 1 40 -18a32 32 0 0 1 58 6a20 20 0 0 1 12 38H870a18 18 0 0 1 -10 -26Z\"/>\n      <path d=\"M1460 90a18 18 0 0 1 30 -14a26 26 0 0 1 46 5a16 16 0 0 1 8 30H1468a14 14 0 0 1 -8 -21Z\"/>\n      <animateTransform attributeName=\"transform\" type=\"translate\" from=\"0 0\" to=\"-800 0\" dur=\"60s\" repeatCount=\"indefinite\"/>\n    </g>\n  </g>\n\n  <g fill=\"#c9a765\">\n    <use xlink:href=\"#hillA\" href=\"#hillA\"/>\n    <use xlink:href=\"#hillA\" href=\"#hillA\" x=\"800\"/>\n    <animateTransform attributeName=\"transform\" type=\"translate\" from=\"0 0\" to=\"-800 0\" dur=\"28s\" repeatCount=\"indefinite\"/>\n  </g>\n  <g fill=\"#a99a4e\">\n    <use xlink:href=\"#acacia\" href=\"#acacia\" x=\"130\" y=\"600\"/>\n    <use xlink:href=\"#acacia\" href=\"#acacia\" x=\"610\" y=\"645\"/>\n    <use xlink:href=\"#acacia\" href=\"#acacia\" x=\"930\" y=\"600\"/>\n    <use xlink:href=\"#acacia\" href=\"#acacia\" x=\"1410\" y=\"645\"/>\n    <use xlink:href=\"#hillB\" href=\"#hillB\"/>\n    <use xlink:href=\"#hillB\" href=\"#hillB\" x=\"800\"/>\n    <animateTransform attributeName=\"transform\" type=\"translate\" from=\"0 0\" to=\"-800 0\" dur=\"12s\" repeatCount=\"indefinite\"/>\n  </g>\n\n  <rect y=\"690\" width=\"800\" height=\"70\" fill=\"#c98f5a\"/>\n  <rect y=\"690\" width=\"800\" height=\"4\" fill=\"#8f5f38\"/>\n  <g>\n    <use xlink:href=\"#road\" href=\"#road\"/>\n    <use xlink:href=\"#road\" href=\"#road\" x=\"282.740\"/>\n    <use xlink:href=\"#road\" href=\"#road\" x=\"565.490\"/>\n    <use xlink:href=\"#road\" href=\"#road\" x=\"848.230\"/>\n    <animateTransform attributeName=\"transform\" type=\"translate\" from=\"0 0\" to=\"-282.740 0\" dur=\"1s\" repeatCount=\"indefinite\"/>\n  </g>\n\n  <ellipse cx=\"400\" cy=\"694\" rx=\"95\" ry=\"8\" fill=\"#3b2415\" opacity=\".35\"/>\n\n  <!-- ===== Rider + unicycle, rocking gently about the hub ===== -->\n  <g>\n    <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-1.5 400 600;1.5 400 600;-1.5 400 600\" dur=\"2.400s\" calcMode=\"spline\" keyTimes=\"0;.5;1\" keySplines=\".45 0 .55 1;.45 0 .55 1\" repeatCount=\"indefinite\"/>\n\n    <!-- Tail -->\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-4 365 420;5 365 420;-4 365 420\" dur=\"1.800s\" calcMode=\"spline\" keyTimes=\"0;.5;1\" keySplines=\".45 0 .55 1;.45 0 .55 1\" repeatCount=\"indefinite\"/>\n      <path d=\"M372 388C320 392 262 414 205 424C140 434 92 478 74 560L98 536L96 578L124 540L128 584L156 538L166 578L190 530L204 566L226 516L244 548L262 500L284 524L298 482L320 500L336 464L378 446Z\" fill=\"url(#tailFur)\" stroke=\"#33271f\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M340 415C270 430 190 440 120 500M335 432C270 450 210 465 150 515M325 448C280 462 240 480 205 510\" fill=\"none\" stroke=\"#a08a78\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/>\n    </g>\n\n    <!-- Far arm (reaches forward) -->\n    <g fill=\"none\" stroke-linecap=\"round\">\n      <path d=\"M438 300Q530 395 605 340\" stroke=\"#33271f\" stroke-width=\"29\">\n        <animate attributeName=\"d\" dur=\"1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.25;.5;.75;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"M438 300Q530 395 605 340;M438 300Q530 385 622.500 318;M438 300Q530 395 640 340;M438 300Q530 425 622.500 385;M438 300Q530 395 605 340\"/>\n      </path>\n      <path d=\"M438 300Q530 395 605 340\" stroke=\"#c4b092\" stroke-width=\"24\">\n        <animate attributeName=\"d\" dur=\"1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.25;.5;.75;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"M438 300Q530 395 605 340;M438 300Q530 385 622.500 318;M438 300Q530 395 640 340;M438 300Q530 425 622.500 385;M438 300Q530 395 605 340\"/>\n      </path>\n    </g>\n\n    <!-- Far crank, leg and foot (half a turn behind the near side) -->\n    <path d=\"M400 600V638\" stroke=\"#7d8594\" stroke-width=\"8\" stroke-linecap=\"round\">\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 400 600\" to=\"360 400 600\" dur=\"2s\" repeatCount=\"indefinite\"/>\n    </path>\n    <path d=\"M392 425L426.500 524.200L394 624\" fill=\"none\" stroke=\"#4b3c33\" stroke-width=\"32\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      <animate attributeName=\"d\" dur=\"2s\" begin=\"-1s\" repeatCount=\"indefinite\" values=\"M392 425L478.100 485.100L394 548;M392 425L483.900 475.700L413 553.100;M392 425L482.700 478L426.900 567;M392 425L474.500 490L432 586;M392 425L459.800 505.300L426.900 605;M392 425L441.300 517.800L413 618.900;M392 425L426.500 524.200L394 624;M392 425L422.800 525.400L375 618.900;M392 425L427.700 523.800L361.100 605;M392 425L437.400 519.700L356 586;M392 425L450.600 512.100L361.100 567;M392 425L465.600 499.900L375 553.100;M392 425L478.100 485.100L394 548\"/>\n    </path>\n    <g transform=\"translate(394 624)\" fill=\"#4b3c33\">\n      <use xlink:href=\"#foot\" href=\"#foot\"/>\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"2s\" begin=\"-1s\" repeatCount=\"indefinite\" values=\"394 548;413 553.100;426.900 567;432 586;426.900 605;413 618.900;394 624;375 618.900;361.100 605;356 586;361.100 567;375 553.100;394 548\"/>\n    </g>\n\n    <!-- Wheel -->\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 400 600\" to=\"360 400 600\" dur=\"2s\" repeatCount=\"indefinite\"/>\n      <path d=\"M400 526V674M326 600H474M347.700 547.700L452.300 652.300M452.300 547.700L347.700 652.300M371.700 531.600L428.300 668.400M428.300 531.600L371.700 668.400M331.600 571.700L468.400 628.300M331.600 628.300L468.400 571.700\" stroke=\"#e8edf2\" stroke-width=\"2.500\"/>\n      <circle cx=\"400\" cy=\"600\" r=\"83\" fill=\"none\" stroke=\"#2b2d36\" stroke-width=\"14\"/>\n      <circle cx=\"400\" cy=\"600\" r=\"74\" fill=\"none\" stroke=\"#cfd6de\" stroke-width=\"5\"/>\n      <circle cx=\"400\" cy=\"600\" r=\"83\" fill=\"none\" stroke=\"#565b69\" stroke-width=\"3\" stroke-dasharray=\"5 8.037\"/>\n      <circle cx=\"400\" cy=\"543\" r=\"6\" fill=\"#ff8a3c\"/>\n      <circle cx=\"400\" cy=\"657\" r=\"6\" fill=\"#ffd34d\"/>\n    </g>\n\n    <!-- Frame and saddle -->\n    <path d=\"M400 455V500M400 600L389 515Q389 500 400 500Q411 500 411 515Z\" fill=\"none\" stroke=\"#c8322f\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <path d=\"M338 436Q342 462 385 461H425Q458 460 462 438Q400 452 338 436Z\" fill=\"#2f2a33\" stroke=\"#17141a\" stroke-width=\"2.500\" stroke-linejoin=\"round\"/>\n\n    <!-- Body -->\n    <path d=\"M380 250L364 262L368 276L352 288L357 304L342 318L348 334L335 350L343 366L333 384L342 398L336 414L345 430C365 452 412 452 437 434C462 392 474 320 455 262Z\" fill=\"url(#fur)\" stroke=\"#33271f\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <g clip-path=\"url(#bodyClip)\">\n      <path d=\"M462 250C440 300 395 345 330 392C400 380 452 352 478 318Z\" fill=\"#241c19\" stroke=\"#f3e8d2\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    </g>\n    <path d=\"M362 402Q366 414 374 422M385 398Q388 412 396 420M412 392Q413 405 418 414M366 320Q360 332 360 344\" fill=\"none\" stroke=\"#4a3a31\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/>\n\n    <!-- Near crank, leg and foot -->\n    <path d=\"M400 600V562\" stroke=\"#aeb6c2\" stroke-width=\"8\" stroke-linecap=\"round\">\n      <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 400 600\" to=\"360 400 600\" dur=\"2s\" repeatCount=\"indefinite\"/>\n    </path>\n    <circle cx=\"400\" cy=\"600\" r=\"9\" fill=\"#e8edf2\" stroke=\"#59606d\" stroke-width=\"3\"/>\n    <g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      <path d=\"M392 425L478.100 485.100L394 548\" stroke=\"#33271f\" stroke-width=\"39\">\n        <animate attributeName=\"d\" dur=\"2s\" repeatCount=\"indefinite\" values=\"M392 425L478.100 485.100L394 548;M392 425L483.900 475.700L413 553.100;M392 425L482.700 478L426.900 567;M392 425L474.500 490L432 586;M392 425L459.800 505.300L426.900 605;M392 425L441.300 517.800L413 618.900;M392 425L426.500 524.200L394 624;M392 425L422.800 525.400L375 618.900;M392 425L427.700 523.800L361.100 605;M392 425L437.400 519.700L356 586;M392 425L450.600 512.100L361.100 567;M392 425L465.600 499.900L375 553.100;M392 425L478.100 485.100L394 548\"/>\n      </path>\n      <path d=\"M392 425L478.100 485.100L394 548\" stroke=\"#6f5c50\" stroke-width=\"33\">\n        <animate attributeName=\"d\" dur=\"2s\" repeatCount=\"indefinite\" values=\"M392 425L478.100 485.100L394 548;M392 425L483.900 475.700L413 553.100;M392 425L482.700 478L426.900 567;M392 425L474.500 490L432 586;M392 425L459.800 505.300L426.900 605;M392 425L441.300 517.800L413 618.900;M392 425L426.500 524.200L394 624;M392 425L422.800 525.400L375 618.900;M392 425L427.700 523.800L361.100 605;M392 425L437.400 519.700L356 586;M392 425L450.600 512.100L361.100 567;M392 425L465.600 499.900L375 553.100;M392 425L478.100 485.100L394 548\"/>\n      </path>\n    </g>\n    <g transform=\"translate(394 548)\" fill=\"#6f5c50\">\n      <use xlink:href=\"#foot\" href=\"#foot\"/>\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"2s\" repeatCount=\"indefinite\" values=\"394 548;413 553.100;426.900 567;432 586;426.900 605;413 618.900;394 624;375 618.900;361.100 605;356 586;361.100 567;375 553.100;394 548\"/>\n    </g>\n\n    <!-- Head, nodding along with the throws -->\n    <g>\n      <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-5 412 258;2 412 258;-5 412 258\" dur=\"1.200s\" calcMode=\"spline\" keyTimes=\"0;.5;1\" keySplines=\".45 0 .55 1;.45 0 .55 1\" repeatCount=\"indefinite\"/>\n      <!-- Tongue -->\n      <path d=\"M536 248Q556 250 566 262T590 268\" fill=\"none\" stroke=\"#e8627c\" stroke-width=\"4\" stroke-linecap=\"round\" pathLength=\"100\" stroke-dasharray=\"100 200\" stroke-dashoffset=\"101\">\n        <animate attributeName=\"stroke-dashoffset\" values=\"101;101;0;40;0;101;101\" keyTimes=\"0;.55;.62;.67;.72;.8;1\" dur=\"3.600s\" repeatCount=\"indefinite\"/>\n      </path>\n      <path d=\"M374 274C374 222 398 190 434 191C466 193 494 214 537 234C548 240 547 254 535 254C502 252 474 258 457 286C436 300 392 298 374 274Z\" fill=\"url(#fur)\"/>\n      <path d=\"M374 274C374 222 398 190 434 191C466 193 494 214 537 234C548 240 547 254 535 254C502 252 474 258 457 286\" fill=\"none\" stroke=\"#33271f\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M470 214C495 222 515 231 537 240\" fill=\"none\" stroke=\"#b7a18e\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".6\"/>\n      <ellipse cx=\"539\" cy=\"241\" rx=\"5\" ry=\"4\" fill=\"#1d1613\"/>\n      <path d=\"M533 250Q518 246 508 249\" fill=\"none\" stroke=\"#33271f\" stroke-width=\"2.500\" stroke-linecap=\"round\"/>\n      <!-- Ear -->\n      <path d=\"M392 226C378 214 380 194 394 192C408 194 412 212 404 226Z\" fill=\"#7b6658\" stroke=\"#33271f\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M394 217C388 210 389 202 395 200C401 203 402 211 399 218Z\" fill=\"#d79c8c\"/>\n      <!-- Eye -->\n      <g>\n        <ellipse cx=\"450\" cy=\"217\" rx=\"7.500\" ry=\"8.500\" fill=\"#fff\"/>\n        <circle cx=\"452\" cy=\"215\" r=\"5\" fill=\"#1d1613\"/>\n        <circle cx=\"454\" cy=\"213\" r=\"1.700\" fill=\"#fff\"/>\n        <ellipse cx=\"450\" cy=\"217\" rx=\"8.500\" ry=\"9.500\" fill=\"#7f6a5c\" opacity=\"0\">\n          <animate attributeName=\"opacity\" values=\"0;1;0\" keyTimes=\"0;.93;.97\" calcMode=\"discrete\" dur=\"4.100s\" repeatCount=\"indefinite\"/>\n        </ellipse>\n      </g>\n      <path d=\"M441 204Q449 198 458 204\" fill=\"none\" stroke=\"#33271f\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      <!-- Fez -->\n      <g transform=\"rotate(-3 428 192)\">\n        <path d=\"M407 194L413 156Q428 150 443 156L449 194Q428 202 407 194Z\" fill=\"#c8322f\" stroke=\"#6e1716\" stroke-width=\"2.500\" stroke-linejoin=\"round\"/>\n        <ellipse cx=\"428\" cy=\"156\" rx=\"15\" ry=\"4\" fill=\"#e0524d\"/>\n        <path d=\"M428 155Q412 153 406 162V174\" fill=\"none\" stroke=\"#f2c14e\" stroke-width=\"2.500\" stroke-linecap=\"round\"/>\n        <path d=\"M403 173H409L410 184H402Z\" fill=\"#f2c14e\"/>\n      </g>\n    </g>\n\n    <!-- Near arm (reaches back) -->\n    <g fill=\"none\" stroke-linecap=\"round\">\n      <path d=\"M402 308Q315 400 220 340\" stroke=\"#33271f\" stroke-width=\"32\">\n        <animate attributeName=\"d\" dur=\"1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.25;.5;.75;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"M402 308Q315 400 220 340;M402 308Q315 430 237.500 385;M402 308Q315 400 255 340;M402 308Q315 390 237.500 318;M402 308Q315 400 220 340\"/>\n      </path>\n      <path d=\"M402 308Q315 400 220 340\" stroke=\"#e6d5b8\" stroke-width=\"26\">\n        <animate attributeName=\"d\" dur=\"1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.25;.5;.75;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"M402 308Q315 400 220 340;M402 308Q315 430 237.500 385;M402 308Q315 400 255 340;M402 308Q315 390 237.500 318;M402 308Q315 400 220 340\"/>\n      </path>\n    </g>\n\n    <!-- ===== Bottles: x is linear, y is a true parabola, spin only in flight =====\n         3.6s cycle: throw right>left 1.2s, carry .6s, throw left>right 1.2s, carry .6s -->\n    <g transform=\"translate(605 0)\" color=\"#3f9b5f\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"3.600s\" begin=\"0s\" repeatCount=\"indefinite\" keyTimes=\"0;.33333;.5;.83333;1\" values=\"605 0;220 0;255 0;640 0;605 0\"/>\n      <g transform=\"translate(0 340)\">\n        <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"3.600s\" begin=\"0s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.16667;.33333;.41667;.5;.66667;.83333;.91667;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"0 340;0 50;0 340;0 385;0 340;0 50;0 340;0 385;0 340\"/>\n        <g>\n          <animateTransform attributeName=\"transform\" type=\"rotate\" dur=\"3.600s\" begin=\"0s\" repeatCount=\"indefinite\" keyTimes=\"0;.33333;.5;.83333;1\" values=\"0;-360;-360;0;0\"/>\n          <use xlink:href=\"#bottle\" href=\"#bottle\"/>\n        </g>\n      </g>\n    </g>\n    <g transform=\"translate(400 0)\" color=\"#c9772b\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"3.600s\" begin=\"-1.200s\" repeatCount=\"indefinite\" keyTimes=\"0;.33333;.5;.83333;1\" values=\"605 0;220 0;255 0;640 0;605 0\"/>\n      <g transform=\"translate(0 50)\">\n        <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"3.600s\" begin=\"-1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.16667;.33333;.41667;.5;.66667;.83333;.91667;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"0 340;0 50;0 340;0 385;0 340;0 50;0 340;0 385;0 340\"/>\n        <g>\n          <animateTransform attributeName=\"transform\" type=\"rotate\" dur=\"3.600s\" begin=\"-1.200s\" repeatCount=\"indefinite\" keyTimes=\"0;.33333;.5;.83333;1\" values=\"0;-360;-360;0;0\"/>\n          <use xlink:href=\"#bottle\" href=\"#bottle\"/>\n        </g>\n      </g>\n    </g>\n    <g transform=\"translate(220 0)\" color=\"#3f7fc4\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"3.600s\" begin=\"-2.400s\" repeatCount=\"indefinite\" keyTimes=\"0;.33333;.5;.83333;1\" values=\"605 0;220 0;255 0;640 0;605 0\"/>\n      <g transform=\"translate(0 340)\">\n        <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"3.600s\" begin=\"-2.400s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.16667;.33333;.41667;.5;.66667;.83333;.91667;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"0 340;0 50;0 340;0 385;0 340;0 50;0 340;0 385;0 340\"/>\n        <g>\n          <animateTransform attributeName=\"transform\" type=\"rotate\" dur=\"3.600s\" begin=\"-2.400s\" repeatCount=\"indefinite\" keyTimes=\"0;.33333;.5;.83333;1\" values=\"0;-360;-360;0;0\"/>\n          <use xlink:href=\"#bottle\" href=\"#bottle\"/>\n        </g>\n      </g>\n    </g>\n\n    <!-- Hands, drawn over the bottles so they grip them -->\n    <g transform=\"translate(605 0)\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"1.200s\" repeatCount=\"indefinite\" values=\"605 0;640 0;605 0\"/>\n      <g transform=\"translate(0 340)\">\n        <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.25;.5;.75;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"0 340;0 318;0 340;0 385;0 340\"/>\n        <use xlink:href=\"#hand\" href=\"#hand\"/>\n      </g>\n    </g>\n    <g transform=\"translate(220 0)\">\n      <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"1.200s\" repeatCount=\"indefinite\" values=\"220 0;255 0;220 0\"/>\n      <g transform=\"translate(0 340)\">\n        <animateTransform attributeName=\"transform\" type=\"translate\" dur=\"1.200s\" repeatCount=\"indefinite\" calcMode=\"spline\" keyTimes=\"0;.25;.5;.75;1\" keySplines=\".333 .667 .667 1;.333 0 .667 .333;.333 .667 .667 1;.333 0 .667 .333\" values=\"0 340;0 385;0 340;0 318;0 340\"/>\n        <use xlink:href=\"#hand\" href=\"#hand\"/>\n      </g>\n    </g>\n  </g>\n</svg>\n"
+            }
+          }
+        ],
+        "api": "anthropic-messages",
+        "provider": "magpie",
+        "model": "magpie-dmit/claude/claude-opus-5-6",
+        "usage": {
+          "input": 2,
+          "output": 19054,
+          "cacheRead": 2976,
+          "cacheWrite": 3101,
+          "totalTokens": 25133,
+          "cost": {
+            "input": 8e-06,
+            "output": 0.38108,
+            "cacheRead": 0.0005952,
+            "cacheWrite": 0.024808,
+            "total": 0.4064912,
+            "totalFromProvider": false
+          },
+          "cacheWrite1h": 3101,
+          "reasoning": 8429
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1797902575817,
+        "responseId": "msg_011CiFtYgm4JR4ycmW4gT8nf",
+        "rawStopReason": "tool_use",
+        "durationMs": 160592,
+        "thinkingLevel": "high"
+      }
+    },
+    {
+      "type": "message",
+      "id": "caa69352",
+      "parentId": "b0f720df",
+      "timestamp": "2026-12-22T01:25:36.429Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "toolu_013k2GaL27HEB73APtSq3VCC",
+        "toolName": "write",
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully wrote to anteater.svg"
+          }
+        ],
+        "isError": false,
+        "durationMs": 4,
+        "timestamp": 1797902736429
+      }
+    },
+    {
+      "type": "message",
+      "id": "e4be63cf",
+      "parentId": "caa69352",
+      "timestamp": "2026-12-22T01:25:44.037Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm checking the pathLength on the tongue, which looks fine. The second bottle lands at t=1.2 with a value of 220, and the left hand matches that at phase 0, so that checks out.\n\n",
+            "thinkingSignature": "CAQSjQYKEAgkGAI4AUIIdGhpbmtpbmcSDLpRvry1Yn6qnVYjmhoMvag6wXyXvD+Kie1TIjAOai5H3EonF7e1UTcI2n+zIDb21wnE8UQ1HGiPor3/2t22RNOqopYjAfpKB5sUoFgqqgWdS5Yjwk2VAD/uOf0HV4YH6uBOV5+CsuRElb6mv1+2RiVvgnxaEhvjYot3fiHMG2qkob90IyKBtJtyf0vgjcn1YIJa5U7viJq+DeqC5QS7bbC0GacHHYsiB97nBfCoch+e9nd15x0XAI42+eeqTPcyDnCcqYWi8VyR0TkTFtmFKlzIsWleiV8+0gFGCCI27VdYcViI4Q70pPGib0P666xMIVKvSp3psceL0UZRzF08QMhqLJf31QVshAWe9Zo6Nzu8d5CvmDZJpW78HOFeXDvEqkFxAEhEUlorBDbeO9tvEudIOXVit0joWPbtT6KRZs2Pe0LNWGOBF6bDMyVIJnh2swON+sHRJE5HpGI+JBUrCokIbJwgZ2FrkUcOUrtWsUKsYSweJYOfdJj+2BRW4/O1pr3ob+DKJrT6qBZ0sZjLfVW5wsdTo+NB9kvz9sR7Z2dYJO/6ZW5wu6bEbEimw2j/u7xKZWP7frewYH7L5dMefcLnJWzPy2j4ebbmkeA3BHmuACFZ8tkBDptuFkbU/jOXunHW3IiUJedMAFIjjwnCe3fUzCJUEBmNE6VY5IISh9p2ewT56BPboxEsSTEGWMg5/wTJi8T6SnoXiyUFwqDTywkOWbq9Kc5bBF2WRlcY3AZsY701KbI8XpuRGf5iQJXooxuxcEleDDyzVdaCatbkxYxW21sGi6QPBR5TRNuVpImwjWUSDdtLsJT4l01yTZGKOBtKiojoNsQzo53T7X2v0KQzEzeE3VPexY7yYD2h7A2nkxGho7RsaTiH9aMeeY/tBiZkzU8tX/I/KNQBT1aDNSXdS0fFD0fg/t+zpAhdiKKub1J8VhOfQvrTDBktc5sCdOYYcCl3pW83mj+5b76xUwZQSwwadWT27goE5W8RyCpVDRkweuu4a/5+GAE="
+          },
+          {
+            "type": "text",
+            "text": "I made the animated SVG: `anteater.svg`, in the working directory. I had no way to render it here, so I haven't seen it running. Open it in a browser (Chrome, Firefox or Safari) to check it.\n\n- **Anteater:** it has a long snout, a bushy swaying tail and the black-and-white shoulder stripe. It wears a small red fez, blinks, nods along with the throws and occasionally flicks its tongue.\n- **Unicycle:** the wheel and cranks turn together, and both legs bend at the knee to follow the pedals. The road scrolls at the speed the wheel rolls, so it shouldn't look like it's slipping.\n- **Juggling:** three glass bottles (green, amber and blue) cross overhead, each spinning once per throw. The hands are timed to catch, dip and rethrow each one.\n- **Background:** a savanna sunset with clouds, hills and acacia trees drifting past at different speeds.\n\nThe animation uses only SVG's built-in features, with no JavaScript or CSS. It should also play inside an `<img>` tag and loop forever.\n\nTo change the pace, edit the `dur` values. Keep the ones that work together in proportion:\n- **Juggling:** 3.6s for the bottles and 1.2s for the hands and arms. The bottles' `begin` offsets need to scale too.\n- **Pedalling:** 2s for the wheel, cranks and legs, and 1s for the road. The far leg's `begin` offset needs to scale too."
+          }
+        ],
+        "api": "anthropic-messages",
+        "provider": "magpie",
+        "model": "magpie-dmit/claude/claude-opus-5-6",
+        "usage": {
+          "input": 2,
+          "output": 546,
+          "cacheRead": 6077,
+          "cacheWrite": 19073,
+          "totalTokens": 25698,
+          "cost": {
+            "input": 8e-06,
+            "output": 0.01092,
+            "cacheRead": 0.0012154000000000002,
+            "cacheWrite": 0.152584,
+            "total": 0.1647274,
+            "totalFromProvider": false
+          },
+          "cacheWrite1h": 19073,
+          "reasoning": 52
+        },
+        "stopReason": "stop",
+        "timestamp": 1797902736432,
+        "responseId": "msg_011CiFtjwE1VAdy8Hz6Jsg7X",
+        "rawStopReason": "end_turn",
+        "durationMs": 7604,
+        "thinkingLevel": "high"
+      }
+    }
+  ],
+  "leafId": "e4be63cf",
+  "systemPrompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read file contents\n- write: Create or overwrite files\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: /Users/andie/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<model>\nYou are powered by the model Claude Opus 5.6 · Claude Code · magpie@dmit (id: magpie-dmit/claude/claude-opus-5-6, provider: magpie).\n</model>\n\n<cwd>\n/Users/andie/.local/share/anteater/runs/claude56-magpie-20261222/claude-opus-5.6/runs/high/attempt-01/work\n</cwd>",
+  "tools": [
+    {
+      "name": "read",
+      "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to read (relative or absolute)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Line number to start reading from (1-indexed)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of lines to read"
+          }
+        }
+      }
+    },
+    {
+      "name": "write",
+      "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to write (relative or absolute)"
+          },
+          "content": {
+            "type": "string",
+            "description": "Content to write to the file"
+          }
+        }
+      }
+    },
+    {
+      "name": "edit",
+      "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path",
+          "edits"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to the file to edit (relative or absolute)"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "oldText",
+                "newText"
+              ],
+              "properties": {
+                "oldText": {
+                  "type": "string",
+                  "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                },
+                "newText": {
+                  "type": "string",
+                  "description": "Replacement text for this targeted edit."
+                }
+              }
+            },
+            "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+          }
+        }
+      }
+    }
+  ]
+}

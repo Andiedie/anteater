@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "slug": "claude-opus-5.6-max",
+  "name": "Claude Opus 5.6",
+  "vendor": "Anthropic",
+  "date": "2026-12-22",
+  "model_ids": [
+    "magpie-dmit/claude/claude-opus-5-6"
+  ],
+  "providers": [
+    "magpie"
+  ],
+  "reasoning": [
+    "max"
+  ],
+  "outcome": "no_artwork",
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/claude-opus-5.6-max.html",
+    "snapshot_url": "./sessions/claude-opus-5.6-max.json",
+    "session_sha256": "f2006decc3159ec5dd87c0434a3f30bc9317678ad90f7e8a861cc0e6aab6af79",
+    "export_sha256": "994f26a44461df8c2346db189b790e7992f7603c07eb95135d041dec4edfc658",
+    "session_id": "01a29b58-2888-77ee-9428-cdca882be080",
+    "imported_at": "2026-12-22T01:54:08.208053+00:00"
+  },
+  "failure": {
+    "status": "Output truncated",
+    "summary": {
+      "en": "The single request exhausted the output limit while thinking and delivered no SVG.",
+      "zh": "唯一一次请求在思考阶段耗尽输出上限，未交付 SVG。"
+    },
+    "explanation": {
+      "en": "The request omitted tester-selected output ceilings and thinking budgets. The native Anthropic Messages stream ends with stop_reason max_tokens and usage output_tokens 128,000, with all 128,000 classified as thinking tokens (output_tokens_details.thinking_tokens). Pi records stopReason=length. There was one request, no tool call and no SVG.",
+      "zh": "请求未传测试人员设置的输出上限或思考预算。原生 Anthropic Messages 流以 stop_reason=max_tokens 结束，usage 报告输出 128,000 token，且 output_tokens_details.thinking_tokens 显示全部 128,000 均为思考 token；Pi 记录 stopReason=length。整次测试只有一次请求、没有工具调用，也没有交付 SVG。"
+    },
+    "limitation": {
+      "en": "128,000 is the effective output ceiling of this request path when the client omits a ceiling, matching the documented 128K maximum output; it is not a tester-selected budget and not proven to be an immutable model hard maximum. A single confirmed exhaustion is recorded and no retry was started. The subscription route exposes no per-request charge; the displayed official estimate is separate.",
+      "zh": "128,000 是客户端未传上限时该请求路径的有效输出上限，与官方文档的 128K 最大输出一致；它并非测试人员设置的预算，也不等同于已证明的模型绝对上限。这是一次已确认的输出耗尽记录，未启动补跑。订阅线路不提供逐笔实扣；页面展示的是另行计算的原厂估价。"
+    },
+    "facts": [
+      {
+        "label": {
+          "en": "Requests / tool calls",
+          "zh": "请求 / 工具调用"
+        },
+        "value": "1 / 0"
+      },
+      {
+        "label": {
+          "en": "Termination",
+          "zh": "终止记录"
+        },
+        "value": "length / max_tokens (native Anthropic stream)"
+      },
+      {
+        "label": {
+          "en": "Output budget / request (incl. reasoning)",
+          "zh": "每请求输出预算（含思考）"
+        },
+        "value": {
+          "en": "Not set by tester; ceiling fields omitted",
+          "zh": "测试人员未设置；请求未传上限字段"
+        }
+      },
+      {
+        "label": {
+          "en": "XML feedback rounds",
+          "zh": "XML 反馈轮数"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Reported output",
+          "zh": "报告输出"
+        },
+        "value": "128,000 tokens"
+      },
+      {
+        "label": {
+          "en": "Effective channel output limit",
+          "zh": "渠道有效输出上限"
+        },
+        "value": "128,000 tokens"
+      },
+      {
+        "label": {
+          "en": "Reported reasoning (selected attempt)",
+          "zh": "报告思考（选定测试）"
+        },
+        "value": "128,000 tokens"
+      },
+      {
+        "label": {
+          "en": "Independent attempts with confirmed exhaustion",
+          "zh": "确认输出耗尽的独立测试次数"
+        },
+        "value": "1"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "label": "Claude Opus 5.6 model overview and limits"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "label": "Claude official pricing and thinking rates"
+      }
+    ],
+    "related_slug": "claude-opus-5.6-high"
+  }
+}

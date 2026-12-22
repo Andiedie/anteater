@@ -525,7 +525,8 @@ async function smoke() {
   assert(maxFailures.every(run => { const card=document.querySelector('[data-slug="'+run.slug+'"]'); return !card.querySelector('iframe') && card.querySelector('.card-stats').hidden && card.querySelector('[data-compare]').disabled; }), 'filtered failures have no artwork, invented metrics or active comparison');
   set('#language', 'zh'); assert(visible().filter(card => card.classList.contains('failure-card')).every(card => card.querySelector('.preview').textContent.includes('未交付 SVG')), 'filtered failure previews translate'); set('#language', 'en');
   set('#search', 'claude opus', 'input');
-  assert(visible().length === 1 && visible()[0].dataset.slug === 'claude-opus-5.5-max', 'failed model remains searchable');
+  const opusFailures = maxFailures.filter(run => run.name.toLowerCase().includes('claude opus')).map(run => run.slug).sort();
+  assert(opusFailures.includes('claude-opus-5.5-max') && opusFailures.includes('claude-opus-5.6-max') && JSON.stringify(visible().map(card => card.dataset.slug).sort()) === JSON.stringify(opusFailures), 'failed model remains searchable');
   document.querySelector('#clear-filters').click();
   const gpt6 = defaultRuns.filter(run => run.name.startsWith('GPT-6')).map(run => run.slug);
   for (const query of ['gpt6', 'g pt6', 'g p t 6', 'GPT-6', 'GPT 6', 'gpt_6', 'ＧＰＴ６']) {

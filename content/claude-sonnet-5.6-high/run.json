@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "slug": "claude-sonnet-5.6-high",
+  "name": "Claude Sonnet 5.6",
+  "vendor": "Anthropic",
+  "date": "2026-12-22T01:22:55.725Z",
+  "model_ids": [
+    "magpie-dmit/claude/claude-sonnet-5-6"
+  ],
+  "providers": [
+    "magpie"
+  ],
+  "reasoning": [
+    "high"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 106.232,
+    "request_seconds": 106.127,
+    "average_tps": 102.67,
+    "tool_calls": 2,
+    "tool_breakdown": {
+      "edit": 1,
+      "write": 1
+    },
+    "assistant_turns": 3,
+    "errors": 0,
+    "tool_errors": 0,
+    "tokens": {
+      "input": 6,
+      "output": 10896,
+      "cacheRead": 21371,
+      "cacheWrite": 13955,
+      "reasoning": 3032,
+      "totalTokens": 46228
+    },
+    "recorded_cost_usd": 0.1669291,
+    "cost_usd": 0.1669291
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/claude-sonnet-5.6-high.html",
+    "snapshot_url": "./sessions/claude-sonnet-5.6-high.json",
+    "session_sha256": "4af35c9107a7ff9cd23266c1b05997e6b77d7433680bae73f79e34301133653d",
+    "export_sha256": "9ff9efb885dd4159edf14836c1cb434b556cf3a0a450d1c895da922090c18dcc",
+    "session_id": "01a29b58-2861-72c5-baba-269389c410d7",
+    "imported_at": "2026-12-22T01:54:08.261888+00:00",
+    "artwork_sha256": "4ab406b05e29d92d62a9f4ff102e983b2518dfe531b6a7c07c53af09d71c9a5a"
+  },
+  "response_model_ids": [
+    "magpie-dmit/claude/claude-sonnet-5-6"
+  ]
+}

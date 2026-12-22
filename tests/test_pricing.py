@@ -240,6 +240,30 @@ def check():
         candidate = deepcopy(recorded)
         candidate['metrics'].update(cost_usd=999, recorded_cost_usd=999)
         assert pricing.display_price(candidate, actual)['amount_usd'] == expected
+    for key, rates, expected in (
+        ('claude-opus-5-6', {'input': 4, 'output': 20, 'cacheRead': .2, 'cacheWrite': 8.0, 'reasoning': None},
+         [('low', .3478106), ('medium', .4346956), ('high', .5712186), ('xhigh', 1.0328088), ('max', 2.5854112)]),
+        ('claude-sonnet-5-6', {'input': 2, 'output': 10, 'cacheRead': .1, 'cacheWrite': 4.0, 'reasoning': None},
+         [('low', .0803582), ('medium', .0826697), ('high', .1669291), ('xhigh', .675578), ('max', 1.1078042)]),
+    ):
+        profile = actual['models'].get(key)
+        assert profile is not None, f'{key} needs an official price profile'
+        assert profile['vendor'] == 'Anthropic' and profile['source_url'] == 'https://platform.claude.com/docs/en/about-claude/pricing'
+        assert profile['rates_per_million'] == rates
+        assert profile['cache_write_ttl_seconds'] == 3600 and profile['input_threshold'] is None and profile['source_checked_at'] == '2026-12-22'
+        prefix = key.replace('5-6', '5.6')
+        for level, amount in expected:
+            recorded = json.loads((content / f'{prefix}-{level}' / 'run.json').read_text())
+            quoted = pricing.display_price(recorded, actual)
+            assert quoted['basis'] == 'official' and quoted['checked_at'] == '2026-12-22'
+            assert quoted['amount_usd'] == amount and not quoted['conditions'], (key, level, quoted)
+            candidate = deepcopy(recorded)
+            if recorded.get('outcome') == 'no_artwork':
+                continue
+            candidate['metrics'].update(cost_usd=999, recorded_cost_usd=999)
+            assert pricing.display_price(candidate, actual)['amount_usd'] == amount
+        assert pricing.find_price({'model_ids': [f'magpie-dmit/claude/{key}'], 'vendor': 'Anthropic'}, actual)['model_id'] == key
+    assert pricing.find_price({'model_ids': ['claude-opus-5-6-preview'], 'vendor': 'Anthropic'}, actual) is None
     for identifier in ('gemini-helium', 'google/gemini-helium'):
         assert pricing.find_price({'model_ids': [identifier], 'vendor': 'Google'}, actual)['model_id'] == 'gemini-helium'
     assert pricing.find_price({'model_ids': ['google/gemini-helium-preview'], 'vendor': 'Google'}, actual) is None

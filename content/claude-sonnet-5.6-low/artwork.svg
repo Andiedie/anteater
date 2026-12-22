@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>An anteater riding a unicycle while juggling bottles</title>
+  <rect width="800" height="600" fill="#bfe6f5"/>
+  <circle cx="690" cy="90" r="45" fill="#ffd966"/>
+  <rect y="545" width="800" height="55" fill="#8fbf6a"/>
+  <path d="M-100 560H900" stroke="#5f8f46" stroke-width="6" stroke-dasharray="47.1 47.1">
+    <animate attributeName="stroke-dashoffset" from="0" to="94.2" dur="0.4s" repeatCount="indefinite"/>
+  </path>
+  <ellipse cx="400" cy="546" rx="85" ry="8" opacity=".2"/>
+
+  <!-- far leg (half a turn behind) -->
+  <path fill="none" stroke="#4a423d" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="d" dur="2s" repeatCount="indefinite" values="M400 375L425 434L372 470;M400 375L439 426L380 450;M400 375L455 409L400 442;M400 375L459 399L420 450;M400 375L453 411L428 470;M400 375L436 428L420 490;M400 375L418 437L400 498;M400 375L416 437L380 490;M400 375L425 434L372 470"/>
+  </path>
+
+  <!-- unicycle -->
+  <g fill="none">
+    <circle cx="400" cy="470" r="68" stroke="#222" stroke-width="14"/>
+    <circle cx="400" cy="470" r="59" stroke="#ccc" stroke-width="4"/>
+    <g stroke="#777" stroke-width="3">
+      <path d="M341 470H459M400 411V529M358 428L442 512M442 428L358 512"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 400 470" to="360 400 470" dur="2s" repeatCount="indefinite"/>
+    </g>
+    <path d="M400 470V378" stroke="#d63b3b" stroke-width="10"/>
+    <path d="M367 374Q400 388 435 372" stroke="#222" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <g stroke="#444" stroke-width="7" stroke-linecap="round">
+    <path d="M372 470H428"/>
+    <path d="M360 470H384M416 470H440" stroke="#222" stroke-width="10" opacity="0"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 470" to="360 400 470" dur="2s" repeatCount="indefinite"/>
+  </g>
+  <circle cx="400" cy="470" r="9" fill="#d63b3b"/>
+
+  <!-- anteater body -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="1s" repeatCount="indefinite"/>
+    <!-- bushy tail -->
+    <path d="M385 365C330 390 250 390 205 320C190 295 215 290 220 305C215 260 245 260 250 285C255 250 290 260 285 295C315 275 350 310 390 340Z" fill="#6b5d52">
+      <animateTransform attributeName="transform" type="rotate" values="-4 385 360;5 385 360;-4 385 360" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <ellipse cx="400" cy="325" rx="48" ry="68" fill="#8a7a6c"/>
+    <ellipse cx="413" cy="335" rx="26" ry="48" fill="#d9cbb8"/>
+    <path d="M361 291Q405 310 440 370Q390 345 356 318Z" fill="#2f2a27"/>
+    <!-- head and long snout -->
+    <circle cx="393" cy="214" r="12" fill="#6b5d52"/>
+    <path d="M370 260C365 210 415 200 440 225C475 240 510 245 545 268Q555 282 538 282C500 272 465 273 430 272Q400 285 370 260Z" fill="#8a7a6c"/>
+    <ellipse cx="545" cy="275" rx="9" ry="8" fill="#2f2a27"/>
+    <path d="M545 280q22 8 15 24t8 24" fill="none" stroke="#e66b8a" stroke-width="4" stroke-linecap="round">
+      <animate attributeName="d" values="M545 280q22 8 15 24t8 24;M545 280q28 2 24 20t-6 24;M545 280q22 8 15 24t8 24" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="420" cy="233" r="8" fill="#fff"/>
+    <circle cx="422" cy="231" r="4" fill="#111"/>
+    <ellipse cx="406" cy="220" rx="9" ry="15" fill="#8a7a6c" stroke="#4a423d" stroke-width="3" transform="rotate(-20 406 220)"/>
+  </g>
+
+  <!-- near leg -->
+  <path fill="none" stroke="#6b5d52" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="d" dur="2s" repeatCount="indefinite" values="M400 375L453 411L428 470;M400 375L436 428L420 490;M400 375L418 437L400 498;M400 375L416 437L380 490;M400 375L425 434L372 470;M400 375L439 426L380 450;M400 375L455 409L400 442;M400 375L459 399L420 450;M400 375L453 411L428 470"/>
+  </path>
+
+  <!-- arms -->
+  <g fill="none" stroke="#4a423d" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M375 295L340 345L325 320">
+      <animate attributeName="d" values="M375 295L340 345L325 320;M375 295L343 350L345 320;M375 295L340 345L325 320" dur="0.9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M425 295L465 345L485 320">
+      <animate attributeName="d" values="M425 295L465 345L485 320;M425 295L460 350L462 320;M425 295L465 345L485 320" dur="0.9s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- bottles: three on one cascade path, a third of a cycle apart -->
+  <defs>
+    <path id="cascade" d="M345 315Q405 -75 488 315Q478 345 462 315Q400 -75 322 315Q332 345 345 315Z"/>
+    <g id="bottle">
+      <path d="M-5-30H5V-16Q13-10 13 0V26Q13 30 9 30H-9Q-13 30-13 26V0Q-13-10-5-16Z" stroke="#1f4d2b" stroke-width="2"/>
+      <rect x="-6" y="-36" width="12" height="7" rx="2" fill="#d63b3b"/>
+      <rect x="-13" y="3" width="26" height="15" fill="#fff4cf"/>
+      <path d="M-8-4V24" stroke="#fff" stroke-width="3" opacity=".5"/>
+    </g>
+  </defs>
+  <g fill="#3f9b57">
+    <g><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite"><mpath href="#cascade"/></animateMotion>
+      <use href="#bottle"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.9s" repeatCount="indefinite"/></use></g>
+  </g>
+  <g fill="#b5762a">
+    <g><animateMotion dur="1.8s" begin="-0.6s" repeatCount="indefinite"><mpath href="#cascade"/></animateMotion>
+      <use href="#bottle"><animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="0.9s" repeatCount="indefinite"/></use></g>
+  </g>
+  <g fill="#3b7fc4">
+    <g><animateMotion dur="1.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#cascade"/></animateMotion>
+      <use href="#bottle"><animateTransform attributeName="transform" type="rotate" from="240" to="600" dur="0.9s" repeatCount="indefinite"/></use></g>
+  </g>
+</svg>

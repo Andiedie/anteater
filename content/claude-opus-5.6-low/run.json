@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "slug": "claude-opus-5.6-low",
+  "name": "Claude Opus 5.6",
+  "vendor": "Anthropic",
+  "date": "2026-12-22T01:22:55.727Z",
+  "model_ids": [
+    "magpie-dmit/claude/claude-opus-5-6"
+  ],
+  "providers": [
+    "magpie"
+  ],
+  "reasoning": [
+    "low"
+  ],
+  "available_tools": [
+    "read",
+    "write",
+    "edit"
+  ],
+  "follow_up_count": 0,
+  "metrics": {
+    "duration_seconds": 107.212,
+    "request_seconds": 107.106,
+    "average_tps": 108.02,
+    "tool_calls": 2,
+    "tool_breakdown": {
+      "edit": 1,
+      "write": 1
+    },
+    "assistant_turns": 2,
+    "errors": 0,
+    "tool_errors": 0,
+    "tokens": {
+      "input": 4,
+      "output": 11570,
+      "cacheRead": 9053,
+      "cacheWrite": 14323,
+      "reasoning": 3881,
+      "totalTokens": 34950
+    },
+    "recorded_cost_usd": 0.3478106,
+    "cost_usd": 0.3478106
+  },
+  "source": {
+    "kind": "local",
+    "share_url": "./sessions/claude-opus-5.6-low.html",
+    "snapshot_url": "./sessions/claude-opus-5.6-low.json",
+    "session_sha256": "02eea10094b2037dfc245805217511ee404b9560122db571d232a74ba7d37519",
+    "export_sha256": "f9347a0d1e702fb2db40db42968e2adfb37c832549133d421391808242ba0016",
+    "session_id": "01a29b58-2868-7772-9a9d-a2cda04f4386",
+    "imported_at": "2026-12-22T01:54:08.212478+00:00",
+    "artwork_sha256": "ed4a960ceec69951f6fb1b729af7e5a313db14792af074a2fae067503842e5c4"
+  },
+  "response_model_ids": [
+    "magpie-dmit/claude/claude-opus-5-6"
+  ]
+}
