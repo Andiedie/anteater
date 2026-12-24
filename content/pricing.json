@@ -1597,6 +1597,31 @@
         "zh": "Claude API 标准全球价格；缓存写入单价对应 1 小时（所核验测试均报告 1 小时缓存创建）。输出包含思考。整个 1M 上下文窗口按同一费率计费。"
       },
       "source_checked_at": "2026-12-22"
+    },
+    "kimi-k3.2-flash": {
+      "vendor": "Moonshot AI",
+      "source_kind": "official",
+      "source": "Moonshot AI",
+      "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "aliases": [
+        "moonshotai/kimi-k3.2-flash",
+        "opencode-go/kimi-k3.2-flash",
+        "mag/opencode-go/kimi-k3.2-flash"
+      ],
+      "rates_per_million": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": 0.3,
+        "reasoning": null
+      },
+      "input_threshold": null,
+      "cache_write_ttl_seconds": 300,
+      "rate_note": {
+        "en": "Published Moonshot standard pay-as-you-go rates, flat across the full 1M context window; not a subscription or coding-plan price. Cache-write quote is for 5-minute TTL. Every selected run recorded only 5-minute cache writes (1-hour writes were zero). At the review date the self-serve Kimi API still listed this model as not yet available (contact sales); the rates are the manufacturer published reference tariff. Output includes reasoning.",
+        "zh": "Moonshot 已公布的标准按量付费价格，整个 100 万上下文窗口按同一费率计费，不是订阅或 Coding 套餐价格。缓存写入对应 5 分钟 TTL；本次选用的各档运行均只记录 5 分钟缓存写入（1 小时写入为零）。核价日自助 Kimi API 仍标注该型号暂未开放（需联系销售），此处采用原厂公布的参考刊例价。输出包含思考 token。"
+      },
+      "source_checked_at": "2026-12-24"
     }
   },
   "runs": {
@@ -3221,6 +3246,30 @@
         "export_sha256": "a023588d9a663285d4b70255613bf1ca2b829d490447143852bd4424b2981201"
       },
       "cache_write_ttl_seconds": 3600
+    },
+    "kimi-k3.2-flash-low": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "81a8598c0a8d59518438c0dab2dba141e77ede013f3ab060366a13ae4c5c150c",
+        "export_sha256": "33420e246a9776061f1c9d866ea8fa1cee8d9fdffde5c0e6d83a2c24164d13e0"
+      },
+      "cache_write_ttl_seconds": 300
+    },
+    "kimi-k3.2-flash-high": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "217f29baef7a8724c57a6cbf7f1a5b94ec123dd8a23602292a402246c64caca2",
+        "export_sha256": "cf3ea4db18de6c90845c678975b8c371d62b9f3ffcc4045219d686e5e2219349"
+      },
+      "cache_write_ttl_seconds": 300
+    },
+    "kimi-k3.2-flash-max": {
+      "source": {
+        "kind": "local",
+        "session_sha256": "4cbc38d212ef175200f728819e1c8c2ca6836f1576e9e367c1157812b253e5dc",
+        "export_sha256": "39e8077560c66a40c48fecddad0470f66a1e8329e16806bc2799e248e0180cf1"
+      },
+      "cache_write_ttl_seconds": 300
     }
   }
 }

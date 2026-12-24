@@ -285,6 +285,12 @@ def check():
                 assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
                 assert not run.get('output_budget_per_request')
         assert next(run for run in catalog if run['slug'] == 'claude-opus-5.6-max').get('outcome') == 'no_artwork'
+        kimi32 = [run for run in catalog if run['name'] == 'Kimi K3.2 Flash']
+        assert {run['slug'] for run in kimi32} == {f'kimi-k3.2-flash-{level}' for level in ('low', 'high', 'max')}
+        for run in kimi32:
+            assert run['vendor'] == 'Moonshot AI' and run['model_ids'] == ['kimi-k3.2-flash']
+            assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
+            assert not run.get('output_budget_per_request')
         minimax = [run for run in catalog if run['name'] == 'MiniMax M3.1 Flash']
         assert {run['slug'] for run in minimax} == {f'minimax-m3.1-flash-{level}' for level in ('low', 'medium', 'high', 'xhigh', 'max')}
         for run in minimax:
@@ -357,6 +363,10 @@ def check():
                     assert run['response_model_ids'] == [expected_id]
                 assert run['model_release_date'] == '2026-12-21'
                 assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-22'
+            if run['name'] == 'Kimi K3.2 Flash':
+                assert run['model_ids'] == ['kimi-k3.2-flash']
+                assert run['model_release_date'] == '2026-12-21'
+                assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-24'
         for run in public:
             assert 'providers' not in run
             affected = run.get('outcome') == 'no_artwork' or run.get('follow_up_count') or run.get('metrics', {}).get('errors') or run.get('metrics', {}).get('tool_errors')
