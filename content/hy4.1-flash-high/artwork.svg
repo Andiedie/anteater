@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>Anteater riding a unicycle while juggling bottles</title>
+  <desc>A cheerful anteater balances on a unicycle, juggling three green bottles in a cascade pattern.</desc>
+
+  <defs>
+    <!-- Sky gradient -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d8f0"/>
+      <stop offset="70%" stop-color="#dff2fb"/>
+      <stop offset="100%" stop-color="#f7f3e3"/>
+    </linearGradient>
+    <!-- Ground gradient -->
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9bc978"/>
+      <stop offset="100%" stop-color="#6fa452"/>
+    </linearGradient>
+    <!-- Fur gradient -->
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8d6748"/>
+      <stop offset="100%" stop-color="#63452f"/>
+    </linearGradient>
+    <!-- Bottle glass gradient -->
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4caf6e"/>
+      <stop offset="40%" stop-color="#8ce0a4"/>
+      <stop offset="100%" stop-color="#2f8a52"/>
+    </linearGradient>
+    <!-- Anteater snout gradient -->
+    <linearGradient id="snout" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9c7554"/>
+      <stop offset="100%" stop-color="#6b4d35"/>
+    </linearGradient>
+
+    <!-- One juggling bottle, drawn centered at (0,0), height ~70 -->
+    <g id="bottle">
+      <!-- body -->
+      <path d="M -12,30 L -12,-8 Q -12,-16 -6,-19 L -5,-28 L 5,-28 L 6,-19 Q 12,-16 12,-8 L 12,30 Q 12,35 0,35 Q -12,35 -12,30 Z"
+            fill="url(#glass)" stroke="#1e5e38" stroke-width="1.6"/>
+      <!-- neck lip -->
+      <rect x="-6.5" y="-31" width="13" height="4" rx="1.5" fill="#3f9e60" stroke="#1e5e38" stroke-width="1.2"/>
+      <!-- label -->
+      <rect x="-11" y="2" width="22" height="14" rx="2" fill="#fdf6dc" stroke="#c8b98d" stroke-width="1"/>
+      <path d="M -5,9 Q 0,4 5,9 Q 0,14 -5,9 Z" fill="#e07a5f"/>
+      <!-- highlight -->
+      <path d="M -8,-10 L -8,26" stroke="#d8ffe4" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- Tiny sparkle -->
+    <g id="sparkle">
+      <path d="M 0,-7 L 1.5,-1.5 L 7,0 L 1.5,1.5 L 0,7 L -1.5,1.5 L -7,0 L -1.5,-1.5 Z" fill="#fff8c9"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <!-- Drifting clouds -->
+  <g opacity="0.85">
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="-180 0" to="980 0" dur="28s" repeatCount="indefinite"/>
+      <g fill="#ffffff">
+        <ellipse cx="120" cy="95" rx="46" ry="18"/>
+        <ellipse cx="95" cy="88" rx="28" ry="20"/>
+        <ellipse cx="145" cy="86" rx="30" ry="22"/>
+      </g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="-600 0" to="980 0" dur="38s" repeatCount="indefinite"/>
+      <g fill="#ffffff">
+        <ellipse cx="520" cy="145" rx="55" ry="19"/>
+        <ellipse cx="492" cy="136" rx="32" ry="23"/>
+        <ellipse cx="548" cy="135" rx="34" ry="24"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Hills -->
+  <path d="M 0,430 Q 170,370 340,425 Q 520,480 800,400 L 800,600 L 0,600 Z" fill="#b9d99a"/>
+  <path d="M 0,470 Q 220,420 430,465 Q 620,505 800,455 L 800,600 L 0,600 Z" fill="url(#ground)"/>
+
+  <!-- Ground shadow that pulses slightly as unicycle bounces -->
+  <ellipse cx="400" cy="536" rx="78" ry="12" fill="#3f6b33" opacity="0.38">
+    <animate attributeName="rx" values="78;70;78" dur="0.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.38;0.28;0.38" dur="0.8s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Small flowers -->
+  <g fill="#fff5c2">
+    <circle cx="120" cy="520" r="4"/><circle cx="132" cy="526" r="3"/>
+    <circle cx="665" cy="510" r="4"/><circle cx="678" cy="518" r="3"/>
+    <circle cx="710" cy="540" r="3"/>
+  </g>
+
+  <!-- ================= RIDER + UNICYCLE ================= -->
+  <!-- Whole rig gently sways and bobs -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+                      values="0 0; 3 -6; 0 0; -3 -6; 0 0"
+                      dur="1.6s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" additive="sum"
+                      values="-2 400 480; 2 400 480; -2 400 480"
+                      dur="1.6s" repeatCount="indefinite"/>
+
+    <!-- UNICYCLE WHEEL centered at (400, 480), radius 52 -->
+    <g>
+      <circle cx="400" cy="480" r="52" fill="none" stroke="#30343b" stroke-width="10"/>
+      <circle cx="400" cy="480" r="52" fill="none" stroke="#545b66" stroke-width="2" stroke-dasharray="4 8"/>
+      <!-- Spinning spokes -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+                          from="0 400 480" to="360 400 480" dur="1.6s" repeatCount="indefinite"/>
+        <g stroke="#9aa6b2" stroke-width="2.2">
+          <line x1="400" y1="480" x2="400" y2="430"/>
+          <line x1="400" y1="480" x2="435" y2="445"/>
+          <line x1="400" y1="480" x2="450" y2="480"/>
+          <line x1="400" y1="480" x2="435" y2="515"/>
+          <line x1="400" y1="480" x2="400" y2="530"/>
+          <line x1="400" y1="480" x2="365" y2="515"/>
+          <line x1="400" y1="480" x2="350" y2="480"/>
+          <line x1="400" y1="480" x2="365" y2="445"/>
+        </g>
+        <!-- Valve stem marker -->
+        <circle cx="400" cy="434" r="3.5" fill="#e07a5f"/>
+      </g>
+      <circle cx="400" cy="480" r="8" fill="#c0c8d0" stroke="#30343b" stroke-width="2"/>
+    </g>
+
+    <!-- Fork + seat post -->
+    <path d="M 400,480 L 388,420 L 412,420 Z" fill="#d94f4f" stroke="#8f2d2d" stroke-width="2"/>
+    <rect x="394" y="392" width="12" height="32" rx="3" fill="#b8c0c8" stroke="#6c757e" stroke-width="2"/>
+    <!-- Saddle -->
+    <path d="M 368,392 Q 400,380 432,392 Q 428,402 400,402 Q 372,402 368,392 Z"
+          fill="#5b3b29" stroke="#3b2418" stroke-width="2"/>
+
+    <!-- ANTEATER BODY -->
+    <!-- Tail (big bushy tail, swishing) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-6 392 330; 8 392 330; -6 392 330"
+                        dur="1.6s" repeatCount="indefinite"/>
+      <path d="M 388,332 C 340,310 296,330 268,375 C 250,404 252,438 278,446
+               C 300,452 316,432 330,408 C 348,378 370,366 392,364 Z"
+            fill="url(#fur)" stroke="#4b321f" stroke-width="2.5"/>
+      <!-- Dark stripe / lighter tip -->
+      <path d="M 388,340 C 350,326 316,344 296,382 C 282,408 276,432 284,442
+               C 268,430 266,402 282,374 C 306,334 350,318 388,332 Z"
+            fill="#b08a66" opacity="0.55"/>
+      <path d="M 268,375 C 250,404 252,438 278,446 C 262,432 262,402 278,378 Z"
+            fill="#efe3cc" opacity="0.75"/>
+      <!-- fur lines -->
+      <g stroke="#4b321f" stroke-width="1.5" opacity="0.5" fill="none">
+        <path d="M 330,352 Q 312,368 304,392"/>
+        <path d="M 352,346 Q 338,362 330,382"/>
+        <path d="M 300,404 Q 292,420 292,434"/>
+      </g>
+    </g>
+
+    <!-- Legs pedaling (one forward, one back, alternating via rotation) -->
+    <!-- Back leg -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="0 404 398; -28 404 398; 0 404 398; 28 404 398; 0 404 398"
+                        dur="1.6s" repeatCount="indefinite"/>
+      <path d="M 404,392 Q 424,415 418,446 L 406,462" fill="none" stroke="#63452f" stroke-width="16" stroke-linecap="round"/>
+      <ellipse cx="406" cy="462" rx="14" ry="7" fill="#4b321f" transform="rotate(-15 406 462)"/>
+    </g>
+    <!-- Front leg (opposite phase) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="0 396 398; 28 396 398; 0 396 398; -28 396 398; 0 396 398"
+                        dur="1.6s" repeatCount="indefinite"/>
+      <path d="M 396,392 Q 376,415 382,446 L 394,462" fill="none" stroke="#7a573c" stroke-width="16" stroke-linecap="round"/>
+      <ellipse cx="394" cy="462" rx="14" ry="7" fill="#5b3b29" transform="rotate(15 394 462)"/>
+    </g>
+    <!-- Pedals rotating with the wheel -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0 400 480" to="360 400 480" dur="1.6s" repeatCount="indefinite"/>
+      <line x1="378" y1="480" x2="422" y2="480" stroke="#7d8791" stroke-width="4" stroke-linecap="round"/>
+      <rect x="370" y="476" width="16" height="7" rx="2" fill="#30343b"/>
+      <rect x="414" y="476" width="16" height="7" rx="2" fill="#30343b"/>
+    </g>
+
+    <!-- Torso -->
+    <path d="M 368,300 C 350,330 356,378 380,398 C 400,408 428,398 436,372
+             C 442,346 430,306 408,294 Z"
+          fill="url(#fur)" stroke="#4b321f" stroke-width="2.5"/>
+    <!-- Pale chest / belly -->
+    <path d="M 404,304 C 424,312 434,344 428,370 C 422,390 404,398 392,392
+             C 402,366 404,332 404,304 Z" fill="#c9a682" opacity="0.55"/>
+
+    <!-- Big diagonal dark band across the back (anteater markings) -->
+    <path d="M 366,316 Q 392,336 434,330 L 438,348 Q 396,356 362,334 Z"
+          fill="#3c2a1d" opacity="0.85"/>
+
+    <!-- Head + long snout, tilted upward to watch the bottles -->
+    <g transform="rotate(-18 410 288)">
+      <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-3 410 288; 3 410 288; -3 410 288"
+                        dur="1.6s" repeatCount="indefinite"/>
+      <!-- head base -->
+      <path d="M 382,266 C 382,244 402,232 424,240 C 442,246 448,264 440,282
+               C 430,300 398,302 386,288 Z"
+            fill="url(#fur)" stroke="#4b321f" stroke-width="2.5"/>
+      <!-- long tapering snout -->
+      <path d="M 430,254 C 470,250 520,262 548,276 C 554,279 554,287 546,288
+               C 516,294 468,292 434,282 Z"
+            fill="url(#snout)" stroke="#4b321f" stroke-width="2.5"/>
+      <!-- snout stripe -->
+      <path d="M 438,262 Q 492,262 542,279" stroke="#3c2a1d" stroke-width="5" fill="none" opacity="0.7" stroke-linecap="round"/>
+      <!-- nose -->
+      <ellipse cx="548" cy="282" rx="7" ry="5" fill="#2b1d14"/>
+      <!-- cute tongue flicking out -->
+      <path d="M 548,286 Q 562,296 574,290" stroke="#e87a90" stroke-width="3.5" fill="none" stroke-linecap="round">
+        <animate attributeName="d"
+                 values="M 548,286 Q 562,296 574,290; M 548,286 Q 560,288 568,284; M 548,286 Q 562,296 574,290"
+                 dur="2.4s" repeatCount="indefinite"/>
+      </path>
+      <!-- eye -->
+      <circle cx="424" cy="262" r="6.5" fill="#241810"/>
+      <circle cx="426" cy="260" r="2.2" fill="#ffffff"/>
+      <!-- cheek blush -->
+      <ellipse cx="416" cy="276" rx="7" ry="4" fill="#e08b7a" opacity="0.45"/>
+      <!-- ears -->
+      <path d="M 392,244 Q 380,222 390,214 Q 404,218 404,240 Z" fill="#7a573c" stroke="#4b321f" stroke-width="2"/>
+      <path d="M 396,240 Q 389,226 393,221 Q 400,224 400,240 Z" fill="#d8a99a"/>
+      <path d="M 410,238 Q 408,216 420,212 Q 428,222 422,242 Z" fill="#7a573c" stroke="#4b321f" stroke-width="2"/>
+      <path d="M 413,236 Q 413,222 419,219 Q 423,225 419,238 Z" fill="#d8a99a"/>
+      </g>
+    </g>
+
+    <!-- Juggling ARMS (attached near shoulders, below the snout) -->
+    <!-- Left arm -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-18 388 306; 14 388 306; -18 388 306"
+                        dur="0.8s" repeatCount="indefinite"/>
+      <path d="M 388,306 Q 356,316 338,302" fill="none" stroke="#7a573c" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="336" cy="302" r="8" fill="#5b3b29"/>
+    </g>
+    <!-- Right arm -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="18 426 306; -14 426 306; 18 426 306"
+                        dur="0.8s" repeatCount="indefinite"/>
+      <path d="M 426,306 Q 458,316 476,302" fill="none" stroke="#7a573c" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="478" cy="302" r="8" fill="#5b3b29"/>
+    </g>
+  </g>
+
+  <!-- ================= JUGGLING BOTTLES ================= -->
+  <!-- Three bottles following cascade paths, each phase-shifted by 1/3 of the cycle -->
+  <!-- Cascade: each bottle travels a looping arc from one hand (x~336) to the other (x~478),
+       peaking around y=130, with a lower return throw. -->
+  <g>
+    <!-- Bottle 1 -->
+    <g>
+      <animateMotion dur="2.4s" repeatCount="indefinite"
+        path="M 336,302 C 340,155 420,105 478,302 C 486,330 466,348 432,344 C 386,338 350,326 336,302"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0" to="360" dur="2.4s" repeatCount="indefinite" additive="sum"/>
+      <use href="#bottle"/>
+    </g>
+    <!-- Bottle 2 (offset -0.8s) -->
+    <g>
+      <animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"
+        path="M 336,302 C 340,155 420,105 478,302 C 486,330 466,348 432,344 C 386,338 350,326 336,302"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0" to="360" dur="2.4s" begin="-0.8s" repeatCount="indefinite" additive="sum"/>
+      <use href="#bottle"/>
+    </g>
+    <!-- Bottle 3 (offset -1.6s) -->
+    <g>
+      <animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"
+        path="M 336,302 C 340,155 420,105 478,302 C 486,330 466,348 432,344 C 386,338 350,326 336,302"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0" to="360" dur="2.4s" begin="-1.6s" repeatCount="indefinite" additive="sum"/>
+      <use href="#bottle"/>
+    </g>
+  </g>
+
+  <!-- Sparkles near the apex of the juggle -->
+  <g>
+    <g transform="translate(400 118)">
+      <use href="#sparkle">
+        <animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="0.4;1.2;0.4" dur="1.2s" repeatCount="indefinite"/>
+      </use>
+    </g>
+    <g transform="translate(440 140) scale(0.6)">
+      <use href="#sparkle">
+        <animate attributeName="opacity" values="0;0.9;0" dur="1.2s" begin="0.4s" repeatCount="indefinite"/>
+      </use>
+    </g>
+  </g>
+
+  <!-- Caption -->
+  <text x="400" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="19"
+        font-style="italic" fill="#4b321f" opacity="0.85">The Balancing Anteater</text>
+</svg>

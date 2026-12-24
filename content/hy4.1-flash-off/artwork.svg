@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700">
+  <title>Anteater riding a unicycle while juggling bottles</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d8ea"/>
+      <stop offset="100%" stop-color="#e8f4f8"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b6b54"/>
+      <stop offset="100%" stop-color="#6b4f3a"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ec8e3"/>
+      <stop offset="50%" stop-color="#b8e8f5"/>
+      <stop offset="100%" stop-color="#5aa9c9"/>
+    </linearGradient>
+    <radialGradient id="wheelShine">
+      <stop offset="0%" stop-color="#555"/>
+      <stop offset="100%" stop-color="#222"/>
+    </radialGradient>
+    <g id="bottleShape">
+      <!-- bottle body -->
+      <rect x="-11" y="-10" width="22" height="38" rx="6" fill="url(#bottle)" stroke="#2f6f8a" stroke-width="1.5"/>
+      <!-- label -->
+      <rect x="-10" y="4" width="20" height="13" rx="2" fill="#fff5d6" stroke="#d4b483" stroke-width="1"/>
+      <path d="M-6 10 L6 10" stroke="#d4b483" stroke-width="1.5"/>
+      <!-- neck -->
+      <rect x="-5" y="-22" width="10" height="13" rx="2" fill="url(#bottle)" stroke="#2f6f8a" stroke-width="1.5"/>
+      <!-- cap -->
+      <rect x="-6" y="-27" width="12" height="6" rx="2" fill="#e05a47" stroke="#a33b2d" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <rect width="600" height="700" fill="url(#sky)"/>
+  <!-- clouds drifting -->
+  <g opacity="0.8">
+    <g>
+      <ellipse cx="120" cy="110" rx="42" ry="18" fill="#fff"/>
+      <ellipse cx="150" cy="100" rx="30" ry="22" fill="#fff"/>
+      <ellipse cx="95" cy="104" rx="26" ry="16" fill="#fff"/>
+      <animateTransform attributeName="transform" type="translate" from="-40 0" to="640 0" dur="28s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <ellipse cx="420" cy="80" rx="35" ry="15" fill="#fff"/>
+      <ellipse cx="448" cy="72" rx="26" ry="19" fill="#fff"/>
+      <ellipse cx="398" cy="76" rx="22" ry="13" fill="#fff"/>
+      <animateTransform attributeName="transform" type="translate" from="-200 0" to="640 0" dur="34s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="620" width="600" height="80" fill="#9ec57f"/>
+  <path d="M0 620 Q150 610 300 620 T600 620" fill="none" stroke="#7ba55f" stroke-width="3"/>
+  <ellipse cx="300" cy="640" rx="95" ry="12" fill="#000" opacity="0.12">
+    <animate attributeName="rx" values="95;105;95" dur="1.2s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- ===== UNICYCLE + ANTEATER (bobbing up & down as it pedals) ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 0 -7; 0 0; 0 -7; 0 0" dur="1.2s" repeatCount="indefinite"/>
+
+    <!-- WHEEL -->
+    <g transform="translate(300, 555)">
+      <!-- rotating wheel -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+        <circle r="62" fill="none" stroke="#222" stroke-width="10"/>
+        <circle r="55" fill="none" stroke="#666" stroke-width="2"/>
+        <circle r="50" fill="none" stroke="#444" stroke-width="3"/>
+        <!-- spokes -->
+        <g stroke="#bbb" stroke-width="2">
+          <line x1="-50" y1="0" x2="50" y2="0"/>
+          <line x1="0" y1="-50" x2="0" y2="50"/>
+          <line x1="-35" y1="-35" x2="35" y2="35"/>
+          <line x1="-35" y1="35" x2="35" y2="-35"/>
+          <line x1="-19" y1="-46" x2="19" y2="46"/>
+          <line x1="-46" y1="-19" x2="46" y2="19"/>
+          <line x1="-46" y1="19" x2="46" y2="-19"/>
+          <line x1="-19" y1="46" x2="19" y2="-46"/>
+        </g>
+        <!-- tread marks -->
+        <g stroke="#111" stroke-width="3">
+          <line x1="0" y1="-62" x2="0" y2="-67"/>
+          <line x1="44" y1="-44" x2="48" y2="-48"/>
+          <line x1="62" y1="0" x2="67" y2="0"/>
+          <line x1="44" y1="44" x2="48" y2="48"/>
+          <line x1="0" y1="62" x2="0" y2="67"/>
+          <line x1="-44" y1="44" x2="-48" y2="48"/>
+          <line x1="-62" y1="0" x2="-67" y2="0"/>
+          <line x1="-44" y1="-44" x2="-48" y2="-48"/>
+        </g>
+      </g>
+      <!-- hub -->
+      <circle r="9" fill="url(#wheelShine)" stroke="#111" stroke-width="2"/>
+    </g>
+
+    <!-- fork & seat post -->
+    <path d="M300 555 L300 470" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M286 555 Q300 565 314 555" fill="none" stroke="#922b21" stroke-width="6"/>
+    <!-- seat -->
+    <path d="M270 468 Q300 456 330 468 Q300 478 270 468 Z" fill="#34495e" stroke="#1c2833" stroke-width="2"/>
+
+    <!-- crank & pedals (rotate with wheel) -->
+    <g transform="translate(300, 555)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+        <line x1="-30" y1="0" x2="30" y2="0" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-38" y="-4" width="16" height="8" rx="2" fill="#2c3e50"/>
+        <rect x="22" y="-4" width="16" height="8" rx="2" fill="#2c3e50"/>
+      </g>
+    </g>
+
+    <!-- ANTEATER -->
+    <g>
+      <!-- tail (big fluffy, sways) -->
+      <g transform="translate(268, 415)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="-8; 8; -8" dur="2.4s" repeatCount="indefinite" additive="sum"/>
+        <path d="M0 0 C-55 -10 -110 20 -130 65 C-115 75 -80 70 -50 45 C-25 25 -5 20 0 0 Z"
+              fill="url(#body)" stroke="#4a3526" stroke-width="2"/>
+        <path d="M-20 8 C-65 5 -100 35 -120 60 C-100 62 -70 52 -45 35"
+              fill="none" stroke="#d9c3a5" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+        <path d="M-35 22 C-70 22 -95 45 -112 62" fill="none" stroke="#e8d8be" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+      </g>
+
+      <!-- legs (pedaling) -->
+      <g stroke="#5c4332" stroke-width="14" stroke-linecap="round" fill="none">
+        <!-- back leg -->
+        <path d="M292 440 L278 490 L270 545">
+          <animate attributeName="d"
+            values="M292 440 L278 490 L270 545; M292 440 L315 490 L330 545; M292 440 L278 490 L270 545"
+            dur="1.2s" repeatCount="indefinite"/>
+        </path>
+        <!-- front leg -->
+        <path d="M308 440 L322 490 L330 545">
+          <animate attributeName="d"
+            values="M308 440 L322 490 L330 545; M308 440 L285 490 L270 545; M308 440 L322 490 L330 545"
+            dur="1.2s" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <!-- feet -->
+      <circle cx="270" cy="548" r="7" fill="#3d2b1f">
+        <animate attributeName="cx" values="270;330;270" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="330" cy="548" r="7" fill="#3d2b1f">
+        <animate attributeName="cx" values="330;270;330" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- torso -->
+      <ellipse cx="300" cy="405" rx="42" ry="56" fill="url(#body)" stroke="#4a3526" stroke-width="2" transform="rotate(-8 300 405)"/>
+      <!-- belly stripe / lighter fur -->
+      <path d="M318 360 Q345 405 315 452" fill="none" stroke="#d9c3a5" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+
+      <!-- head + long snout -->
+      <g transform="translate(300, 345)">
+        <!-- ears -->
+        <ellipse cx="-18" cy="-18" rx="9" ry="13" fill="#6b4f3a" stroke="#4a3526" stroke-width="2" transform="rotate(-20 -18 -18)"/>
+        <ellipse cx="14" cy="-20" rx="9" ry="13" fill="#6b4f3a" stroke="#4a3526" stroke-width="2" transform="rotate(20 14 -20)"/>
+        <ellipse cx="-18" cy="-18" rx="4" ry="7" fill="#c9998a" transform="rotate(-20 -18 -18)"/>
+        <ellipse cx="14" cy="-20" rx="4" ry="7" fill="#c9998a" transform="rotate(20 14 -20)"/>
+        <!-- head -->
+        <ellipse cx="0" cy="0" rx="30" ry="26" fill="url(#body)" stroke="#4a3526" stroke-width="2"/>
+        <!-- eyes -->
+        <circle cx="-10" cy="-6" r="4.5" fill="#1a1a1a"/>
+        <circle cx="13" cy="-6" r="4.5" fill="#1a1a1a"/>
+        <circle cx="-8.5" cy="-7.5" r="1.5" fill="#fff"/>
+        <circle cx="14.5" cy="-7.5" r="1.5" fill="#fff"/>
+        <!-- long snout pointing right -->
+        <path d="M18 -5 C55 -12 100 -8 128 2 C130 8 126 13 118 14 C90 18 50 16 18 12 Z"
+              fill="url(#body)" stroke="#4a3526" stroke-width="2"/>
+        <!-- snout stripe -->
+        <path d="M28 4 C60 0 95 2 120 6" fill="none" stroke="#d9c3a5" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+        <!-- nose -->
+        <ellipse cx="126" cy="7" rx="6" ry="5" fill="#2c1e16"/>
+        <!-- tongue flicking -->
+        <path d="M124 11 Q140 20 150 15" fill="none" stroke="#e07a8a" stroke-width="3" stroke-linecap="round">
+          <animate attributeName="d"
+            values="M124 11 Q134 15 138 13; M124 11 Q145 24 158 16; M124 11 Q134 15 138 13"
+            dur="1.8s" repeatCount="indefinite"/>
+        </path>
+      </g>
+
+      <!-- ARMS (juggling motion) -->
+      <g fill="none" stroke="#6b4f3a" stroke-width="12" stroke-linecap="round">
+        <!-- left arm -->
+        <path d="M272 385 Q245 365 250 330">
+          <animate attributeName="d"
+            values="M272 385 Q245 365 250 330; M272 385 Q240 390 252 355; M272 385 Q245 365 250 330"
+            dur="0.8s" repeatCount="indefinite"/>
+        </path>
+        <!-- right arm -->
+        <path d="M330 385 Q365 365 360 330">
+          <animate attributeName="d"
+            values="M330 385 Q365 365 360 330; M330 385 Q370 390 358 355; M330 385 Q365 365 360 330"
+            dur="0.8s" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <!-- paws -->
+      <circle cx="250" cy="330" r="7" fill="#4a3526">
+        <animate attributeName="cy" values="330;355;330" dur="0.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="360" cy="330" r="7" fill="#4a3526">
+        <animate attributeName="cy" values="330;355;330" dur="0.8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- ===== JUGGLING BOTTLES (arcing cascade above the anteater) ===== -->
+  <!-- Bottle 1 -->
+  <g>
+    <animateMotion path="M250 325 C230 180 300 120 360 180 C410 235 390 315 360 330 C390 315 410 235 360 180 C300 120 230 180 250 325"
+      dur="2.4s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" additive="sum"/>
+    <use href="#bottleShape"/>
+  </g>
+  <!-- Bottle 2 -->
+  <g>
+    <animateMotion path="M360 330 C390 210 330 130 250 190 C210 230 220 295 250 325 C220 295 210 230 250 190 C330 130 390 210 360 330"
+      dur="2.4s" begin="-0.8s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="1.2s" repeatCount="indefinite" additive="sum"/>
+    <use href="#bottleShape"/>
+  </g>
+  <!-- Bottle 3 -->
+  <g>
+    <animateMotion path="M305 220 C255 130 345 110 305 220 C370 280 395 310 360 330 C330 290 275 180 305 220"
+      dur="2.4s" begin="-1.6s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.9s" repeatCount="indefinite" additive="sum"/>
+    <use href="#bottleShape"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#ffd166">
+    <circle cx="220" cy="175" r="3" opacity="0.8">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="390" cy="160" r="2.5" opacity="0.8">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="308" cy="105" r="3" opacity="0.8">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

@@ -280,6 +280,23 @@ def check():
     for identifier in ('kimi-k3.2-flash', 'moonshotai/kimi-k3.2-flash', 'opencode-go/kimi-k3.2-flash', 'mag/opencode-go/kimi-k3.2-flash'):
         assert pricing.find_price({'model_ids': [identifier], 'vendor': 'Moonshot AI'}, actual)['model_id'] == 'kimi-k3.2-flash'
     assert pricing.find_price({'model_ids': ['kimi-k3.2-flash-preview'], 'vendor': 'Moonshot AI'}, actual) is None
+    hy41 = actual['models'].get('hy4.1-flash')
+    assert hy41 is not None, 'Hy4.1 flash needs an official price profile'
+    assert hy41['vendor'] == 'Tencent' and hy41['source_url'] == 'https://www.tencentcloud.com/document/product/1300/78937'
+    assert hy41['rates_per_million'] == {'input': .07, 'output': .281, 'cacheRead': .003, 'cacheWrite': None, 'reasoning': None}
+    assert hy41['source_checked_at'] == '2026-12-24' and hy41['region'] == 'Singapore' and not hy41.get('conditions')
+    for level, amount in (('off', .001652226), ('high', .004700623)):
+        recorded = json.loads((content / f'hy4.1-flash-{level}' / 'run.json').read_text())
+        quoted = pricing.display_price(recorded, actual)
+        assert quoted['basis'] == 'official' and quoted['checked_at'] == '2026-12-24'
+        assert quoted['amount_usd'] == amount and not quoted['conditions'], (level, quoted)
+        candidate = deepcopy(recorded)
+        candidate['metrics'].update(cost_usd=999, recorded_cost_usd=999)
+        assert pricing.display_price(candidate, actual)['amount_usd'] == amount
+    for identifier in ('tencent/hy4.1-flash', 'opencode-go/hy4-flash', 'mag/opencode-go/hy4-flash'):
+        assert pricing.find_price({'model_ids': [identifier], 'vendor': 'Tencent'}, actual)['model_id'] == 'hy4.1-flash'
+    assert pricing.find_price({'model_ids': ['hy4-flash'], 'vendor': 'Tencent'}, actual)['model_id'] == 'hy4-flash'
+    assert pricing.estimate(cache_write, hy41)[1] == 'missing_cache_price'
     for identifier in ('gemini-helium', 'google/gemini-helium'):
         assert pricing.find_price({'model_ids': [identifier], 'vendor': 'Google'}, actual)['model_id'] == 'gemini-helium'
     assert pricing.find_price({'model_ids': ['google/gemini-helium-preview'], 'vendor': 'Google'}, actual) is None

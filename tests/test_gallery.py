@@ -130,6 +130,7 @@ def check():
     assert gallery.model_label("gpt-6.1-sol-max") == ("GPT-6.1 Sol", "OpenAI")
     assert gallery.model_label("gpt-6.1-terra-max") == ("GPT-6.1 Terra", "OpenAI")
     assert gallery.model_label("hy4-preview-high") == ("Hunyuan 4 Preview", "Tencent")
+    assert gallery.model_label("hy4.1-flash-off") == ("Hy4.1 flash", "Tencent")
     for level in ('off', 'high'):
         assert gallery.model_label(f"hy4-{level}") == ("Hy4", "Tencent")
     assert gallery.model_label("qwen3.8-max-0902-high") == ("Qwen3.8 Max 0902", "Alibaba")
@@ -291,6 +292,12 @@ def check():
             assert run['vendor'] == 'Moonshot AI' and run['model_ids'] == ['kimi-k3.2-flash']
             assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
             assert not run.get('output_budget_per_request')
+        hy41 = [run for run in catalog if run['name'] == 'Hy4.1 flash']
+        assert {run['slug'] for run in hy41} == {'hy4.1-flash-off', 'hy4.1-flash-high'}
+        for run in hy41:
+            assert run['vendor'] == 'Tencent' and run['model_ids'] == ['tencent/hy4.1-flash']
+            assert run['reasoning'] == [run['slug'].rsplit('-', 1)[-1]] and run['source']['kind'] == 'local'
+            assert not run.get('output_budget_per_request')
         minimax = [run for run in catalog if run['name'] == 'MiniMax M3.1 Flash']
         assert {run['slug'] for run in minimax} == {f'minimax-m3.1-flash-{level}' for level in ('low', 'medium', 'high', 'xhigh', 'max')}
         for run in minimax:
@@ -366,6 +373,10 @@ def check():
             if run['name'] == 'Kimi K3.2 Flash':
                 assert run['model_ids'] == ['kimi-k3.2-flash']
                 assert run['model_release_date'] == '2026-12-21'
+                assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-24'
+            if run['name'] == 'Hy4.1 flash':
+                assert run['model_ids'] == ['tencent/hy4.1-flash']
+                assert run['model_release_date'] == '2026-12-24'
                 assert run['price']['basis'] == 'official' and run['price']['checked_at'] == '2026-12-24'
         for run in public:
             assert 'providers' not in run
